@@ -1,0 +1,99 @@
+# English → German statistical machine translation on WMT14
+
+This directory contains a CPU phrase-based translator and the **Cautious** decision rule for selecting German phrase replacements. It uses word alignment, a phrase table, lexicalized reordering, a 5-gram language model, boosted decision trees and a length-constrained search. Neither training nor translation needs a neural model.
+
+There are two ways to run it.
+
+* **From public bitext.** Build a Moses decoder and learn when to edit its consensus translations. The complete commands below work from raw data. Multiple compatible Moses searches can supply alternatives.
+* **From the expanded ensemble's measurements.** Refit the full decision rule and reproduce its output given the upstream measurements, menus and incumbent translations. The [input contract and exact commands](FORMAT.md) specify this interface. The original five searches, their intermediate models, candidate files and licensed text are not bundled. Rebuilding that entire ensemble from raw text is outside this release.
+
+## Verified results
+
+| Inputs and split | Sentences | Tensor2Tensor BLEU | SacreBLEU 13a | Fairseq-style BLEU | chrF2 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Expanded, newstest2013 validation | 3,000 | 21.7962 | 21.4416 | 21.7934 | 50.5136 |
+| Expanded, newstest2014 full monitored test | 3,003 | **24.3702** | 22.8022 | 23.5329 | 53.4266 |
+
+**24.3702 is conditional on the expanded upstream inputs.** In an isolated environment we refit the five regressors on 4,851 earlier news pairs with 1,825,354 proposals at 372,922 printable sites. The new implementation matched every eligibility decision, every edit choice and both output files byte for byte. The largest absolute discrepancy between corresponding model predictions was below 5 × 10⁻¹³.
+
+The incoming translations already scored 21.7925 and 24.3645. The final decision changed 17 validation sentences and seven test sentences. The test difference was +0.0057 BLEU. A paired bootstrap over articles with 2,000 resamples gave a 95% interval of [−0.0008, +0.0152]. This interval omits model selection. There is no clear evidence that the small difference generalizes.
+
+The expanded system combined one Edinburgh-style phrase search with forward, reverse, hierarchical and word-piece searches. The searches used overlapping bitext preparations of 4,458,470 and 4,500,966 cleaned pairs. The latter included News Commentary v11. Their German word models used an additional 1,784,499,161 token occurrences from News Crawl, WMT supplements and Reuters before cross-corpus deduplication. Earlier bilingual news from 2008–12 supplied 13,071 pairs, including the 4,851 above. Some upstream decoder weights used validation for tuning. Repeated test scores informed development and selection. Test references were excluded from fitting and decoding. This is a monitored benchmark with extra data. A blind, matched-data comparison with the Transformer would require a different experiment.
+
+For the public example, the decoder sees 89,349 sampled pairs before tokenized length filtering and 88,875 afterwards. The selector sees a disjoint set of 4,485 training pairs. The compact inputs use one decoder and a smaller feature set. They serve as a runnable demonstration of the method. The published test score belongs to the expanded ensemble.
+
+## Install
+
+The commands use Bash and assume this directory as the working directory. Use a fresh `work/` and a path without spaces. Python 3.10, GCC 11, Boost 1.74, Perl and Linux x86-64 were used for verification. For Ubuntu 22.04, install the following system packages or use equivalent local libraries.
+
+```bash
+sudo apt-get install build-essential cmake git python3-venv perl libboost-all-dev \
+    libcmph-dev libbz2-dev liblzma-dev zlib1g-dev
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4
+python -m unittest -v
+```
+
+The tests use invented sentences and require no network or native decoder. For the public training path, build [fast_align](https://github.com/clab/fast_align) and [Moses including KenLM](https://github.com/moses-smt/mosesdecoder) at the revisions pinned in [build.sh](build.sh). If the libraries are in custom prefixes set `CMPH_ROOT` and pass `--with-boost=PREFIX` after `work/tools`. Make the corresponding shared libraries visible to the dynamic linker.
+
+```bash
+JOBS=8 bash build.sh work/tools
+```
+
+## Train from public text
+
+[The pinned WMT14 release](https://huggingface.co/datasets/wmt/wmt14/tree/b199e406369ec1b7634206d3ded5ba45de2fe696/de-en) has 4,508,785 training rows. `data.py` checks the three training shards and both raw exports, selects English as source, and replaces embedded line breaks with spaces. It reserves every thousandth pair starting at zero-based row 1 for the selector. It excludes matching normalized sources or targets from decoder training. Development and test data play no part in this fit.
+
+The example uses every fiftieth row for the decoder. Set `--stride 1` for the full eligible training pool. Both choices download all training shards. The full run requires substantially more time and temporary disk. To reuse previously downloaded raw text pass `--raw work/data/raw` to `data.py`. Use a fresh model directory when changing the decoder.
+
+```bash
+set -euo pipefail
+export TOP_K=40
+python data.py work/data --stride 50
+JOBS=10 bash moses.sh train work/model work/data/bitext
+export JOBS=20
+bash moses.sh decode work/model work/data/fit.en work/fit-list
+python prepare.py fit work/data/fit.en work/fit work/fit-list --answers work/data/fit.de --jobs 12
+python run.py --workers 5 fit work/fit work/selector.json
+```
+
+Moses normalizes punctuation, tokenizes, truecases and filters the bitext. The script aligns both directions with fast_align and symmetrizes them using grow-diag-final-and. It estimates a modified Kneser–Ney German 5-gram model, extracts phrases of up to five words and trains bidirectional monotone, swap and discontinuous reordering. It keeps the generated Moses feature weights. Set `LM_MEMORY` to change the default 1 GiB KenLM sorting budget. The native tools write intermediate files under the model directory and record absolute paths in the generated decoder configuration. Keep the model in place.
+
+## Translate and evaluate
+
+```bash
+val=$(python evaluate.py source validation)
+bash moses.sh decode work/model "$val" work/val-list
+python prepare.py validation "$val" work/val work/val-list --jobs 12
+python run.py --workers 5 translate work/val work/selector.json work/val.de --split validation
+python evaluate.py score validation --hyp work/val.de
+```
+
+For a new English file use `input` in place of `validation` in preparation and translation, with new output paths. Each line is a sentence. Multiple list prefixes can follow the output folder in `prepare.py`. They must cover the same sentences in the same order. The selector processes a whole file at once, so partitioning the file can change its decisions.
+
+Use the following commands only for an intended test evaluation after fixing the system.
+
+```bash
+test_en=$(python evaluate.py source test --final-eval)
+bash moses.sh decode work/model "$test_en" work/test-list
+python prepare.py test "$test_en" work/test work/test-list --jobs 12 --final-eval
+python run.py --workers 5 translate work/test work/selector.json work/test.de --split test --final-eval
+python evaluate.py score test --hyp work/test.de --final-eval
+```
+
+## Method and evaluation details
+
+The [menu builder](prepare.py) proposes replacements on matching English spans. The [learner](cautious.py) prices each clipped 1–4 gram match inversely to the number of training draft matches at that order. A site fixes the sentence, start, number of removed tokens and number of inserted tokens. If the best observed utility at the site is *b* and a particular replacement has utility *u*, the potential is max(*b*, 0), the unavoidable cost is max(−*b*, 0) and the wording regret is *b − u*. Two additional models predict positive and negative utility directly.
+
+Each model fits the fraction of physically available credit with Poisson regression trees. The system uses the lower of the two utility predictions. A [dynamic program](balance.py) maximizes additive utility while allowing at most one edit per sentence and keeping total output length constant. The objective approximates corpus BLEU. [FORMAT.md](FORMAT.md) describes support for repeated n-grams, composition of edits and the exact feature layouts.
+
+[The scorer](evaluate.py) takes detokenized German with one LF-terminated UTF-8 line per input. It checks line counts, hashes the fixed output, checks the reference digests and reports each metric signature.
+
+* The headline metric follows the Tensor2Tensor [`get_ende_bleu.sh` convention](https://github.com/tensorflow/tensor2tensor/blob/master/tensor2tensor/utils/get_ende_bleu.sh) with case preserved, Unicode punctuation replacement, historical Moses tokenization, compound splitting and unsmoothed corpus BLEU. It checks against Moses `multi-bleu.perl` at two-decimal precision. It uses the [released tokenized references](https://ufallab.ms.mff.cuni.cz/~popel/replicate-attention-is-all-you-need-bleu.tar.gz). This is distinct from `bleu_hook.py`.
+* SacreBLEU 2.5.1 supplies the raw `wmt13` and `wmt14/full` data and computes case-sensitive 13a BLEU and character-only chrF2. The full 2014 split differs from the 2,737-line `wmt14` subset. The Fairseq-style column tokenizes both raw sides with the newer Moses scripts and applies the [compound split](https://github.com/facebookresearch/fairseq/blob/main/scripts/compound_split_bleu.sh).
+
+## Data and software terms
+
+The repository contains original code and no corpus, downloaded scoring scripts, trained weights or translations. Users obtain the data directly from the providers and should check the applicable terms. The build retains the upstream licenses in the downloaded trees, including [fast_align's Apache 2.0 license](https://github.com/clab/fast_align/blob/cab1e9aac8d3bb02ff5ae58218d8d225a039fa11/LICENSE.txt) and [Moses's COPYING file](https://github.com/moses-smt/mosesdecoder/blob/08e782040189e0abb3b43a4ec9245e6179e39eca/COPYING). The scoring scripts are downloaded unchanged and verified by digest. The public recipe makes no request for the expanded monolingual corpora.

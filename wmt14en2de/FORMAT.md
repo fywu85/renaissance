@@ -53,3 +53,14 @@ python expanded.py test work/expanded/test --final-eval
 python run.py --workers 5 translate work/expanded/test work/expanded/model.json work/expanded/test.de --split test --final-eval
 python evaluate.py score test --hyp work/expanded/test.de --final-eval
 ```
+
+### Output identity
+
+The expanded recipe produced the following SHA-256 digests over complete detokenized UTF-8 files with LF line endings. The verification compared predictions with the original outputs only after decoding.
+
+| Expanded file | SHA-256 |
+| --- | --- |
+| Validation | `2bbb2fe0e44fe6576c136142d593c39907213af0a503b6e155709cb1eb0fd6e2` |
+| Full test | `befd2b47029d946aa7b9bd39d760c4783ce3f8f4a43c1dddd3e6c90ca5f21338` |
+
+Each refit used 128 trees per regressor, a maximum depth of five and a minimum leaf size of 120. The CPU training process used about 14.2 GiB peak resident memory with five concurrent estimators and four OpenMP threads per estimator. This figure excludes upstream candidate generation. Numerical differences in tree leaf values are possible across machines. The functional check is the sequence of choices and the resulting German text.
