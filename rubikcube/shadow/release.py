@@ -56,7 +56,7 @@ def release(model: ForwardModel, board=BOARD, seed=SEED):
         pose[2] += (PITCH + SIDE / 2) * (np.abs(rotation.as_matrix()[2]).sum() - 1)
         # The same facelets can have different center hinge angles. Initialize
         # by inverting the primary two-phase solution for reproducible hinges.
-        apply_moves(model.scene, data, inverse_moves(solution.moves))
+        apply_moves(model.scene, data, inverse_moves(solution))
         while data.ncon:
             external = np.isin(data.contact.geom, model.scene.geoms).sum(axis=1) == 1
             depths = data.contact.dist[external]

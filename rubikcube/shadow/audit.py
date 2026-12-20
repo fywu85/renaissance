@@ -9,8 +9,8 @@ from .support import (
     MIN_PAD_ARC,
     PinchMotion,
     SupportedBoard,
-    WorkingPad,
     physical_support,
+    pinky_on_layer,
 )
 
 
@@ -22,7 +22,6 @@ class TurnAudit:
         self.board = board
         self.requests = requests
         self.guard = SupportedBoard(scene, data)
-        self.sensor = WorkingPad(scene)
         self.turns = []
         self.samples = 0
         self.active_samples = 0
@@ -57,8 +56,7 @@ class TurnAudit:
         pinch = physical_support(self.scene, data, self.move, self.motion.moving)
         self.require(pinch is not None and self.scene.supports_cube(data), "lost opposed support")
         self.minimum = min(self.minimum, pinch.reading.smaller_load)
-        self.sensor.sample_pad_normal(self.scene.model, data, 4)
-        self.motion.working_contact(data, self.sensor, 4)
+        self.motion.record_progress(data, pinky_on_layer(self.scene, data, self.motion.moving))
         state = extract_cube_state(self.scene, data, self.board, SEATED_ANGLE)
         target = state.confirms(self.target)
         if state.is_aligned and not state.is_mid_turn and not target:

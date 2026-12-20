@@ -32,16 +32,6 @@ CONTACT_REF = (0.010, 1.0)
 CONTACT_IMP = (0.90, 0.98, 0.001, 0.5, 2.0)
 
 
-@dataclass(frozen=True)
-class HandDescription:
-    root: str
-    actuators: tuple[str, ...]
-    joints: tuple[str, ...]
-    pads: tuple[str, ...]
-    excludes: tuple[tuple[str, str], ...]
-    links: tuple[str, ...]
-
-
 HAND_DIR = ASSETS / "shadow_hand"
 PALM_ORIGIN = np.array([0.0, 0.040, 0.112])
 NOMINAL_RELEASE = PALM_ORIGIN + [-0.006, 0.062, 0.046]
@@ -67,7 +57,7 @@ OPEN_TARGET[1] = 0.074  # compensate gravity at the wrist
 @dataclass
 class Scene:
     model: mujoco.MjModel
-    hand: HandDescription
+    hand_root: int
     hand_qpos: np.ndarray
     hand_dofs: np.ndarray
     actuators: np.ndarray
@@ -80,7 +70,6 @@ class Scene:
     cube_qpos: np.ndarray
     cube_dofs: np.ndarray
     centers: np.ndarray
-    sticker_colors: dict[int, np.ndarray]
 
     @cached_property
     def pad_cube_pairs(self):
@@ -99,7 +88,7 @@ class Scene:
         roots = model.body_rootid[model.geom_bodyid]
         cube = roots == self.core
         support = np.zeros(model.ngeom, dtype=np.uint8)
-        support[roots == model.body(self.hand.root).id] = 1
+        support[roots == self.hand_root] = 1
         support[model.geom("catch_plane").id] = 2
         pairs = np.zeros((model.ngeom, model.ngeom), dtype=np.uint8)
         pairs[cube, :] = support
@@ -123,15 +112,8 @@ class Scene:
         if support.max(where=active, initial=0) != 1:
             return None
         carrying = (support == 1) & active
-        if self.model.opt.cone == mujoco.mjtCone.mjCONE_ELLIPTIC:
-            # The first constraint row of each elliptic contact is its normal force.
-            return float(np.maximum(0.0, data.efc_force[address[carrying]]).sum())
-        wrench = np.empty(6)
-        total = 0.0
-        for index in np.flatnonzero(carrying):
-            mujoco.mj_contactForce(self.model, data, index, wrench)
-            total += max(0.0, wrench[0])
-        return total
+        # The scene uses the elliptic cone. Each contact's first row is its normal force.
+        return float(np.maximum(0.0, data.efc_force[address[carrying]]).sum())
 
 
 def cube_spec():
@@ -238,14 +220,8 @@ def build_scene() -> Scene:
         pad.condim, pad.priority = 4, 1
         pad.solref, pad.solimp = CONTACT_REF, CONTACT_IMP
         pad.friction = [0.9, 0.005, 0.0001]
-    hand = HandDescription(
-        forearm.name,
-        tuple(a.name for a in spec.actuators),
-        tuple(j.name for j in spec.joints),
-        PAD_NAMES,
-        tuple((e.bodyname1, e.bodyname2) for e in spec.excludes),
-        tuple(b.name for b in spec.bodies if b.name != "world"),
-    )
+    joint_names = [j.name for j in spec.joints]
+    actuator_names = [a.name for a in spec.actuators]
 
     puzzle = cube_spec()
     spec.option = puzzle.option
@@ -264,26 +240,24 @@ def build_scene() -> Scene:
     def ids(lookup, names):
         return np.array([lookup(n).id for n in names])
 
-    joints = ids(model.joint, hand.joints)
-    pads = ids(model.geom, (n + "_collision" for n in hand.pads))
+    joints = ids(model.joint, joint_names)
+    pads = ids(model.geom, (n + "_collision" for n in PAD_NAMES))
     names = ["puzzle_" + name for name in CUBE_NAMES]
     bodies = ids(model.body, names)
     cube = ids(model.joint, names)
-    stickers = {int(b): np.where(NORMALS @ c == 1, np.arange(6), -1) for b, c in zip(bodies, CELLS)}
     return Scene(
-        model,
-        hand,
-        model.jnt_qposadr[joints],
-        model.jnt_dofadr[joints],
-        ids(model.actuator, hand.actuators),
-        pads,
-        model.geom_bodyid[pads],
-        model.body("puzzle_core").id,
-        int(model.jnt_qposadr[model.joint("cube_free").id]),
-        bodies,
-        ids(model.geom, (n + "_shell" for n in names)),
-        model.jnt_qposadr[cube],
-        model.jnt_dofadr[cube],
-        np.flatnonzero(np.count_nonzero(CELLS, axis=1) == 1),
-        stickers,
+        model=model,
+        hand_root=model.body("rh_forearm").id,
+        hand_qpos=model.jnt_qposadr[joints],
+        hand_dofs=model.jnt_dofadr[joints],
+        actuators=ids(model.actuator, actuator_names),
+        pads=pads,
+        pad_bodies=model.geom_bodyid[pads],
+        core=model.body("puzzle_core").id,
+        free_qpos=int(model.jnt_qposadr[model.joint("cube_free").id]),
+        bodies=bodies,
+        geoms=ids(model.geom, (n + "_shell" for n in names)),
+        cube_qpos=model.jnt_qposadr[cube],
+        cube_dofs=model.jnt_dofadr[cube],
+        centers=np.flatnonzero(np.count_nonzero(CELLS, axis=1) == 1),
     )

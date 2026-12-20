@@ -51,11 +51,6 @@ class PinchMotion:
         self.peak_angle = self.driven_arc = 0.0
         self.previous_contact = False
 
-    def working_contact(self, data, sensor, finger):
-        body = sensor.contact_body[finger]
-        on_layer = body >= 0 and self.moving[body] and sensor.normal_force[finger] > MIN_CONTACT_N
-        self.record_progress(data, on_layer)
-
     def record_progress(self, data, on_layer):
         """Credit new hinge travel only when the working pad touched either end of the interval."""
         angle = self.sign * (data.qpos[self.hinge] - self.initial_angle)
@@ -229,14 +224,8 @@ def physical_support(scene, data, move, moving):
     idx = np.flatnonzero(active)
     digits = finger[idx]
     pieces = scene.model.geom_bodyid[np.where(a[idx] == scene.pads[digits], b[idx], a[idx])]
-    if scene.model.opt.cone == mujoco.mjtCone.mjCONE_ELLIPTIC:
-        weights = np.maximum(0.0, data.efc_force[rows[idx]])
-    else:
-        wrench = np.empty(6)
-        weights = np.empty(len(idx))
-        for j, i in enumerate(idx):
-            mujoco.mj_contactForce(scene.model, data, i, wrench)
-            weights[j] = max(0.0, wrench[0])
+    # Elliptic contacts store normal force in the first constraint row.
+    weights = np.maximum(0.0, data.efc_force[rows[idx]])
     force = np.zeros((4, 3))
     points = np.zeros((4, 3))
     for digit in np.unique(digits):
@@ -253,63 +242,36 @@ def physical_support(scene, data, move, moving):
     return _shared_pinch(points, force, data.xpos[scene.core], data.xmat[scene.core].reshape(3, 3), move)
 
 
-class WorkingPad:
-    def __init__(self, scene):
-        self.scene = scene
-        self.normal_force = np.zeros(5)
-        self.contact_body = np.full(5, -1, dtype=int)
-
-    def _pad_contacts(self, data, finger):
-        contacts = data.contact
-        pairs = contacts.geom
-        owner = self.scene.pad_cube_pairs[pairs[:, 0], pairs[:, 1]]
-        number = range(1, len(self.scene.pads) + 1)[finger]
-        indices = np.flatnonzero((np.abs(owner) == number) & (contacts.efc_address >= 0))
-        return pairs, owner, indices
-
-    def sample_pad_normal(self, model, data, finger):
-        """Refresh one pad's normal force and strongest cubelet contact during a physics forecast."""
-        pairs, owner, indices = self._pad_contacts(data, finger)
-        total, strongest, body = 0.0, 0.0, -1
-        elliptic = model.opt.cone == mujoco.mjtCone.mjCONE_ELLIPTIC
-        if elliptic:
-            rows, forces = data.contact.efc_address, data.efc_force
-        else:
-            wrench = np.empty(6)
-        for index in indices:
-            if elliptic:
-                normal = forces[rows[index]]
-            else:
-                mujoco.mj_contactForce(model, data, index, wrench)
-                normal = wrench[0]
-            if normal <= 0.0:
-                continue
-            total += normal
-            if normal > strongest:
-                strongest = normal
-                body = model.geom_bodyid[pairs[index, int(owner[index] < 0)]]
-        self.normal_force[finger] = total
-        self.contact_body[finger] = body
+def pinky_on_layer(scene, data, moving):
+    """Credit the layer only if it carries the strongest contact on the little finger."""
+    contacts = data.contact
+    pairs = contacts.geom
+    owners = scene.pad_cube_pairs[pairs[:, 0], pairs[:, 1]]
+    rows = contacts.efc_address
+    active = np.flatnonzero((np.abs(owners) == 5) & (rows >= 0))
+    if not active.size:
+        return False
+    loads = np.maximum(0.0, data.efc_force[rows[active]])
+    if loads.sum() <= MIN_CONTACT_N:
+        return False
+    index = active[np.argmax(loads)]
+    cubelet = pairs[index, int(owners[index] < 0)]
+    return moving[scene.model.geom_bodyid[cubelet]]
 
 
 @dataclass
 class Stroke:
     final: mujoco.MjData
     target: str
-    driven_rad: float
-    min_load: float
-    held_s: float
 
 
 def forecast_stroke(model, world, board, move, targets):
     """Reject a sweep unless it drives the layer and holds the expected board."""
     trial = restore(model, snapshot(model, world))
     scene = model.scene
-    sensor = WorkingPad(scene)
     motion = PinchMotion(scene, trial, move)
     target = apply_logical_moves(board, (move,))
     held = 0
-    min_load = np.inf
     valid = True
     actions = model.action(targets)
     remaining = len(actions) * model.physics.substeps
@@ -318,7 +280,7 @@ def forecast_stroke(model, world, board, move, targets):
     fixed = False
 
     def check(native):
-        nonlocal held, min_load, valid, first_sample, fixed
+        nonlocal held, valid, first_sample, fixed
         if not valid:
             return
         if first_sample:
@@ -331,9 +293,7 @@ def forecast_stroke(model, world, board, move, targets):
         pair = pinch.reading if pinch else None
         valid = motion.isolated and pair is not None and pair.loaded and scene.supports_cube(native)
         if valid:
-            min_load = min(min_load, pair.smaller_load)
-            sensor.sample_pad_normal(scene.model, native, 4)
-            motion.working_contact(native, sensor, 4)
+            motion.record_progress(native, pinky_on_layer(scene, native, motion.moving))
             seated = fixed and extract_cube_state(scene, native, board, SEATED_ANGLE).confirms(target)
             held = held + 1 if seated else 0
 
@@ -352,4 +312,4 @@ def forecast_stroke(model, world, board, move, targets):
         return None
     if not extract_cube_state(scene, trial, board, SEATED_ANGLE).confirms(target):
         return None
-    return Stroke(trial, target, motion.driven_arc, float(min_load), seconds)
+    return Stroke(trial, target)

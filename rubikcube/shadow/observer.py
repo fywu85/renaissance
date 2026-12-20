@@ -136,20 +136,14 @@ class RestingContactFit:
         count,
         spacing,
         coordinates,
-        coarse_limit=None,
         stationary=False,
     ):
-        for level, offsets in enumerate(bands):
+        for offsets in bands:
             trials = surface[:, None, :] + np.asarray(offsets)[:, None] * normal
             cost = (residual(trials.reshape(-1, 3)) ** 2).sum(axis=1).reshape(len(surface), -1)
             rows = np.arange(len(surface))
             choice = cost.argmin(axis=1)
             surface, scores = trials[rows, choice], cost[rows, choice]
-            if level == 0 and coarse_limit is not None and len(surface) > coarse_limit:
-                # Each patch has now been tested across the full contact depth.
-                # Spend the finer depth searches on the closest dynamic matches.
-                keep = np.argsort(scores)[:coarse_limit]
-                surface, scores = surface[keep], scores[keep]
         starts = []
         for point in surface[np.argsort(scores)]:
             if all(np.linalg.norm((point - other)[coordinates]) > spacing for other in starts):

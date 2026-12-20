@@ -16,7 +16,7 @@ from .motions import (
     wrist_rolls,
 )
 from .observer import ShadowRegistration
-from .physics import ForwardModel, absolute_motor_targets, restore, snapshot
+from .physics import ForwardModel, restore, snapshot
 from .scene import FACES, NORMALS, OPEN_TARGET, PITCH
 from .sensors import SEATED_ANGLE, HandContacts, OracleReading
 from .support import SupportedBoard, forecast_stroke, measured_support
@@ -285,5 +285,5 @@ class ShadowPolicy:
             self._plan(obs, angles)
         target = self.commands.popleft() if self.commands and not self.done else self.targets
         action = self.forward.action(target)
-        self.targets = absolute_motor_targets(self.forward.limits, action)
+        self.targets = self.forward.targets(action)
         return action

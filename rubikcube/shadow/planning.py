@@ -2,7 +2,6 @@
 
 import logging
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
 from functools import lru_cache
 from itertools import groupby
 from os import cpu_count
@@ -29,16 +28,6 @@ _solver_init_lock = Lock()
 _solver_ready = False
 
 
-@dataclass(frozen=True)
-class Solution:
-    moves: tuple[str, ...]
-    qtm_dist: int
-    htm_dist: int
-
-
-SOLVED = Solution((), 0, 0)
-
-
 def _solve(facelets):
     # Kociemba builds process-global pruning tables on the first call. Subsequent
     # searches have independent state and can read those tables concurrently.
@@ -53,10 +42,10 @@ def _solve(facelets):
 
 
 @lru_cache(maxsize=100_000)
-def solve_facelets(facelets: str) -> Solution | None:
-    """Return the lengths of a two-phase solution. Invalid input is logged once per cache entry."""
+def solve_facelets(facelets: str) -> tuple[str, ...] | None:
+    """Return a two-phase solution. Invalid input is logged once per cache entry."""
     if facelets == SOLVED_STR:
-        return SOLVED
+        return ()
     if not isinstance(facelets, str) or not valid_facelets(facelets):
         LOG.warning("Rejected invalid Kociemba facelets %r", facelets)
         return None
@@ -65,7 +54,7 @@ def solve_facelets(facelets: str) -> Solution | None:
     except (ValueError, RuntimeError) as exc:
         LOG.warning("Kociemba failed for %s: %s", facelets, exc)
         return None
-    return Solution(moves, sum(1 + m.endswith("2") for m in moves), len(moves))
+    return moves
 
 
 def _rotated_slots(rotation):
@@ -207,7 +196,7 @@ def pinky_two_phase_plan(board):
     primary = solve_facelets(board)
     if primary is None:
         return None
-    chosen = primary.moves
+    chosen = primary
     if len(chosen) <= 1:
         return chosen
 
@@ -244,7 +233,7 @@ def pinky_two_phase_plan(board):
         candidate = solutions[notation]
         if candidate is None:
             continue
-        route = _material_moves(candidate.moves, original_faces)
+        route = _material_moves(candidate, original_faces)
         if inverse:
             route = inverse_moves(route)
         count, changes, quarters, opposite = workload(route)
