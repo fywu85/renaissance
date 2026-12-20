@@ -2,4 +2,4 @@ numpy==1.26.4
 scipy==1.13.1
 Pillow==11.3.0
 threadpoolctl==3.5.0
-torch==2.5.1
+# Install torch==2.5.1 from the CPU index first. See README.md.
