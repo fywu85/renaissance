@@ -1,0 +1,16 @@
+# Renaissance
+
+Three classical systems for image classification, translation and dexterous manipulation.
+Each directory is self-contained. Run its commands from that directory in a separate
+Python environment. The pinned dependencies differ across projects.
+
+| Task | Method | What you can reproduce |
+| --- | --- | --- |
+| [Rubik’s cube](rubikcube/README.md) | Two-phase planning and contact-based feedback on the Shadow E3M5 | Generate and independently replay a full solve on a calibrated TNoodle scramble. Hand assets and motion parameters are included. |
+| [ImageNet 2012](imagenet12/README.md) | Cohort image classification | Run the small example, then use the documented gallery, fitted parameters and licensed images for the full classifier. |
+| [WMT14 English → German](wmt14en2de/README.md) | Phrase-based decoding and learned edit selection | Train the public recipe from parallel text. Reproducing the expanded result also requires upstream models and hypothesis lists. |
+
+The task READMEs describe the evaluation splits, calibration and limits of each
+result. The ImageNet validation set informed development, as did the monitored
+WMT14 test scores. The cube result measures one fixed release. Keep these
+conditions with any reported numbers.
