@@ -75,8 +75,12 @@ decode)
     input=$3
     out=$4
     mkdir -p "$(dirname "$out")"
+    search=()
+    if [[ -n ${DISTORTION:-} ]]; then
+        search=(-distortion-limit "$DISTORTION")
+    fi
     tokenize en < "$input" | truecase en |
-        "$bin/moses" -f "$model/decoder.ini" -threads "$jobs" -v 0 \
+        "$bin/moses" -f "$model/decoder.ini" -threads "$jobs" -v 0 "${search[@]}" \
             -include-segmentation-in-n-best -n-best-list "$out.nbest" "${TOP_K:-40}" distinct > /dev/null
     perl -lne 'my @fields = split /\s*\|\|\|\s*/; die "Malformed n-best row" if @fields < 4; print $fields[1]' "$out.nbest" |
         perl "$scripts/recaser/detruecase.perl" |

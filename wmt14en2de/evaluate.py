@@ -68,6 +68,17 @@ def scripts(root, revision):
     return root / revision / "scripts"
 
 
+EN_PREFIX = "scripts/share/nonbreaking_prefixes/nonbreaking_prefix.en"
+EN_SHA = "82ed99e34cd69b449f150d17b369041604861d1b9b2a7932794d1269785596ad"
+
+
+def english_tokenizer(cache):
+    folder = scripts(cache, OLD)
+    url = f"https://raw.githubusercontent.com/moses-smt/mosesdecoder/{OLD}/{EN_PREFIX}"
+    cached(cache / OLD / EN_PREFIX, EN_SHA, lambda: download(url))
+    return folder / "tokenizer/tokenizer.perl"
+
+
 def segments(data):
     if not data or not data.endswith(b"\n") or b"\r" in data:
         raise ValueError("Expected UTF-8 text with LF line endings and a final newline")
