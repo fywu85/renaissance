@@ -6,6 +6,7 @@ import io
 import json
 import re
 import subprocess
+import sys
 import tarfile
 from pathlib import Path
 from urllib.request import urlopen
@@ -99,7 +100,7 @@ def raw(root, split, language):
     side, digest = ("src", source) if language == "en" else ("ref", target)
     path = root / f"{name}.{language}"
     cached(path, digest, lambda: subprocess.check_output(
-        ["sacrebleu", "-t", corpus, "-l", "en-de", "--echo", side]))
+        [sys.executable, "-m", "sacrebleu", "-t", corpus, "-l", "en-de", "--echo", side]))
     return path
 
 

@@ -42,7 +42,7 @@ The tests use invented sentences and require no network. A Python-only installat
 make -j4 -f native/Makefile check
 ```
 
-For the public training path, build [fast_align](https://github.com/clab/fast_align) and [Moses including KenLM](https://github.com/moses-smt/mosesdecoder) at the revisions pinned in [build.sh](build.sh). If the libraries are in custom prefixes set `CMPH_ROOT` and pass `--with-boost=PREFIX` after `work/tools`. Make the corresponding shared libraries visible to the dynamic linker.
+For the public training path, build [fast_align](https://github.com/clab/fast_align) and [Moses including KenLM](https://github.com/moses-smt/mosesdecoder) at the revisions pinned in [build.sh](build.sh). With custom library prefixes, export `CMPH_ROOT` and `BOOST_ROOT`, pass `--with-boost="$BOOST_ROOT"` after `work/tools`, and make their shared libraries visible to the dynamic linker. The native Makefile uses `$BOOST_ROOT/include` and `$BOOST_ROOT/lib` when set and accepts `CPPFLAGS` and `LDFLAGS` for other locations.
 
 ```bash
 JOBS=8 bash build.sh work/tools

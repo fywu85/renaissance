@@ -2,15 +2,15 @@
 # Training and classical n-best generation. Use paths without whitespace for Moses.
 set -euo pipefail
 export PERL_HASH_SEED=0 PERL_PERTURB_KEYS=0 LC_ALL=C OMP_NUM_THREADS=1
+[[ (${1:-} = train && ($# = 3 || $# = 4)) || (${1:-} = decode && $# = 4) ]] || {
+    echo "Usage: bash moses.sh train MODEL BITEXT_PREFIX [EXTRA_GERMAN] | decode MODEL SOURCE LIST_PREFIX" >&2
+    exit 2
+}
 tools=$(realpath "${TOOLS:-work/tools}")
 scripts=$tools/moses/scripts
 bin=$tools/moses/bin
 align=$tools/align/build
 jobs=${JOBS:-4}
-[[ $# = 4 || ( $# = 3 && $1 = train ) ]] || {
-    echo "Usage: bash moses.sh train MODEL BITEXT_PREFIX [EXTRA_GERMAN] | decode MODEL SOURCE LIST_PREFIX" >&2
-    exit 2
-}
 action=$1
 model=$(realpath -m "$2")
 
@@ -88,9 +88,5 @@ decode)
         perl "$scripts/recaser/detruecase.perl" |
         perl "$scripts/tokenizer/detokenizer.perl" -q -l de > "$out.de"
     test "$(wc -l < "$out.nbest")" = "$(wc -l < "$out.de")"
-    ;;
-*)
-    echo "Expected train or decode" >&2
-    exit 2
     ;;
 esac

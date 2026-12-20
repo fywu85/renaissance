@@ -71,7 +71,7 @@ rev=$dest/channel
 ln -s "$(realpath "$p/targets")" "$temp/sources"
 ln -s "$(realpath "$p/sources")" "$temp/targets"
 ln -s "$(realpath "$lex/de")" "$temp/en"
-python - "$lex/joint" "$rev/joint" <<'PY'
+"${PYTHON:-python}" - "$lex/joint" "$rev/joint" <<'PY'
 import sys
 import numpy as np
 counts = np.fromfile(sys.argv[1], np.uint32).reshape(-1, 3)
