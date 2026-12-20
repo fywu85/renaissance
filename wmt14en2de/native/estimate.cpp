@@ -178,6 +178,13 @@ int main(int argc, char** argv) {
                       << "\n";
         }
     }
+    if (std::none_of(fitted.begin(), fitted.end(), [](const State& s) { return !s.trained.empty(); })) {
+        std::cerr << "estimate: no eligible ambiguous source words. In each direction, at least one word "
+                  << "needs " << MinHead << " or more alignment links, including at least " << MinLabel
+                  << " links to each of two distinct translations. Check the alignment direction and "
+                  << "use a larger or more varied parallel corpus.\n";
+        return 2;
+    }
     std::ofstream model(dest + "/weights", std::ios::binary);
     std::vector<std::uint64_t> offset{0};
     std::uint64_t groups = 0, classes = 0, used = 0, heads = 0;
@@ -197,7 +204,8 @@ int main(int argc, char** argv) {
         offset.push_back(offset.back() + v.trained.size());
     }
     model.close();
-    check(model.good() && heads > 0 && initial >= final, "Fitted translation preferences");
+    check(model.good(), "Could not write conditional translation weights");
+    check(initial >= final, "Conditional training increased total loss");
     save(dest + "/index", offset);
     std::cout << heads << " " << used << " " << classes << " " << groups << " " << offset.back() << " "
               << cutoff << " " << Specific << " " << MinHead << " " << MinLabel << " " << MinCue << " "

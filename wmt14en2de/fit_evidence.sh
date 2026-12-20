@@ -9,17 +9,21 @@ export LC_ALL=C
 bin=${NATIVE:-work/native}
 prefix=$1
 links=$2
-dest=$3
+output=$3
 jobs=${JOBS:-8}
 rows=$(wc -l < "$prefix.en")
 test "$rows" -gt 0
 test "$rows" -eq "$(wc -l < "$prefix.de")"
 test "$rows" -eq "$(wc -l < "$links")"
-mkdir -p "$(dirname "$dest")"
-mkdir "$dest"
-mkdir "$dest"/{bitext,projection,lexical,forward,channel,matching,branches,blocks,inversions}
-temp=$(mktemp -d "$dest/.training.XXXXXXXX")
+mkdir -p "$(dirname "$output")"
+if [[ -e "$output" || -L "$output" ]]; then
+    echo "Choose a new model directory. $output already exists." >&2
+    exit 2
+fi
+temp=$(mktemp -d "$(dirname "$output")/.training.XXXXXXXX")
 trap 'wait; rm -rf -- "$temp"' EXIT
+dest=$temp/models
+mkdir -p "$dest"/{bitext,projection,lexical,forward,channel,matching,branches,blocks,inversions}
 b=$dest/bitext
 p=$dest/projection
 lex=$dest/lexical
@@ -55,12 +59,12 @@ for lang in en de; do
 done
 join_all
 "$bin/extract" "$b" "$prefix" "$p"
+"$bin/dictionary" "$p" "$links" "$lex" "$jobs"
+launch direct
 launch contexts
 launch "$bin/table" "$p" "$links" "$dest/blocks" "$jobs"
 launch "$bin/orientation" "$p" "$links" "$dest/inversions" "$jobs"
-"$bin/dictionary" "$p" "$links" "$lex" "$jobs"
 launch "$bin/priors" "$p" "$lex" "$links" "$dest/matching"
-launch direct
 
 # Reverse both the word links and the order of the sorted joint counts.
 rev=$dest/channel
@@ -78,3 +82,4 @@ perl -pe 's/([0-9]+)-([0-9]+)/$2-$1/g' "$links" > "$temp/flipped"
 "$bin/examples" "$temp" "$temp" "$temp/flipped" "$temp/examples" "$jobs"
 "$bin/estimate" "$temp/sources" "$temp" "$temp/examples" "$rev" "$jobs"
 join_all
+mv -T -- "$dest" "$output"
