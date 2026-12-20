@@ -14,3 +14,11 @@ The task READMEs describe the evaluation splits, calibration and limits of each
 result. The ImageNet validation set informed development, as did the monitored
 WMT14 test scores. The cube result measures one fixed release. Keep these
 conditions with any reported numbers.
+
+## Candidate histories
+
+The [ImageNet CSV](imagenet12/candidate_scores.csv) records top-1 and top-5 accuracy.
+The [WMT14 CSV](wmt14en2de/candidate_scores.csv) records validation and monitored
+test BLEU where available. Each project measures its own cumulative `active_hours`,
+counting overlapping sessions once. For 155 WMT14 score pairs the time is unknown.
+See the task READMEs for evaluation splits, partial measurements and timing sources.

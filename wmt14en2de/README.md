@@ -148,4 +148,10 @@ All rows use the Tensor2Tensor scorer above. Filter by `evaluation` before compa
 * `monitored_test` has 12,978 pairs of `validation_bleu` (3,000 newstest2013 sentences) and `test_bleu` (3,003 newstest2014 sentences). Another 1,792 rows are `validation_only`. Exclude the 27 `test_design` rows on the `test-fit` track from generalization comparisons because this phase included fitting on test references.
 * `screen_384` gives 3,177 sampling-weighted validation estimates in `screen_estimate`. `subset_2495` gives 76 measured development scores in `subset_bleu`. Neither fills the full-score columns.
 
+Two suffixes distinguish validation protocols on the same 3,000 sentences. `/deployed` scores one configuration on data that may have informed its weights. `/held_documents` pools predictions across five folds, with the relevant weight fit excluding each predicted document. Repeated design decisions used these documents.
+
+Of the 27 early `test_design` rows, 19 used weights fitted on test references. Later fits restarted from earlier models. We found no evidence that those fitted weights or reference labels carried over. Code, ideas and feedback from test results did influence later work.
+
+The headline 24.3702 is the highest test BLEU among all 12,978 monitored pairs. Among 1,551 expanded pairs, 339 scored higher on validation than the selected system (21.7962). Selecting by validation alone in that track would give 21.9281 validation and 24.3389 test BLEU.
+
 `active_hours` counts wall-clock hours from the first project work session, excluding breaks and counting concurrent work once. Times use the first recorded score commit, the later commit for pairs, or the logged screen time. Batches share a timestamp. Blanks mark unavailable or inapplicable values. For 155 pairs no timing evidence was available. The last timed entry is at 297.40949 hours.
