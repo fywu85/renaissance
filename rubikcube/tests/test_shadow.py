@@ -122,11 +122,15 @@ class ReproductionTests(unittest.TestCase):
             for name in ("commands_sha256", "turns", "facelets", "native_samples",
                          "opposed_samples", "max_hand_cube_overlap_mm"):
                 self.assertEqual(live[name], replay[name], name)
-            self.assertTrue((output / "verify.json").is_file())
+            report = output / "verify.json"
+            verified = report.read_bytes()
+            with self.assertRaisesRegex(ValueError, "strokes"):
+                run(output, verify=True, strokes=99)
+            self.assertEqual(report.read_bytes(), verified)
             # A partial recording must never count as a solve.
             with self.assertRaises(ValueError):
                 run(output, verify=True, strokes=None)
-            self.assertFalse((output / "verify.json").exists())
+            self.assertFalse(report.exists())
             self.assertTrue((output / "solve.json").is_file())
             path = output / "motors.npz"
             with np.load(path, allow_pickle=False) as record:

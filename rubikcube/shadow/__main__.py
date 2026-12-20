@@ -45,9 +45,6 @@ def run(output: Path, *, verify: bool, strokes: int | None):
     started = perf_counter()
     mode = "verify" if verify else "solve"
     report_path = output / f"{mode}.json"
-    if verify:
-        # A failed or interrupted recheck must not leave an old success report.
-        report_path.unlink(missing_ok=True)
     plan = pinky_two_phase_plan(BOARD)
     moves = pinky_quarters(plan)
     if apply_logical_moves(BOARD, moves) != SOLVED_STR:
@@ -58,6 +55,8 @@ def run(output: Path, *, verify: bool, strokes: int | None):
     print(f"Plan ({len(moves)} strokes): {' '.join(plan)}", flush=True)
     archive = output / "motors.npz"
     if verify:
+        # A failed or interrupted recheck must not leave an old success report.
+        report_path.unlink(missing_ok=True)
         with np.load(archive, allow_pickle=False) as record:
             actions, starts = record["actions"], record["starts"]
             expected = record["checkpoints"]
