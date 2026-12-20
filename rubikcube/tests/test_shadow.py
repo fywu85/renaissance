@@ -15,6 +15,7 @@ from shadow.planning import apply_logical_moves, pinky_quarters, pinky_two_phase
 from shadow.release import BOARD, SCRAMBLE
 from shadow.scene import build_scene
 from shadow.sensors import OracleAngleSensor, observe
+from shadow.support import PinchMotion
 
 
 class SimulationTests(unittest.TestCase):
@@ -53,6 +54,16 @@ class SimulationTests(unittest.TestCase):
         self.assertTrue(extract_cube_state(s, d).confirms(SOLVED_STR))
         apply_moves(s, d, inverse_moves(strokes))
         self.assertTrue(extract_cube_state(s, d).confirms(BOARD))
+
+    def test_contact_timing_counts_only_new_forward_travel(self):
+        data = mujoco.MjData(self.scene.model)
+        mujoco.mj_forward(self.scene.model, data)
+        motion = PinchMotion(self.scene, data, "U'")
+        for angle, contact in [(4, True), (7, False), (9, False), (6, True), (10, True)]:
+            data.qpos[motion.hinge] = motion.initial_angle + np.deg2rad(angle)
+            motion.record_progress(data, contact)
+        self.assertAlmostEqual(motion.metrics()["pinky_arc_deg"], 8.0)
+        self.assertAlmostEqual(motion.metrics()["pinky_same_step_deg"], 5.0)
 
     def test_sensor_boundary_and_airborne_rejection(self):
         s = self.scene
@@ -100,6 +111,7 @@ class ReproductionTests(unittest.TestCase):
             self.assertEqual((live["commands"], live["checkpoints"]), (316, 9))
             self.assertEqual(live["turns"][0]["move"], "U'")
             self.assertGreater(live["turns"][0]["pinky_arc_deg"], 38.0)
+            self.assertAlmostEqual(live["turns"][0]["pinky_same_step_deg"], 32.52, places=2)
             replay = run(output, verify=True, strokes=1)
             for name in ("commands_sha256", "turns", "facelets", "native_samples", "opposed_samples"):
                 self.assertEqual(live[name], replay[name], name)

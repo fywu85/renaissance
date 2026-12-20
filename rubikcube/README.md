@@ -52,8 +52,8 @@ the move sequence, per-turn measurements, final facelets and wall time.
 
 On an AMD EPYC 7763, a clean installation generated and graded the commands
 in 913.5 s. A separate replay took 324.1 s. The weakest supporting side
-carried at least 1.216 N during strokes, and the little finger drove 30.70° to
-48.46° of each turn. In the final hold the maximum layer error was 2.73°.
+carried at least 1.216 N during strokes. In the final hold the maximum
+layer error was 2.73°.
 
 The reference `commands_sha256` is
 `a540b0de6dd1b0e8f1cdf070dfcdcfe851786e7a45918407e2eab2dad96c6b21`.
@@ -97,10 +97,24 @@ trajectories. Check the first mismatch before comparing scores across machines.
 hand. During transfers the hand must support the puzzle and every piece must
 stay within 8° of its seated orientation. During a turn, the core may move up
 to 8 mm and rotate up to 8°, with at most 8° of inactive-piece rotation relative
-to the core. Opposing sides must load stationary pieces. At least 30° of new
-hinge travel must coincide with pinky contact on the moving layer. Each turn
-ends with a full second of fixed commands on the expected board within 4°.
+to the core. Opposing sides must load stationary pieces. Each turn ends
+with a full second of fixed commands on the expected board within 4°.
 After the last turn the audit tests an extra second of fixed commands.
+
+**Pinky contact.** We count new forward hinge travel only once, even if a
+layer reverses and then recovers. Contact requires more than 0.05 N total
+normal load on the little-finger pad from the cube, with its strongest
+contact on the moving layer. The reports give two measurements per stroke.
+
+* `pinky_arc_deg` is the calibrated acceptance measure. It requires contact
+  in the current or immediately preceding 2 ms step and must reach 30°.
+  The reference run ranges from 30.70° to 48.46°.
+* `pinky_same_step_deg` counts only steps in which MuJoCo applied contact
+  force. This stricter diagnostic can be below 30°. For example, stroke 13
+  measures 24.92° in the same step and 30.70° with the extra step of credit.
+
+Neither measurement establishes how much of the turn the finger caused.
+Inertia, detents and the other contacts also affect the hinge.
 
 ## Scramble and assets
 

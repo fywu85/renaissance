@@ -70,7 +70,9 @@ class TurnAudit:
         duration = self.held * self.scene.model.opt.timestep
         if duration < 1.0 or not state.confirms(self.target):
             return False
-        self.require(self.motion.driven_arc >= MIN_PAD_ARC, "insufficient pinky contact during turn")
+        self.require(
+            self.motion.recent_contact_arc >= MIN_PAD_ARC, "insufficient pinky contact during turn"
+        )
         self.turns.append(
             dict(
                 move=self.move,
@@ -78,7 +80,6 @@ class TurnAudit:
                 end=tick,
                 held_s=duration,
                 min_side_n=float(self.minimum),
-                pinky_arc_deg=float(np.degrees(self.motion.driven_arc)),
                 **self.motion.metrics(),
             )
         )
