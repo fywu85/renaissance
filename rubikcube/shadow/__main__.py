@@ -42,6 +42,11 @@ def validate_actions(actions, starts, strokes):
 
 def run(output: Path, *, verify: bool, strokes: int | None):
     started = perf_counter()
+    mode = "verify" if verify else "solve"
+    report_path = output / f"{mode}.json"
+    if verify:
+        # A failed or interrupted recheck must not leave an old success report.
+        report_path.unlink(missing_ok=True)
     plan = pinky_two_phase_plan(BOARD)
     moves = pinky_quarters(plan)
     if apply_logical_moves(BOARD, moves) != SOLVED_STR:
@@ -56,6 +61,8 @@ def run(output: Path, *, verify: bool, strokes: int | None):
             actions, starts = record["actions"], record["starts"]
             expected = record["checkpoints"]
         validate_actions(actions, starts, count)
+        if expected.ndim != 1 or expected.dtype != np.dtype("U64"):
+            raise ValueError("expected a vector of SHA-256 checkpoint strings")
         events = dict(zip(starts, moves[:count], strict=True))
         budget = len(actions)
     else:
@@ -131,7 +138,7 @@ def run(output: Path, *, verify: bool, strokes: int | None):
     if not state.confirms(apply_logical_moves(BOARD, moves[:count])):
         raise RuntimeError("wrong final facelets")
     report = dict(
-        mode="verify" if verify else "solve",
+        mode=mode,
         mujoco=mujoco.__version__,
         seed=SEED,
         release_attempt=attempt,
@@ -151,9 +158,7 @@ def run(output: Path, *, verify: bool, strokes: int | None):
     report["wall_s"] = perf_counter() - started
     if not verify:
         np.savez_compressed(archive, actions=actions, starts=starts, checkpoints=checkpoints)
-    (output / (report["mode"] + ".json")).write_text(
-        json.dumps(report, indent=2, allow_nan=False) + "\n"
-    )
+    report_path.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     result = "Solved" if full else "Prefix complete"
     print(
         f"{result} with {end} commands, {len(checkpoints)} checkpoints and {audit.samples} native samples."

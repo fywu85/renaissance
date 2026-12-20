@@ -36,7 +36,8 @@ simulated time. Physics forecasting can take seconds between commands.
 
 The solve writes `solve.json` and `motors.npz`. Verification rebuilds the scene,
 resamples the release with the same seed and applies the recorded commands
-without constructing the policy. It writes `verify.json`. Both reports include
+without constructing the policy. It removes any previous `verify.json` before
+rechecking and writes a new one only on success. Both reports include
 the move sequence, per-turn measurements, final facelets and wall time.
 
 | Reference check | Expected |

@@ -115,12 +115,19 @@ class ReproductionTests(unittest.TestCase):
             replay = run(output, verify=True, strokes=1)
             for name in ("commands_sha256", "turns", "facelets", "native_samples", "opposed_samples"):
                 self.assertEqual(live[name], replay[name], name)
+            self.assertTrue((output / "verify.json").is_file())
             # A partial recording must never count as a solve.
             with self.assertRaises(ValueError):
                 run(output, verify=True, strokes=None)
+            self.assertFalse((output / "verify.json").exists())
+            self.assertTrue((output / "solve.json").is_file())
             path = output / "motors.npz"
             with np.load(path, allow_pickle=False) as record:
                 changed = dict(record)
+            # Single-column arrays would otherwise compare like scalar strings.
+            np.savez_compressed(path, **dict(changed, checkpoints=changed["checkpoints"][:, None]))
+            with self.assertRaisesRegex(ValueError, "checkpoint"):
+                run(output, verify=True, strokes=1)
             changed["actions"][0, 0] += 0.0001
             np.savez_compressed(path, **changed)
             with self.assertRaisesRegex(RuntimeError, "state mismatch"):
