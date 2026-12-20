@@ -11,6 +11,7 @@ There are two ways to run it.
 
 | Inputs and split | Sentences | Tensor2Tensor BLEU | SacreBLEU 13a | Fairseq-style BLEU | chrF2 |
 | --- | ---: | ---: | ---: | ---: | ---: |
+| Public stride-50 recipe, newstest2013 validation | 3,000 | **11.7512** | 11.7027 | 11.7553 | 41.0757 |
 | Expanded, newstest2013 validation | 3,000 | 21.7962 | 21.4416 | 21.7934 | 50.5136 |
 | Expanded, newstest2014 full monitored test | 3,003 | **24.3702** | 22.8022 | 23.5329 | 53.4266 |
 
@@ -20,7 +21,7 @@ The incoming translations already scored 21.7925 and 24.3645. The final decision
 
 The expanded system combined one Edinburgh-style phrase search with forward, reverse, hierarchical and word-piece searches. The searches used overlapping bitext preparations of 4,458,470 and 4,500,966 cleaned pairs. The latter included News Commentary v11. Their German word models used an additional 1,784,499,161 token occurrences from News Crawl, WMT supplements and Reuters before cross-corpus deduplication. Earlier bilingual news from 2008–12 supplied 13,071 pairs, including the 4,851 above. Some upstream decoder weights used validation for tuning. Repeated test scores informed development and selection. Test references were excluded from fitting and decoding. This is a monitored benchmark with extra data. A blind, matched-data comparison with the Transformer would require a different experiment.
 
-For the public example, the decoder sees 89,349 sampled pairs before tokenized length filtering and 88,875 afterwards. The selector sees a disjoint set of 4,485 training pairs. The compact inputs use one decoder and a smaller feature set. They serve as a runnable demonstration of the method. The published test score belongs to the expanded ensemble.
+For the public example, the decoder sees 89,349 sampled pairs before tokenized length filtering and 88,875 afterwards. The selector sees a disjoint set of 4,485 training pairs. The compact inputs use one decoder with default weights and a smaller feature set. On all 3,000 validation sentences the public consensus draft scored 11.7415. The selector changed 1,009 sentences and scored 11.7512. The public demonstration was evaluated on validation only. Its SHA-256 was `f5b6fc06e2f9ba67bc17de030f0f8e1abcf045e3d4907c66554bad548a4c234c`. Native toolchains and ties in decoder rankings can affect these bytes.
 
 ## Install
 
@@ -61,6 +62,8 @@ python run.py --workers 5 fit work/fit work/selector.json
 
 Moses normalizes punctuation, tokenizes, truecases and filters the bitext. The script aligns both directions with fast_align and symmetrizes them using grow-diag-final-and. It estimates a modified Kneser–Ney German 5-gram model, extracts phrases of up to five words and trains bidirectional monotone, swap and discontinuous reordering. It keeps the generated Moses feature weights. Set `LM_MEMORY` to change the default 1 GiB KenLM sorting budget. The native tools write intermediate files under the model directory and record absolute paths in the generated decoder configuration. Keep the model in place.
 
+To add your own German training text to the language model, provide it as the last argument in a separate build, for example `JOBS=10 bash moses.sh train work/extra work/data/bitext news.de`. This leaves the parallel alignments unchanged. If combining the two searches, decode each source file with each model, use distinct list prefixes, and supply both prefixes to each `prepare.py` command. No extra text was used for the public row in the table.
+
 ## Translate and evaluate
 
 ```bash
@@ -69,6 +72,7 @@ bash moses.sh decode work/model "$val" work/val-list
 python prepare.py validation "$val" work/val work/val-list --jobs 12
 python run.py --workers 5 translate work/val work/selector.json work/val.de --split validation
 python evaluate.py score validation --hyp work/val.de
+python evaluate.py score validation --hyp work/val/draft.de
 ```
 
 For a new English file use `input` in place of `validation` in preparation and translation, with new output paths. Each line is a sentence. Multiple list prefixes can follow the output folder in `prepare.py`. They must cover the same sentences in the same order. The selector processes a whole file at once, so partitioning the file can change its decisions.
