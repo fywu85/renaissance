@@ -251,3 +251,30 @@ They cannot be replaced by an index of JPEGs. The checkpoint digest,
 independent validation recount, raw-image checks, and final-stage refit
 document the parts verified here. A full from-scratch reproduction of
 Cohort would also require those upstream fits.
+
+## Candidate scores and active time
+
+[Download the CSV](candidate_scores.csv) for 22,084 comparisons from project
+ledgers, prediction files and result reports. Each `candidate_id` identifies
+a `study`, `candidate`, `split` and `panel`. Use `role` to find the selected
+model, controls and sweeps. `top1_pct` and `top5_pct` are 100 times the
+corresponding hit counts divided by `n_images`, rounded to six decimals.
+
+* `validation_full` covers all 50,000 official images. The 1,061 registry
+  rows use panels `Frozen before validation` and `Validation-tuned`. Additional
+  rows include the 4,624-setting rank fusion grid. Treat all validation
+  results except explicitly frozen rows as validation-tuned.
+* `validation_subset` gives unweighted sample or fold counts. The focused
+  sample oversamples errors.
+* `training` includes tuning fits, overlapping holdouts up to 50,000 images
+  and restricted 40-, 50- and 64-class trials.
+
+`active_hours` counts the union of research turns since 2026-11-21
+05:35:18.647 UTC. Idle gaps add zero and concurrent work counts once.
+Pinned filing times or retained file modification times can postdate scoring.
+Trials filed together share a time.
+
+Failed and superseded trials with scores remain. `same_order_as` links an
+earlier identical top-five ranking where verified. Blanks leave duplication
+undetermined. Lost records, unscored stops, optimizer traces and label-assisted
+oracles are excluded. No competition test scores are included.
