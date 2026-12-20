@@ -1,6 +1,7 @@
 """Deterministic checks of dense extraction and spatial pooling, without any weights."""
 
 from io import BytesIO
+from types import SimpleNamespace
 from unittest import TestCase
 
 import numpy as np
@@ -8,12 +9,20 @@ import torch
 from PIL import Image
 
 from appearance import orientation, sites
+from detectors import Detectors
 from patches import classify, moments_by_tile, pool, tiles
 from sift import fisher, normalize_components
 from views import tilt
 
 
 class TestPatches(TestCase):
+    def test_exemplar_rejects_all_near_copies(self):
+        copies = torch.ones((64, 1), dtype=torch.double)
+        model = SimpleNamespace(directions=copies)
+        photos = SimpleNamespace(bank=(copies, copies))
+        with self.assertRaisesRegex(ValueError, "distinct exemplar"):
+            Detectors.exemplar(model, photos, np.ones(2))
+
     def test_grids_and_fisher(self):
         rng = np.random.default_rng(293)
         rgb = rng.integers(0, 256, (51, 75, 3), dtype=np.uint8)
