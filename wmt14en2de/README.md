@@ -123,3 +123,14 @@ Each model fits the fraction of physically available credit with Poisson regress
 ## Data and software terms
 
 The repository contains original code and no corpus, downloaded scoring scripts, trained weights or translations. Users obtain the data directly from the providers and should check the applicable terms. The build retains the upstream licenses in the downloaded trees, including [fast_align's Apache 2.0 license](https://github.com/clab/fast_align/blob/cab1e9aac8d3bb02ff5ae58218d8d225a039fa11/LICENSE.txt) and [Moses's COPYING file](https://github.com/moses-smt/mosesdecoder/blob/08e782040189e0abb3b43a4ec9245e6179e39eca/COPYING). The scoring scripts are downloaded unchanged and verified by digest. Both public examples use only the public bitext for training. The expanded reconstruction can build a seed-controlled copy of [eflomal](https://github.com/robertostling/eflomal/tree/1fe2a43e3667fb2461736ddb48783ab0cf98a171) in the working directory. Its source and license remain in that checkout. The optional SRILM route requires a separately obtained installation.
+
+## Candidate history
+
+[Download the 18,050 score records](candidate_scores.csv). The project’s historical Tensor2Tensor ledgers supply 14,791 records. Four Edinburgh pilots and the two public recipes above add six full validation results. The remaining rows come from the development logs. The key is `track`, `phase`, `candidate_id`. We merged duplicate reports of one measurement and retained distinct variants, repeated controls and ties. `earlier` covers mixed training budgets, `parallel` uses only the reconstructed parallel data, `expanded` permits additional text and `public` identifies the stride-50 recipes.
+
+All rows use the Tensor2Tensor scorer above. Filter by `evaluation` before comparing scores.
+
+* `monitored_test` has 12,978 pairs of `validation_bleu` (3,000 newstest2013 sentences) and `test_bleu` (3,003 newstest2014 sentences). Another 1,792 rows are `validation_only`. Exclude the 27 `test_design` rows on the `test-fit` track from generalization comparisons because this phase included fitting on test references.
+* `screen_384` gives 3,177 sampling-weighted validation estimates in `screen_estimate`. `subset_2495` gives 76 measured development scores in `subset_bleu`. Neither fills the full-score columns.
+
+`active_hours` counts wall-clock hours from the first project work session, excluding breaks and counting concurrent work once. Times use the first recorded score commit, the later commit for pairs, or the logged screen time. Batches share a timestamp. Blanks mark unavailable or inapplicable values. For 155 pairs no timing evidence was available. The last timed entry is at 297.40949 hours.
