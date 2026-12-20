@@ -84,6 +84,8 @@ For a new English file use `input` in place of `validation` in preparation and t
 
 ### Reproduce the public five-search result
 
+The published five-search and expanded runs admitted some proposals that delete the first word of a hyphenated compound and join the preceding word to its suffix. For example, deleting `alt` in `ein alt-neu` produces `ein-neu`. Both replay recipes pass `--historical-compounds` to `propose.py` to reproduce those candidate lists. For new experiments omit the flag to reject such deletions. Regenerate the lists for both fitting and translation.
+
 After the stride-50 commands above, keep the compact model and both n-best lists. The following builds 18 native targets and runs the same expanded feature and decision code used in the monitored replay. It uses the first search plus distortion limits 0, 2, 4 and 8. It uses the German training side before and after cleaning as the two domain inputs. This example also uses the compact drafts for fitting and translation. Allow tens of GiB of memory and temporary disk.
 
 ```bash

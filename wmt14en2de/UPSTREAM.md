@@ -147,7 +147,7 @@ Alternatively supply the outputs of [ranks.py](ranks.py) directly. They consist 
 ```bash
 for split in fit validation; do
     python verify.py inputs "$r/inputs/$split" --split "$split"
-    python propose.py "$split" "$r/inputs/$split" "$r/models" "$r/$split" --jobs "$JOBS"
+    python propose.py "$split" "$r/inputs/$split" "$r/models" "$r/$split" --jobs "$JOBS" --historical-compounds
     python measure.py "$split" "$r/models" "$r/$split" --jobs "$JOBS"
     python verify.py batch "$r/$split" --split "$split"
 done
@@ -169,7 +169,7 @@ python ranks.py test "$test_en" "$r/inputs/test" --final-eval \
     --draft "$r/search/test/draft.de" --prior "$r/search/test/prior.de" \
     --printed "$r/search/test/printed.jsonl.gz"
 python verify.py inputs "$r/inputs/test" --split test --final-eval
-python propose.py test "$r/inputs/test" "$r/models" "$r/test" --jobs "$JOBS" --final-eval
+python propose.py test "$r/inputs/test" "$r/models" "$r/test" --jobs "$JOBS" --historical-compounds --final-eval
 python measure.py test "$r/models" "$r/test" --jobs "$JOBS" --final-eval
 python verify.py batch "$r/test" --split test --final-eval
 python run.py --workers 5 translate "$r/test" "$r/selector.json" "$r/test.de" --split test --final-eval
