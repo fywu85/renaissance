@@ -1,8 +1,8 @@
 # Renaissance
 
 Three classical systems for image classification, translation and dexterous manipulation.
-Each directory is self-contained. Run its commands from that directory in a separate
-Python environment. The pinned dependencies differ across projects.
+Run the commands from each task directory in a separate Python environment.
+The pinned dependencies and external data requirements differ across tasks.
 
 | Task | Method | What you can reproduce |
 | --- | --- | --- |
