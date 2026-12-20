@@ -19,6 +19,10 @@ from run import translate
 
 
 class EvaluationTest(unittest.TestCase):
+    def test_blank_corpus_rejected_before_reference_access(self):
+        with self.assertRaisesRegex(ValueError, "All hypotheses are blank"):
+            evaluate.evaluate(b" \t\n" * 3000, Path("."), "validation")
+
     def test_corpus_bleu(self):
         ref = "Das ist ein neuer Tag .\n".encode()
         self.assertAlmostEqual(evaluate.token_bleu(ref, ref)["score"], 100)

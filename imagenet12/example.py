@@ -74,6 +74,8 @@ def main():
         p.add_argument("source", type=Path)
     args = ap.parse_args()
     if args.action == "train":
+        if args.model.exists() or args.model.is_symlink() or not args.model.parent.is_dir():
+            ap.error("Use a new model path in an existing directory")
         paths = sorted(
             p for p in args.source.glob("*/*") if p.suffix.lower() in (".jpg", ".jpeg", ".png")
         )
