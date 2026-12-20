@@ -37,9 +37,11 @@ Use Linux x86-64, CPython 3.11.14, a C compiler, GNU Make and a shell. Run comma
 from this directory. The [PyTorch CPU wheel](https://pytorch.org/get-started/previous-versions/)
 suffices. [VLFeat 0.9.21](https://www.vlfeat.org/download.html) is built locally.
 See [the VLFeat license](native/VLFeat-COPYING) for the native code.
+The commands use uv to select the tested Python build and install pip. With
+a standalone CPython 3.11 installation, `python3.11 -m venv .venv` also works.
 
 ```bash
-python3.11 -m venv .venv
+uv venv --python 3.11.14 --seed .venv
 . .venv/bin/activate
 python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1
 python -m pip install -r requirements.txt
