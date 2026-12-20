@@ -64,6 +64,9 @@ class ForwardModel:
         lo, hi = self.limits.T
         return np.clip(2 * (targets - lo) / (hi - lo) - 1, -1, 1).astype(np.float32)
 
+    def targets(self, action):
+        return absolute_motor_targets(self.limits, action)
+
     def advance(self, d, a, *, contact_sample=None):
         set_motor_targets(self.limits, self.scene.actuators, d, a)
         self.integrate(d, contact_sample=contact_sample)
