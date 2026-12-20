@@ -11,10 +11,16 @@ You can rebuild all the selector inputs from **ranked translations, drafts, bili
 | Parallel evidence | Extraction, partition, seeded alignments, native training code and two word language models from three pinned archives |
 | German domain models | Preparation of the three bilingual streams and truecaser from the historical releases. Estimation and interpolation from 12 prepared streams, or packing from two ARPAs |
 | Human training answers | Extraction of the 4,851 earlier pairs from the organizers' WMT14 development archive |
-| Ranked German, drafts and incumbents | Importers for printed rankings and Moses lists. The original decoder ensemble and its translations must be supplied separately |
+| Ranked German, drafts and incumbents | Importers for printed rankings and Moses lists. Supply the original translations or generate replacements with your own models |
 | Proposals, clipped votes, training labels, bilingual and language scores, final decisions | Complete source and per-stage file digests |
 
 The historical ensemble combined different trained search systems, factored linguistic resources and intermediate decisions. Some training text and tools require separate access. The original rankings, drafts and incumbents cannot be recovered from the word models or the public baseline alone. [five.sh](five.sh) supplies an executable example using public substitutes. It does not reproduce the monitored result.
+
+## Verification boundary
+
+* Rebuilding from the parallel archives reproduced the 4,492,261 bilingual pairs, the seeded links and both trie models. Training the native estimators on these pairs and links reproduced all 32 files. Extracting earlier news and importing the original printed rankings also reproduced the recorded files.
+* We verified the prepared German training streams against their digests and repacked both original SRILM mixtures into byte-identical probing models. We exercised SRILM estimation and mixing with 40,000 rows from each stream. Full-scale SRILM estimation and retraining of the five upstream decoders were outside this verification.
+* Using the recorded translations and language resources, an isolated run regenerated the training and evaluation matrices, refit the selector and matched the [final output digests](FORMAT.md). Neither the digest checker nor the original final outputs participate in inference.
 
 ## Build
 
