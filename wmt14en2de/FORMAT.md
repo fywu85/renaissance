@@ -31,13 +31,13 @@ The `moses-phrase-v1` measurements include length, position, capitalization, rep
 
 ## Expanded measurements
 
-This optional interface is for labs with equivalent upstream measurements. The original input arrays and trained decoder ensemble are **not distributed**. This section documents the boundary of the verified replay. It is not a public download recipe for the 24.37 system.
+[The expanded recipe](UPSTREAM.md) generates these files with `propose.py` and `measure.py`. The latter also calls `expanded.pack`. Skip the packing command below when starting with its output. Labs that already have compatible arrays can start here.
 
 `expanded.py` packs the following arrays in a batch directory. It expects `offset.npy` and `valid.npy` as above and `base.npy` and `labels.npy` for fit only. Supply `options.gz` and, when applicable, `prior.de` for inference.
 
-* `measurements.npy` is an M-row float32 matrix. `columns.json` is a JSON list of unique column names. `SHARED` and `VARYING` in [expanded.py](expanded.py) specify the columns used and their order. They include direct and composed bilingual phrase evidence, reordering, support from multiple ranked lists, lexical probabilities in both directions, competition for English words and changes in four word language models.
+* `measurements.npy` is an M × 307 float32 matrix. `columns.json` is a JSON list of unique column names. `SHARED` and `VARYING` in [expanded.py](expanded.py) specify the columns used and their order. They include direct and composed bilingual phrase evidence, reordering, support from multiple ranked lists, lexical probabilities in both directions, competition for English words and changes in four word language models.
 * `risk.npy` is M × 2 × 4 × 8 float32. The axes represent proposal, loss or gain, n-gram order and statistic. Positions 0, 1 and 4 carry the number of changed occurrences, total posterior support and number with unanimous support.
-* `local.npy` is M × 2 × 4 × 8 float32. Its sides are before and after. For each order the fields are window count, observed support, fitted support, prior, lift, residual, mass and difference from a source-conditioned estimate. The window count is omitted from the model.
+* `local.npy` is stored as M × 64 float32 and viewed as M × 2 × 4 × 8 in row-major order. Its sides are before and after. For each order the fields are window count, observed support, fitted support, prior, lift, residual, mass and difference from a source-conditioned estimate. The window count is omitted from the model.
 
 The four widths are 25, 84, 28, 28. This yields 390 inputs per site and 278 per choice. A site receives the number of alternatives and per-column minima, means and maxima for its varying evidence. A choice instead receives its own measurements and deviations from the site means. Both include the shared measurements.
 
@@ -56,11 +56,11 @@ python evaluate.py score test --hyp work/expanded/test.de --final-eval
 
 ### Output identity
 
-The expanded recipe produced the following SHA-256 digests over complete detokenized UTF-8 files with LF line endings. The verification compared predictions with the original outputs only after decoding.
+The replay with the original expanded inputs produced the following SHA-256 digests over complete detokenized UTF-8 files with LF line endings. The verification compared predictions with the original outputs only after decoding.
 
 | Expanded file | SHA-256 |
 | --- | --- |
 | Validation | `2bbb2fe0e44fe6576c136142d593c39907213af0a503b6e155709cb1eb0fd6e2` |
-| Full test | `befd2b47029d946aa7b9bd39d760c4783ce3f8f4a43c1dddd3e6c90ca5f21338` |
+| Full monitored test | `befd2b47029d946aa7b9bd39d760c4783ce3f8f4a43c1dddd3e6c90ca5f21338` |
 
-Each refit used 128 trees per regressor, a maximum depth of five and a minimum leaf size of 120. The CPU training process used about 14.2 GiB peak resident memory with five concurrent estimators and four OpenMP threads per estimator. This figure excludes upstream candidate generation. Numerical differences in tree leaf values are possible across machines. The functional check is the sequence of choices and the resulting German text.
+Each refit used Poisson loss, 128 boosting iterations, at most 24 leaves per tree, maximum depth five, 128 histogram bins, a minimum leaf size of 120, learning rate 0.09, L2 regularization 4 and seed 2012. Early stopping was disabled. The CPU training process used about 14.2 GiB peak resident memory with five concurrent estimators and four OpenMP threads per estimator. This figure excludes upstream candidate generation. Numerical differences in tree leaf values are possible across machines. The functional check is the sequence of choices and the resulting German text.

@@ -2,26 +2,25 @@
 
 This directory contains a CPU phrase-based translator and the **Cautious** decision rule for selecting German phrase replacements. It uses word alignment, a phrase table, lexicalized reordering, a 5-gram language model, boosted decision trees and a length-constrained search. Neither training nor translation needs a neural model.
 
-There are two ways to run it.
-
-* **From public bitext.** Build a Moses decoder and learn when to edit its consensus translations. The complete commands below work from raw data. Multiple compatible Moses searches can supply alternatives.
-* **From the expanded ensemble's measurements.** Refit the full decision rule and reproduce its output given the upstream measurements, menus and incumbent translations. The [input contract and exact commands](FORMAT.md) specify this interface. The original five searches, their intermediate models, candidate files and licensed text are not bundled. Rebuilding that entire ensemble from raw text is outside this release.
+* **Train from public text.** The compact recipe below builds a Moses system and learns when to edit its consensus outputs. [five.sh](five.sh) also runs the full feature pipeline on five searches from this model. Both examples can be built without any historical model files.
+* **Reconstruct the expanded system from supplied translations.** [UPSTREAM.md](UPSTREAM.md) gives exact commands to rebuild evidence tables, ranking inputs, proposals, language scores, training labels and predictions. It identifies the original search outputs, drafts, incumbents and additional German resources required for the recorded result. [FORMAT.md](FORMAT.md) covers the array interface.
 
 ## Verified results
 
 | Inputs and split | Sentences | Tensor2Tensor BLEU | SacreBLEU 13a | Fairseq-style BLEU | chrF2 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Public stride-50 recipe, newstest2013 validation | 3,000 | **11.7512** | 11.7027 | 11.7553 | 41.0757 |
+| Public stride-50, compact, newstest2013 validation | 3,000 | 11.7512 | 11.7027 | 11.7553 | 41.0757 |
+| Public stride-50, five searches, newstest2013 validation | 3,000 | **11.9217** | 11.8856 | 11.9258 | 41.2168 |
 | Expanded, newstest2013 validation | 3,000 | 21.7962 | 21.4416 | 21.7934 | 50.5136 |
 | Expanded, newstest2014 full monitored test | 3,003 | **24.3702** | 22.8022 | 23.5329 | 53.4266 |
 
-**24.3702 is conditional on the expanded upstream inputs.** In an isolated environment we refit the five regressors on 4,851 earlier news pairs with 1,825,354 proposals at 372,922 printable sites. The new implementation matched every eligibility decision, every edit choice and both output files byte for byte. The largest absolute discrepancy between corresponding model predictions was below 5 × 10⁻¹³.
+**24.3702 requires the original expanded inputs.** The five trained search systems and their intermediate translations are unavailable in this distribution. With the original translations, we regenerated every proposal and measurement and refit the five regressors on 4,851 earlier news pairs with 1,825,354 proposals at 372,922 printable sites. The new implementation matched every eligibility decision, every edit choice and both output files byte for byte. The largest absolute discrepancy between corresponding model predictions was below 5 × 10⁻¹³.
 
 The incoming translations already scored 21.7925 and 24.3645. The final decision changed 17 validation sentences and seven test sentences. The test difference was +0.0057 BLEU. A paired bootstrap over articles with 2,000 resamples gave a 95% interval of [−0.0008, +0.0152]. This interval omits model selection. There is no clear evidence that the small difference generalizes.
 
-The expanded system combined one Edinburgh-style phrase search with forward, reverse, hierarchical and word-piece searches. The searches used overlapping bitext preparations of 4,458,470 and 4,500,966 cleaned pairs. The latter included News Commentary v11. Their German word models used an additional 1,784,499,161 token occurrences from News Crawl, WMT supplements and Reuters before cross-corpus deduplication. Earlier bilingual news from 2008–12 supplied 13,071 pairs, including the 4,851 above. Some upstream decoder weights used validation for tuning. Repeated test scores informed development and selection. Test references were excluded from fitting and decoding. This is a monitored benchmark with extra data. A blind, matched-data comparison with the Transformer would require a different experiment.
+The expanded system combined one Edinburgh-style phrase search with forward, reverse, hierarchical and word-piece searches. The searches used overlapping bitext preparations of 4,458,470 and 4,500,966 cleaned pairs. The latter included News Commentary v11. Their German word models used an additional 1,784,499,161 token occurrences from News Crawl, WMT supplements and Reuters before cross-corpus deduplication. Earlier bilingual news from 2008–12 supplied 13,071 pairs, including the 4,851 above. Some upstream decoder weights used validation for tuning. Repeated test scores informed development and selection. Historical corpus filtering used overlap fingerprints to reject training rows. Test references supplied no labels or decoding features. This is a monitored benchmark with extra data. A blind, matched-data comparison with the Transformer would require a different experiment.
 
-For the public example, the decoder sees 89,349 sampled pairs before tokenized length filtering and 88,875 afterwards. The selector sees a disjoint set of 4,485 training pairs. The compact inputs use one decoder with default weights and a smaller feature set. On all 3,000 validation sentences the public consensus draft scored 11.7415. The selector changed 1,009 sentences and scored 11.7512. The public demonstration was evaluated on validation only. Its SHA-256 was `f5b6fc06e2f9ba67bc17de030f0f8e1abcf045e3d4907c66554bad548a4c234c`. Native toolchains and ties in decoder rankings can affect these bytes.
+For both public examples the decoder sees 89,349 sampled pairs before tokenized length filtering and 88,875 afterwards. The selector sees a disjoint set of 4,485 training pairs. The compact inputs use one decoder with default weights and a smaller feature set. On all 3,000 validation sentences the public consensus draft scored 11.7415. The selector changed 1,009 sentences and scored 11.7512. The compact output's SHA-256 was `f5b6fc06e2f9ba67bc17de030f0f8e1abcf045e3d4907c66554bad548a4c234c`. The five-search run changed 1,174 sentences relative to the same draft. Its SHA-256 was `555716c943d76caed98cf7396005a0c0d0cac21931db6728be0525f9d5fb5dd0`. We evaluated both public configurations on validation only. Compiler differences and ranking ties can affect these bytes.
 
 ## Install
 
@@ -37,7 +36,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4
 python -m unittest -v
 ```
 
-The tests use invented sentences and require no network or native decoder. For the public training path, build [fast_align](https://github.com/clab/fast_align) and [Moses including KenLM](https://github.com/moses-smt/mosesdecoder) at the revisions pinned in [build.sh](build.sh). If the libraries are in custom prefixes set `CMPH_ROOT` and pass `--with-boost=PREFIX` after `work/tools`. Make the corresponding shared libraries visible to the dynamic linker.
+The tests use invented sentences and require no network. The three native checks run once the native programs are built. They are skipped on a Python-only installation. For the public training path, build [fast_align](https://github.com/clab/fast_align) and [Moses including KenLM](https://github.com/moses-smt/mosesdecoder) at the revisions pinned in [build.sh](build.sh). If the libraries are in custom prefixes set `CMPH_ROOT` and pass `--with-boost=PREFIX` after `work/tools`. Make the corresponding shared libraries visible to the dynamic linker.
 
 ```bash
 JOBS=8 bash build.sh work/tools
@@ -62,7 +61,7 @@ python run.py --workers 5 fit work/fit work/selector.json
 
 Moses normalizes punctuation, tokenizes, truecases and filters the bitext. The script aligns both directions with fast_align and symmetrizes them using grow-diag-final-and. It estimates a modified Kneser–Ney German 5-gram model, extracts phrases of up to five words and trains bidirectional monotone, swap and discontinuous reordering. It keeps the generated Moses feature weights. Set `LM_MEMORY` to change the default 1 GiB KenLM sorting budget. The native tools write intermediate files under the model directory and record absolute paths in the generated decoder configuration. Keep the model in place.
 
-To add your own German training text to the language model, provide it as the last argument in a separate build, for example `JOBS=10 bash moses.sh train work/extra work/data/bitext news.de`. This leaves the parallel alignments unchanged. If combining the two searches, decode each source file with each model, use distinct list prefixes, and supply both prefixes to each `prepare.py` command. No extra text was used for the public row in the table.
+To add your own German training text to the language model, provide it as the last argument in a separate build, for example `JOBS=10 bash moses.sh train work/extra work/data/bitext news.de`. This leaves the parallel alignments unchanged. If combining the two searches, decode each source file with each model, use distinct list prefixes, and supply both prefixes to each `prepare.py` command. Neither public run used extra text.
 
 ## Translate and evaluate
 
@@ -77,7 +76,22 @@ python evaluate.py score validation --hyp work/val/draft.de
 
 For a new English file use `input` in place of `validation` in preparation and translation, with new output paths. Each line is a sentence. Multiple list prefixes can follow the output folder in `prepare.py`. They must cover the same sentences in the same order. The selector processes a whole file at once, so partitioning the file can change its decisions.
 
-Use the following commands only for an intended test evaluation after fixing the system.
+### Reproduce the public five-search result
+
+After the stride-50 commands above, keep the compact model and both n-best lists. The following builds 18 native targets and runs the same expanded feature and decision code used in the monitored replay. It uses the first search plus distortion limits 0, 2, 4 and 8. It uses the German training side before and after cleaning as the two domain inputs. This example also uses the compact drafts for fitting and translation. Allow tens of GiB of memory and temporary disk.
+
+```bash
+make -j8 -f native/Makefile
+python -m unittest -v
+JOBS=12 bash five.sh
+python evaluate.py score validation --hyp work/five/validation.de
+```
+
+The measured result is **11.9217 Tensor2Tensor BLEU** on all 3,000 validation sentences. The complete scoring JSON includes the output digest. See [the reconstruction guide](UPSTREAM.md) to substitute your own bilingual data, trained German models and search lists.
+
+### Optional compact test command
+
+Use the following commands only for an intended test evaluation after fixing the compact system.
 
 ```bash
 test_en=$(python evaluate.py source test --final-eval)
@@ -100,4 +114,4 @@ Each model fits the fraction of physically available credit with Poisson regress
 
 ## Data and software terms
 
-The repository contains original code and no corpus, downloaded scoring scripts, trained weights or translations. Users obtain the data directly from the providers and should check the applicable terms. The build retains the upstream licenses in the downloaded trees, including [fast_align's Apache 2.0 license](https://github.com/clab/fast_align/blob/cab1e9aac8d3bb02ff5ae58218d8d225a039fa11/LICENSE.txt) and [Moses's COPYING file](https://github.com/moses-smt/mosesdecoder/blob/08e782040189e0abb3b43a4ec9245e6179e39eca/COPYING). The scoring scripts are downloaded unchanged and verified by digest. The public recipe makes no request for the expanded monolingual corpora.
+The repository contains original code and no corpus, downloaded scoring scripts, trained weights or translations. Users obtain the data directly from the providers and should check the applicable terms. The build retains the upstream licenses in the downloaded trees, including [fast_align's Apache 2.0 license](https://github.com/clab/fast_align/blob/cab1e9aac8d3bb02ff5ae58218d8d225a039fa11/LICENSE.txt) and [Moses's COPYING file](https://github.com/moses-smt/mosesdecoder/blob/08e782040189e0abb3b43a4ec9245e6179e39eca/COPYING). The scoring scripts are downloaded unchanged and verified by digest. Both public examples use only the public bitext for training. The expanded reconstruction can build a seed-controlled copy of [eflomal](https://github.com/robertostling/eflomal/tree/1fe2a43e3667fb2461736ddb48783ab0cf98a171) in the working directory. Its source and license remain in that checkout. The optional SRILM route requires a separately obtained installation.
