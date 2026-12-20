@@ -50,6 +50,11 @@ the move sequence, per-turn measurements, final facelets and wall time.
 | Matching integration checkpoints | 476 |
 | Additional solved hold | 501 samples over 1 s |
 
+On an AMD EPYC 7763, a clean installation generated and graded the commands
+in 913.5 s. A separate replay took 324.1 s. The weakest supporting side
+carried at least 1.216 N during strokes, and the little finger drove 30.70° to
+48.46° of each turn. In the final hold the maximum layer error was 2.73°.
+
 The reference `commands_sha256` is
 `a540b0de6dd1b0e8f1cdf070dfcdcfe851786e7a45918407e2eab2dad96c6b21`.
 This hashes the row-major little-endian float32 command matrix. The archive
