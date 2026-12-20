@@ -38,6 +38,8 @@ train)
         truecase "$lang" < "tmp/tok.$lang" > "tmp/true.$lang"
     done
     perl "$scripts/training/clean-corpus-n.perl" -ratio 9 tmp/true en de corpus 1 80
+    # Keep the unfiltered target stream for the second domain score in five.sh.
+    mv tmp/true.de unfiltered.de
     paste corpus.en corpus.de | sed 's/\t/ ||| /' > tmp/joined
     # One thread per alignment direction avoids concurrent updates to lexical counts.
     "$align/fast_align" -i tmp/joined -d -o -v -I 5 > tmp/forward

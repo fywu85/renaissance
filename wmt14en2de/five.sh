@@ -9,7 +9,7 @@ mkdir "$dir"
 bash fit_evidence.sh "$model/corpus" "$model/links.grow-diag-final-and" "$dir/models"
 # Use the same German side after and before length filtering as the two domain proxies.
 bash fit_lms.sh "$model/corpus.de" "$dir/models" "$model/case.de" \
-    "$model/corpus.de" "$model/tmp/true.de"
+    "$model/corpus.de" "$model/unfiltered.de"
 
 for split in fit validation; do
     args=()
