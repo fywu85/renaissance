@@ -31,6 +31,8 @@ class SimulationTests(unittest.TestCase):
         paths = calibrated_targets()
         names = {entry.motion for entry in (*PIVOTS, *RETURNS)}
         names.update(ROLLS)
+        names.update({"roll_after_clockwise", "wrist", "align", "advance_for_roll", "align_for_roll"})
+        names.update({"brace", "present", "sweep", "release", "repeat", "third"})
         names.update(key for landing in RETURNS for key in landing.alternatives)
         self.assertFalse(names.difference(paths))
         for name, targets in paths.items():
@@ -94,6 +96,8 @@ class SimulationTests(unittest.TestCase):
 class ReproductionTests(unittest.TestCase):
     def test_recording_validation(self):
         a = np.zeros((3, 20), dtype=np.float32)
+        with self.assertRaises(ValueError):
+            validate_actions(a, np.empty(0, dtype=np.int64), 0)
         for indexes in ([1, 1], [1, 0], [-1, 1], [0, 3], [0]):
             with self.assertRaises(ValueError):
                 validate_actions(a, np.array(indexes), 2)

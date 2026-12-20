@@ -31,7 +31,8 @@ def validate_actions(actions, starts, strokes):
     ):
         raise ValueError("expected finite normalized float32 commands with 20 columns")
     if (
-        starts.shape != (strokes,)
+        strokes < 1
+        or starts.shape != (strokes,)
         or starts.dtype != np.int64
         or starts[0] < 0
         or starts[-1] >= len(actions)
