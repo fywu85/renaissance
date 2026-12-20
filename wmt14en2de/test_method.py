@@ -10,6 +10,7 @@ from balance import allocate
 from cautious import Sites, estimates, fit
 from menus import transfer
 from run import translate
+from prepare import blocks, copies, measure, orders
 
 import evaluate
 
@@ -104,3 +105,40 @@ class CautiousTest(unittest.TestCase):
         _, allowed = transfer(row, (near.replace(" .", "."), near),
                               np.array([[1, 1, 1]]), np.array([True]))
         self.assertFalse(allowed)
+
+
+class ProposalTest(unittest.TestCase):
+    @staticmethod
+    def candidate(words, score=0., links="0=0 1=1 2=2 3=3 4=4 5=5"):
+        return (0, words.replace(" .", "."), words.split(), score, words.split(), links.split())
+
+    def test_clip_repeated_words(self):
+        long = copies("Sie lacht und sie lacht und sie lacht".split())
+        short = copies("Sie lacht und sie lacht".split())
+        self.assertEqual(orders(long & short), [5, 4, 3, 2])
+        self.assertEqual(orders(long - short), [3, 3, 3, 3])
+
+    def test_aligned_edits_and_labels(self):
+        original = "Wir sehen das alte Haus ."
+        target = "Wir sehen das neue Haus ."
+        rows = [self.candidate(original), self.candidate(target, -2),
+                self.candidate("Wir sehen das große Haus .", -3)]
+        menu, features, hits = measure(([rows], target))
+        self.assertEqual(menu[0][1], original)
+        self.assertEqual(len(menu), 3)
+        self.assertEqual(features[0][0], (3, 1, 1))
+        self.assertEqual(features[0][-1], [1, 2, 3, 3])
+        np.testing.assert_array_equal(np.add(hits, features[0][-1]), [6, 5, 4, 3])
+        self.assertEqual(features[1][-1], [0, 0, 0, 0])
+        unlabeled = measure(([rows], None))
+        self.assertEqual(menu, unlabeled[0])
+        self.assertIsNone(unlabeled[2])
+        for a, b in zip(features, unlabeled[1]):
+            self.assertEqual(a[:-1], b[:-1])
+            self.assertIsNone(b[-1])
+
+    def test_reversed_blocks_require_adjacency(self):
+        item = self.candidate("rote Blumen blühen", links="1=0 0=1 3=2")
+        chunks = list(blocks(item))
+        self.assertIn(((0, 2), 0, 2), chunks)
+        self.assertNotIn(((0, 4), 1, 3), chunks)
