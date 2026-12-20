@@ -1,0 +1,251 @@
+# ImageNet-1K with Fisher vectors and training-image retrieval
+
+**Cohort** predicts five WordNet synsets from a single photograph. It combines
+classical image descriptors, linear classifiers, a two-stage patch kernel and
+comparisons to training photographs. The public code implements CPU inference,
+parameter export, final-stage refitting and independent scoring. It includes a
+small Fisher classifier that can be trained from scratch.
+
+| Frozen model | Split | Top 1 | Top 5 |
+| --- | --- | ---: | ---: |
+| Cohort | ILSVRC2012 validation, 50,000 images, **validation-tuned** | 32,088 (64.176%) | 41,602 (83.204%) |
+
+The original evaluation used the same frozen parameters for all images.
+The model and settings were selected using validation failures and scores.
+These figures measure performance on a reused selection set. There is no
+competition test result. This system includes methods developed after 2012.
+
+## What you can reproduce
+
+| Inputs you have | What you can run |
+| --- | --- |
+| Code and dependencies | Offline image-to-ranking tests, including training on generated images |
+| A small folder of labeled photos | Train and use the two-channel example below |
+| Original devkit and an ordered validation TSV | Recount top 1 and top 5 without any model |
+| A matching fitted checkpoint and original ImageNet archives | Run Cohort on JPEGs or the validation split |
+| Checkpoint and four extra training-measurement files | Refit and verify all 29 final coefficients |
+
+**ImageNet alone is insufficient to reproduce the reported model with this
+repository.** No checkpoint, measurements, predictions or ImageNet files are
+distributed here. To run Cohort, obtain the fitted data-only export from an
+authorized holder, or use the original CPU bundle. The final section explains
+the missing upstream training stages.
+
+## Install and test
+
+Use Linux x86-64, CPython 3.11.14, a C compiler, GNU Make and a shell. Run commands
+from this directory. The [PyTorch CPU wheel](https://pytorch.org/get-started/previous-versions/)
+suffices. [VLFeat 0.9.21](https://www.vlfeat.org/download.html) is built locally.
+See [the VLFeat license](native/VLFeat-COPYING) for the native code.
+
+```bash
+python3.11 -m venv .venv
+. .venv/bin/activate
+python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1
+python -m pip install -r requirements.txt
+curl -fL https://www.vlfeat.org/download/vlfeat-0.9.21.tar.gz -o vlfeat-0.9.21.tar.gz
+python build.py vlfeat-0.9.21.tar.gz
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -m unittest -v
+```
+
+The build checks the source archive SHA-256 and the binding checks the library
+version. Rebuild on each target platform. The tests require no network or
+external data after setup. `python -m unittest -v test_example` generates nine
+training JPEGs and three queries, fits and reloads a model and checks every
+winner. Other tests cover the devkit row format, ties, gallery statistics,
+per-channel normalization, geometric pooling, training exclusions, optimizer
+derivatives and export integrity.
+
+For your own small dataset place JPEG or PNG files in `data/small/<class>/`
+with at least two classes. Keep query images outside that tree.
+
+```bash
+mkdir -p output
+python example.py train output/example.npz data/small
+python example.py predict output/example.npz data/query.jpg
+```
+
+This example uses the same RootSIFT, RGB and improved Fisher operators. It
+samples up to 128 sites per image with seed 2012, fits two 16-dimensional
+PCAs, appends position and fits eight diagonal Gaussians per channel with
+12 EM steps. A 576-dimensional gallery and linear-kernel ridge fit with
+penalty 0.1 make this suitable for small datasets. Its dense training solve
+scales cubically in image count. Its weights and results are separate from Cohort.
+
+## Supply or export the frozen model
+
+`--weights` accepts either directory format below. Place `MANIFEST.json` at
+the root. All parameter names are relative to it. The reader pins the manifest,
+checks file sizes and SHA-256 on first use, disables pickle and never imports
+code from the bundle.
+
+| Directory | SHA-256 of MANIFEST.json |
+| --- | --- |
+| Original CPU bundle | `ae99a77e2848b6b45c20c7d6704f79bdab3468680fc0e6d847c4e51b11fb98e8` |
+| Data-only export | `f80c7aa79085cb9b16f6f473488bd6e48c9391988e83f7a90f5aa13bda0ed336` |
+
+An original bundle holder can verify the required files **in place** with
+`python export.py check /path/to/cpu-bundle`. To make a separate export, use a
+new destination. Keep the result private unless you have distribution rights.
+
+```bash
+python export.py export /path/to/cpu-bundle /path/to/new-export
+python export.py check /path/to/new-export
+```
+
+The export retains 352 files (664,926,354,950 bytes plus the manifest).
+It strips training records, comparison models, unused array members and
+software. On one filesystem, `--link` on the export command shares unchanged
+files as hard links. Keep both trees read-only. A write to either link changes
+both. Always run `check` on the destination, especially after linking.
+It checks the data bytes against the pinned inventory.
+
+## Prepare ILSVRC2012
+
+Obtain the original data under the [ILSVRC2012 access terms](https://image-net.org/challenges/LSVRC/2012/).
+Place `ILSVRC2012_img_train.tar`, `ILSVRC2012_img_val.tar` and
+`ILSVRC2012_devkit_t12.tar.gz` in one directory, keeping the nested training
+tars intact. The image archives need about 155 GB. Replace the paths below
+with your own. Use new filenames for generated outputs.
+
+```bash
+DATA=/path/to/archives
+MODEL=/path/to/new-export
+mkdir -p output
+python images.py "$DATA" output/images.npz
+```
+
+Preparation checks the archive digests, devkit metadata and validation labels,
+the 1,000 synsets and per-class counts, the 1,281,167 training images and the
+50,000 one-based validation IDs. It writes byte offsets without extracting
+images. Keep the archives unchanged. Prediction checks the index and class
+order and uses no devkit labels. Up to 96 training JPEGs are retrieved for
+each query, so even a single new image needs the original **training** tar.
+
+## Predict and evaluate
+
+```bash
+python predict.py --weights "$MODEL" --archives "$DATA" --index output/images.npz data/query.jpg
+python predict.py --weights "$MODEL" --archives "$DATA" --index output/images.npz \
+    --validation --first 1 --last 2 --output output/two.tsv
+python predict.py --weights "$MODEL" --archives "$DATA" --index output/images.npz \
+    --validation --batch 512 --output output/val.tsv
+python score.py output/val.tsv "$DATA/ILSVRC2012_devkit_t12.tar.gz"
+```
+
+The CLI accepts multiple filenames per invocation. It writes `image` and
+`top1` through `top5` as tab-separated columns. Scores are ranked in decreasing
+order, breaking final ties by ascending synset. For a distributed run use
+disjoint inclusive ranges and concatenate the rows in numeric order with
+one header. `score.py` rejects partial, duplicate or reordered validation
+rows, invalid synsets and repeated choices. The original TSV had SHA-256
+`1fcc434dac136db6b89708ed6611b8c1a5588ac31eb0663e5bb32dc5726e243a`.
+
+### Resources and verification
+
+Plan for 64 GiB of RAM per process for modest batches and fast local storage.
+A batch reads all 40 projection files (645.50 GB) once for multiplication.
+First use also hashes each file. Responses cost another 9.85 MB per image,
+plus 0.52 MB per descriptor. At batch size 512 a full run makes 98 passes,
+about 63 TB of projection reads before caching. Larger batches trade RAM for
+fewer passes. Other queries never contribute evidence for the current query.
+
+* The independent scorer recomputed the table from all 50,000 original rows.
+  The archive index matched the verified IDs, byte offsets and sizes for all
+  1,331,167 JPEGs.
+* The port replayed two training JPEGs and validation images 1 and 50,000.
+  All 20 predicted synsets matched in order. This was an implementation
+  check. The port has not rerun all 50,000 JPEGs.
+* On an AMD EPYC 7513, one CPU thread, the four-image front end including
+  startup took 188.0 s with peak RSS 22.73 GiB. The separate gallery pass
+  including first-use hashing and patch extraction took 876.3 s with peak
+  RSS 22.49 GiB. These runs used a shared filesystem and overlapped.
+  They are separate stage measurements. A combined process holds both
+  sets of parameters. The checks used PyTorch 2.5.1+cu121 with CUDA
+  disabled. The CPU-only installation above avoids GPU packages.
+* Different JPEG decoders, floating-point kernels and batch sizes can
+  change low bits and close rankings. Preserve the ordered TSV when
+  comparing runs.
+
+## Refit the final classifier
+
+This **optional** stage needs the frozen class kernel, gallery calibration
+and four original training-only NPZs in addition to the code. The original
+fit used 3,607 queries from the ILSVRC2012 training set. Several upstream
+measurements came from temporary fits excluding those photographs.
+Rescoring training images with the final deployed weights would leak labels.
+No validation image is used for fitting.
+
+```bash
+TRAIN=/path/to/training-measurements
+python fit.py --weights "$MODEL" --patch "$TRAIN/patch.npz" \
+    --gallery "$TRAIN/gallery.npz" --proposals "$TRAIN/proposals.npz" \
+    --multiview "$TRAIN/multiview.npz" --output output/refit.npz
+```
+
+Pass `--refit output/refit.npz` to `predict.py` to substitute this head.
+The filenames below are aliases. Photo keys are relative training names.
+Class columns are in ascending WNID order. Labels and ranks index those
+columns from zero. The reader verifies row joins by photo key.
+
+| Input | Required NPZ fields | Original SHA-256 |
+| --- | --- | --- |
+| patch | photos, words, labels, patch [3607,1000] | `6e07d3ced333d7cc3fdfbc72f5e0adc582c4b45fbd2a4a4d53c9a07a514362e3` |
+| gallery | photos, classes, support [7,3607,1000] | `ed4281fa280e9f720fe7765707c6f89630c1036decfdf5c5bb5d55f44293fa75` |
+| proposals | names, classes, hundred [3607,100], stats [3607,12,4] | `d2f82a8639b7e58dd6d5c401b0cee38cf4c3733b2870be4bf86106377392b931` |
+| multiview | names, classes, parent [4000,1000] | `2d886e13f929b08e4b23a74d8bad7905bcc6ea64b61fa9b21ecdcda2d1e46835` |
+
+The score is shared across classes. Six response fields are standardized
+within each photograph. For each class the fit estimates the mean and
+population standard deviation of each field on training negatives,
+excluding the current observation when constructing its fitting row.
+The objective is the sum of multinomial negative log likelihoods plus
+half the squared norm of the slopes in standardized units. Newton's
+method starts at zero with backtracking and a maximum absolute gradient
+tolerance of 1e-6. The replay converged in 10 steps (1.32e-8), with
+maximum absolute coefficient difference 6.61e-13 from the frozen fit.
+
+## What the model computes
+
+1. [Dense features](features.py) use five half-octave scales, a 100,000-pixel
+   cap, stride four and 24-pixel patches. RootSIFT and 4×4 RGB cell means
+   and deviations get separate PCAs, position coordinates and diagonal
+   GMMs. The global [improved Fisher](https://www.vlfeat.org/applications/apps.html)
+   representation has 2 × 2 × 1,024 × 66 = 270,336 components.
+2. [Fifteen score vectors](front.py) include SVMs, directed visual-word
+   pairs, wavelet scattering, a hidden Markov tree, spatial match kernels,
+   deformable templates and a two-stage [ConvRFM](https://arxiv.org/abs/2309.00570).
+   This last branch uses patch metrics learned with average gradient outer
+   products and ridge regression. Its forward map includes convolutions,
+   positive-part nonlinearities and pooling. This distinction matters for
+   benchmarks that exclude neural-like operations even in kernel methods.
+   No pretrained neural features, distillation or external training images
+   enter the classifier.
+3. [Nominations](nominations.py) combine class profiles and score gaps.
+   [Rank fusion](rankings.py) also uses training-photo votes and affine
+   reconstruction. [Views](views.py) add evidence across reflections, scale
+   origins and crops. For the top twelve classes, [local verification](photos.py)
+   compares reciprocal patch matches to eight training photos per class.
+4. A [second representation](patches.py) uses paired scales, a learned
+   patch distance, spectral pooling, partial correlations and tile
+   statistics. Its 65,536-dimensional descriptor feeds a [gallery](gallery.py)
+   of 1,231,167 training references. The retrieval bank used for local
+   matches has 1,069,167 entries. The two populations serve different roles.
+5. [Cohort](cohort.py) combines shortlist evidence and the six fields with
+   class similarity, within-image covariance and the training-background
+   adjustment. It scores all 1,000 classes, including those outside the
+   shortlist. Names and image IDs only address data or label output rows.
+
+### Scope of reproducibility
+
+This port starts the large system at the fitted-parameter boundary.
+It omits the original training splits and fitting programs for the
+dictionaries and metrics, the fifteen classifiers and their alternate
+heads, class templates and rank calibrations, the retrieval and spectral
+projection banks, the class kernel and the held-training measurements.
+The projection matrices contain fitted directions and intercepts.
+They cannot be replaced by an index of JPEGs. The checkpoint digest,
+independent validation recount, raw-image checks, and final-stage refit
+document the parts verified here. A full from-scratch reproduction of
+Cohort would also require those upstream fits.
