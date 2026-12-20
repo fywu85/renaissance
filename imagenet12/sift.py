@@ -21,7 +21,6 @@ def library():
     lib = ct.CDLL(str(path))
     flags = ("C_CONTIGUOUS", "ALIGNED")
     f32 = np.ctypeslib.ndpointer(dtype=np.float32, flags=flags)
-    i32 = np.ctypeslib.ndpointer(dtype=np.int32, flags=flags)
     n, size = ct.c_int, ct.c_size_t
     lib.vl_get_version_string.restype = ct.c_char_p
     if lib.vl_get_version_string() != b"0.9.21":
@@ -29,15 +28,13 @@ def library():
     lib.keypoint_sift.argtypes = [f32, n, n, n, f32, f32]
     lib.dense.argtypes = [f32, n, n, n, f32, n]
     lib.streamed_fisher.argtypes = [f32, f32, size, size, f32, f32, f32, size, size]
-    lib.normalize_fisher_components.argtypes = [
+    lib.normalize_fisher_pairs.argtypes = [
         f32,
         f32,
         size,
         size,
         size,
         size,
-        i32,
-        n,
         ct.c_double,
     ]
     return lib
@@ -71,38 +68,27 @@ def fisher(x, means, variances, priors):
 
 
 CHANNELS, COMPONENTS, WIDTH = 2, 1024, 66
-ARMS = ("coherent", "scrambled", "identity")
 
 
-@lru_cache(maxsize=4)
-def shifts(seed, channels=CHANNELS, components=COMPONENTS, width=WIDTH):
-    return np.random.default_rng(seed).integers(0, components, (channels, width), dtype=np.int32)
-
-
-def normalize_components(x, arm, seed, channels=CHANNELS, components=COMPONENTS, width=WIDTH):
+def normalize_components(x, channels=CHANNELS, components=COMPONENTS, width=WIDTH):
     v = np.asarray(x)
     if (
-        arm not in ARMS
-        or v.dtype != np.float32
+        v.dtype != np.float32
         or v.ndim not in (1, 2)
         or min(channels, components, width) < 1
         or not v.size
         or v.shape[-1] != channels * 2 * components * width
     ):
         raise ValueError("Invalid Fisher coordinates, layout or grouping")
-    if arm == "identity":
-        return v
     batch = np.ascontiguousarray(v.reshape(-1, v.shape[-1]))
     out = np.empty_like(batch)
-    error = library().normalize_fisher_components(
+    error = library().normalize_fisher_pairs(
         batch,
         out,
         len(batch),
         channels,
         components,
         width,
-        shifts(seed, channels, components, width),
-        int(arm == "scrambled"),
         0.5 / np.sqrt(components),
     )
     if error:

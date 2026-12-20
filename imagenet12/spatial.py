@@ -8,8 +8,6 @@ import torch.nn.functional as F
 from PIL import Image
 
 SIDE, CELL, LEVELS = 24, 8, 4
-BLOCKS = (18, 59, 59, 6)
-CENTERS, RANK = 256, 128
 BINS = (1, 2, 3)
 
 

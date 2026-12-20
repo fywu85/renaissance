@@ -6,9 +6,6 @@ import numpy as np
 import torch
 from PIL import Image
 
-LEVELS = 7
-STATES = 4
-DIMENSIONS = 12
 COLOR = np.asarray(
     [
         [1 / np.sqrt(3), 1 / np.sqrt(2), 1 / np.sqrt(6)],

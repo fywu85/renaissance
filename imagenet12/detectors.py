@@ -68,7 +68,7 @@ class Detectors:
 
     def pair(self, query, opponent):
         """For each class, normalize its pairwise log odds against all alternatives."""
-        v = normalize_components(opponent, "coherent", 22419923, 1, 512, 98)
+        v = normalize_components(opponent, 1, 512, 98)
         color = v @ self.basis["basis"] + self.basis["offset"]
         margins = []
         views = (gallery_input(query[None]), color[None])
@@ -119,9 +119,7 @@ class Color:
             global_pair.append(fisher(x, *params))
             centered_pair.append(fisher(x[selected], *params))
         return [
-            normalize_components(np.stack(pair), "coherent", 22419923, 1, 512, 98).mean(
-                0, dtype=np.float64
-            )
+            normalize_components(np.stack(pair), 1, 512, 98).mean(0, dtype=np.float64)
             for pair in (global_pair, centered_pair)
         ]
 

@@ -222,7 +222,7 @@ class Ranks:
     def field(self, blob):
         inputs = (blob, reflected_pixels(BytesIO(blob)).getvalue())
         x = np.stack([encode(b, CFG, self.photos.encoder) for b in inputs])
-        z = normalize_components(x, "coherent", self.views.seed)
+        z = normalize_components(x)
         w = self.weights
 
         def project(x, key):

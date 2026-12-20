@@ -99,11 +99,15 @@ def converted(cp):
 
 
 def verify(cp):
-    for i, key in enumerate(sorted(cp.files), 1):
+    keys = sorted(cp.files) if cp.portable else inventory(cp)
+    for i, key in enumerate(keys, 1):
         cp.file(key)
-        if i % 25 == 0 or i == len(cp.files):
-            print(f"Verified {i}/{len(cp.files)}", flush=True)
-    print(f"{sum(t['bytes'] for t in cp.files.values()):,} bytes")
+        if i % 25 == 0 or i == len(keys):
+            print(f"Verified {i}/{len(keys)}", flush=True)
+    catalog = cp.files if cp.portable else {k: r for k, r, _ in converted(cp)}
+    if hashlib.sha256(canonical({"files": catalog})).hexdigest() != EXPORT_SHA256:
+        raise ValueError("Different data-only inventory")
+    print(f"{sum(t['bytes'] for t in catalog.values()):,} parameter bytes")
 
 
 def export(cp, dest, link):
@@ -148,8 +152,6 @@ def main():
     args = parser.parse_args()
     cp = Weights(args.source)
     if args.action == "check":
-        if not cp.portable:
-            parser.error("Check takes the data-only export")
         verify(cp)
     else:
         export(cp, args.destination, args.link)

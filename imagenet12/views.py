@@ -178,7 +178,6 @@ def log_prior(theta, margin_hundred, first_five):
 class Views:
     def __init__(self, cp, dictionary):
         self.dictionary = dictionary
-        self.seed = 762019
         small = cp.arrays(GLOBAL + "small.npz")
         self.heads = []
         for family, key in (("normalized_global", "gradient"), ("full_covariance", "cov")):
@@ -200,7 +199,7 @@ class Views:
         # Layout before pooling is origin, field, reflection, descriptor.
         if vectors.shape != (3, 2, 2, 270336):
             raise ValueError("Expected twelve RootSIFT and colour descriptors")
-        x = normalize_components(vectors.reshape(12, -1), "coherent", self.seed)
+        x = normalize_components(vectors.reshape(12, -1))
         heads = []
         for w, bias, slope, offset in self.heads:
             margin = x @ w
@@ -222,7 +221,7 @@ class Views:
         return np.concatenate(scores)
 
     def split_scores(self, vectors):
-        x = normalize_components(vectors.reshape(10, -1), "coherent", self.seed)
+        x = normalize_components(vectors.reshape(10, -1))
         out = np.zeros((5, 2, 1000), np.float64)
         for w, bias, slope, offset in self.heads:
             for channel in (0, 1):

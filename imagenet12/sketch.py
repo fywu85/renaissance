@@ -8,12 +8,9 @@ import torch
 import torch.nn.functional as F
 
 ANGLES = 8
-EDGE = 16
 CHANNELS = 28
 PATCH = 4
 PATCH_DIM = PATCH * PATCH * CHANNELS
-VIEWS = 2
-TEMPLATES = 2000
 
 
 def gabor_bank(device):

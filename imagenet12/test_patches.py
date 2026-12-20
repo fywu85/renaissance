@@ -9,7 +9,8 @@ from PIL import Image
 
 from appearance import orientation, sites
 from patches import classify, moments_by_tile, pool, tiles
-from sift import fisher
+from sift import fisher, normalize_components
+from views import tilt
 
 
 class TestPatches(TestCase):
@@ -53,3 +54,23 @@ class TestPatches(TestCase):
         torch.testing.assert_close(value, parts.mean(1))
         score, maps = classify(value, (values(16), values(16, 8)), parts)
         torch.testing.assert_close(score, maps.mean(-1))
+
+    def test_component_scaling(self):
+        # Two channels, three mixture components and two coordinates per moment.
+        x = np.arange(24, dtype=np.float32).reshape(2, 2, 3, 2)
+        x[0, :, 0] = 0
+        v = x.astype(float)
+        v /= np.maximum(np.sqrt(np.sum(v * v, axis=(1, 3), keepdims=True)), 0.5 / np.sqrt(3))
+        v /= np.linalg.norm(v.reshape(2, -1), axis=1)[:, None, None, None]
+        out = normalize_components(x.ravel(), 2, 3, 2)
+        np.testing.assert_allclose(out, v.ravel(), atol=1.0e-7)
+
+    def test_tilt_gate(self):
+        y, x = np.indices((120, 160))
+        image = Image.fromarray(
+            (128 + 110 * np.cos(0.24 * (x + 0.25 * y))).astype(np.uint8)
+        ).convert("RGB")
+        degrees, size = tilt(image)
+        self.assertLess(abs(degrees - np.degrees(np.arctan(0.25))), 1.0)
+        self.assertTrue(all(0 < a < b for a, b in zip(size, image.size, strict=True)))
+        self.assertIsNone(tilt(Image.new("RGB", (64, 64))))
