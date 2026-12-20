@@ -1,9 +1,24 @@
 """Final multinomial classifier. All coordinates are functions of just one query and training data."""
+
 import numpy as np
 
 FIELDS = "VPCAMJ"
-TERMS = ("detail", "inside", "match", "coarse", "selected", "P", "J", "outside", "C", "A", "M",
-         *(k + "k" for k in FIELDS), *("zV1_" + k for k in FIELDS), *("cohort_" + k for k in FIELDS))
+TERMS = (
+    "detail",
+    "inside",
+    "match",
+    "coarse",
+    "selected",
+    "P",
+    "J",
+    "outside",
+    "C",
+    "A",
+    "M",
+    *(k + "k" for k in FIELDS),
+    *("zV1_" + k for k in FIELDS),
+    *("cohort_" + k for k in FIELDS),
+)
 
 
 def center(x):
@@ -19,19 +34,25 @@ def evidence(v, hundred, matches, patch, support, weights):
     the first twelve receive no local verification, but can still win.
     """
     c = len(v)
-    if (hundred.shape != (100,) or len(np.unique(hundred)) != 100 or hundred.min() < 0
-            or hundred.max() >= c or matches.shape != (12, 4) or support.shape != (c, 4)
-            or not np.array_equal(np.argsort(-v, kind="stable")[:5], hundred[:5])):
+    if (
+        hundred.shape != (100,)
+        or len(np.unique(hundred)) != 100
+        or hundred.min() < 0
+        or hundred.max() >= c
+        or matches.shape != (12, 4)
+        or support.shape != (c, 4)
+        or not np.array_equal(np.argsort(-v, kind="stable")[:5], hundred[:5])
+    ):
         raise ValueError("Invalid nomination list or measurement array")
     inside = hundred[:12]
     detail = np.zeros((c, 4))
-    detail[inside, 0] = 1.
+    detail[inside, 0] = 1.0
     detail[inside, 1] = v[inside] - v[hundred[4]]
-    local = matches[:, 2] - .5 * matches[:, 3]
+    local = matches[:, 2] - 0.5 * matches[:, 3]
     detail[inside, 2] = local - local.mean()
-    ranks = -np.log(np.arange(13, c + 1) / 13.)
+    ranks = -np.log(np.arange(13, c + 1) / 13.0)
     detail[:, 3] = ranks[88:].mean()
-    detail[inside, 3] = 0.
+    detail[inside, 3] = 0.0
     detail[hundred[12:], 3] = ranks[:88]
     keys = ("complete", "adaptive", "mean", "joint")
     delta = np.array([weights[k][0] - weights["pooled"][0] for k in keys])
@@ -44,7 +65,7 @@ def standard(z):
     """Scale each field to unit RMS across classes of this photo."""
     z = z - z.mean(axis=-2, keepdims=True)
     rms = np.sqrt(np.mean(z * z, axis=-2, keepdims=True))
-    return z / np.where(rms == 0., 1., rms)
+    return z / np.where(rms == 0.0, 1.0, rms)
 
 
 def precision(z):
@@ -60,11 +81,12 @@ def design(raw, kernel, mean, sd):
     detail, z = raw[:, :4], raw[:, 4:]
     d = detail[:, 0]
     v, p = z[:, 0], z[:, 1]
-    outside = (v - np.partition(v, -5)[-5]) * (1. - d)
+    outside = (v - np.partition(v, -5)[-5]) * (1.0 - d)
     t = standard(z)
     correction = (t - mean) / sd - t
-    x = np.column_stack((detail, d * p, p, z[:, 5], outside, z[:, 2:5],
-                         kernel @ z, precision(z), correction))
+    x = np.column_stack(
+        (detail, d * p, p, z[:, 5], outside, z[:, 2:5], kernel @ z, precision(z), correction)
+    )
     if x.shape != (len(raw), len(TERMS)) or not np.isfinite(x).all():
         raise ArithmeticError("Invalid classifier evidence")
     return x
@@ -83,11 +105,16 @@ class Cohort:
                     raise ValueError("Different label order")
                 model = {k: f[k] for k in ("cohort", "mean", "sd")}
         self.beta, self.mean, self.sd = (model[k] for k in ("cohort", "mean", "sd"))
-        if (self.words.shape != (1000,) or not np.all(self.words[1:] > self.words[:-1])
-                or self.kernel.shape != (1000, 1000) or self.beta.shape != (29,)
-                or self.mean.shape != (1000, 6) or self.sd.shape != self.mean.shape
-                or not self.sd.min() > 0
-                or not all(np.isfinite(z).all() for z in (self.beta, self.mean, self.sd, self.kernel))):
+        if (
+            self.words.shape != (1000,)
+            or not np.all(self.words[1:] > self.words[:-1])
+            or self.kernel.shape != (1000, 1000)
+            or self.beta.shape != (29,)
+            or self.mean.shape != (1000, 6)
+            or self.sd.shape != self.mean.shape
+            or not self.sd.min() > 0
+            or not all(np.isfinite(z).all() for z in (self.beta, self.mean, self.sd, self.kernel))
+        ):
             raise ValueError("Incompatible Cohort head")
 
     def score(self, raw):

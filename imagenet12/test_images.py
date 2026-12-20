@@ -1,9 +1,10 @@
 """Self-contained checks of archive addressing and devkit-style scoring."""
+
+import tarfile
+import unittest
 from io import BytesIO, StringIO
 from pathlib import Path
-import tarfile
 from tempfile import TemporaryDirectory
-import unittest
 
 import numpy as np
 
@@ -34,8 +35,9 @@ class TestData(unittest.TestCase):
             path.write_bytes(raw)
             table = training(path, {w: 2 for w, _ in files})
             np.testing.assert_array_equal(table[:, 0], [2, 12, 2, 12])
-            self.assertEqual([raw[p:p + n] for _, p, n in table],
-                             [b"other", b"camera", b"other", b"cat"])
+            self.assertEqual(
+                [raw[p : p + n] for _, p, n in table], [b"other", b"camera", b"other", b"cat"]
+            )
             with self.assertRaises(ValueError):
                 training(path, {"n00000001": 2})
 
@@ -44,8 +46,13 @@ class TestData(unittest.TestCase):
         header = "image\ttop1\ttop2\ttop3\ttop4\ttop5\n"
         rows = "".join(f"ILSVRC2012_val_{i:08}.JPEG\ta\tb\tc\td\te\n" for i in range(1, 4))
         self.assertEqual(count_rows(StringIO(header + rows), labels, [9, 8, 6]), (3, 1, 2))
-        for bad in (rows.replace("0001.", "0002."), rows.replace("\te", "\td"),
-                    rows.replace("\td", "\tg"), rows.splitlines()[0], rows + rows):
+        for bad in (
+            rows.replace("0001.", "0002."),
+            rows.replace("\te", "\td"),
+            rows.replace("\td", "\tg"),
+            rows.splitlines()[0],
+            rows + rows,
+        ):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 count_rows(StringIO(header + bad), labels, [9, 8, 6])
 

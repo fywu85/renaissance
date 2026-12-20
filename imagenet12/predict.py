@@ -19,8 +19,8 @@ from weights import Weights
 
 
 class Classifier:
-    def __init__(self, checkpoint, db, refit=None):
-        self.head = Cohort(checkpoint, refit)
+    def __init__(self, checkpoint, db, head):
+        self.head = head
         self.gallery = Gallery(checkpoint)
         if list(self.head.words) != list(db.words) or not np.array_equal(
             self.gallery.words, self.head.words
@@ -47,8 +47,12 @@ def batches(items, size):
 def run(args):
     start = time.monotonic()
     weights = Weights(args.weights)
+    head = Cohort(weights, args.refit)
     output = args.output.open("x", encoding="utf8") if args.output else nullcontext(sys.stdout)
-    with output as stream, closing(Images(args.archives, args.index)) as db:
+    with (
+        output as stream,
+        closing(Images(args.archives, args.index, head.words, args.validation)) as db,
+    ):
         if args.validation:
             source = (
                 (f"ILSVRC2012_val_{i:08d}.JPEG", db.validation(i))
@@ -56,7 +60,7 @@ def run(args):
             )
         else:
             source = ((p.name, p.read_bytes()) for p in args.images)
-        model = Classifier(weights, db, args.refit)
+        model = Classifier(weights, db, head)
         print("image", "top1", "top2", "top3", "top4", "top5", sep="\t", file=stream)
         n = 0
         for batch in batches(source, args.batch):

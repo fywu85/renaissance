@@ -1,4 +1,5 @@
 """Refit the Cohort calibration on the original training-query measurements."""
+
 import argparse
 from pathlib import Path
 
@@ -15,9 +16,15 @@ def measurements(weights, patch, gallery, proposals, multiview):
     with np.load(patch, allow_pickle=False) as d:
         photos, words, labels, p = (d[k] for k in ("photos", "words", "labels", "patch"))
     n = len(photos)
-    if (n != 3607 or len(set(photos)) != n or words.shape != (1000,) or labels.shape != (n,)
-            or set(labels) != set(range(len(words))) or p.shape != (n, 1000)
-            or not all(name.startswith("train/" + w + "/") for name, w in zip(photos, words[labels]))):
+    if (
+        n != 3607
+        or len(set(photos)) != n
+        or words.shape != (1000,)
+        or labels.shape != (n,)
+        or set(labels) != set(range(len(words)))
+        or p.shape != (n, 1000)
+        or not all(name.startswith("train/" + w + "/") for name, w in zip(photos, words[labels]))
+    ):
         raise ValueError("Invalid training roles or class indexing")
     with np.load(gallery, allow_pickle=False) as d:
         np.testing.assert_array_equal(photos, d["photos"])
@@ -34,8 +41,9 @@ def measurements(weights, patch, gallery, proposals, multiview):
         if len(positions) != len(d["names"]):
             raise ValueError("Duplicated multiview photo")
         v = d["parent"][[positions[name] for name in photos]]
-    raw = np.stack([evidence(v[i], candidates[i], stats[i], p[i], terms[i], weights)
-                    for i in range(n)])
+    raw = np.stack(
+        [evidence(v[i], candidates[i], stats[i], p[i], terms[i], weights) for i in range(n)]
+    )
     if not np.isfinite(raw).all():
         raise ValueError("Nonfinite training measurements")
     return raw, labels, words
@@ -62,13 +70,13 @@ def backgrounds(z, y):
 
 def objective(x, y, beta, hessian=True):
     """Sum negative log likelihood and half the squared standardized slope norm."""
-    f = .5 * (beta @ beta)
+    f = 0.5 * (beta @ beta)
     grad = beta.copy()
     h = np.eye(len(beta)) if hessian else None
     for j in range(0, len(x), 128):
-        u = x[j:j + 128]
+        u = x[j : j + 128]
         row = np.arange(len(u))
-        target = y[j:j + len(u)]
+        target = y[j : j + len(u)]
         score = u @ beta
         f += (logsumexp(score, axis=1) - score[row, target]).sum()
         prob = softmax(score, axis=1)
@@ -76,7 +84,7 @@ def objective(x, y, beta, hessian=True):
             avg = (prob[:, None, :] @ u)[:, 0]
             flat = u.reshape(-1, len(beta))
             h += flat.T @ (flat * prob.reshape(-1, 1)) - avg.T @ avg
-        prob[row, target] -= 1.
+        prob[row, target] -= 1.0
         grad += np.einsum("ijk,ij->k", u, prob)
     return f, grad, h
 
@@ -84,22 +92,24 @@ def objective(x, y, beta, hessian=True):
 def solve(x, y):
     """Newton iterations with backtracking. Takes ownership of x."""
     x -= x.mean(axis=1, keepdims=True)
-    scale = np.sqrt(np.mean(x*x, axis=(0, 1)))
-    if not scale.min() > 1.e-10:
+    scale = np.sqrt(np.mean(x * x, axis=(0, 1)))
+    if not scale.min() > 1.0e-10:
         raise ValueError("Constant score column")
     x /= scale
     beta = np.zeros(x.shape[2])
     for i in range(51):
         f, g, h = objective(x, y, beta)
         residual = np.max(abs(g))
-        if residual < 1.e-6:
+        if residual < 1.0e-6:
             return beta / scale, i, residual
         step = np.linalg.solve(h, -g)
         for power in range(50):
-            rate = .5**power
+            rate = 0.5**power
             trial = beta + rate * step
             v, grad, _ = objective(x, y, trial, hessian=False)
-            if v <= f + 1.e-4 * rate * (step @ g) or (v <= f + 1.e-9 and np.max(abs(grad)) < residual):
+            if v <= f + 1.0e-4 * rate * (step @ g) or (
+                v <= f + 1.0e-9 and np.max(abs(grad)) < residual
+            ):
                 beta = trial
                 break
         else:
@@ -135,7 +145,7 @@ def main():
     result = fit(raw, labels, reference.kernel)
     for k, known in (("mean", reference.mean), ("sd", reference.sd), ("cohort", reference.beta)):
         print(f"{k} max absolute error {np.max(abs(result[k] - known)):.4g}")
-        np.testing.assert_allclose(result[k], known, rtol=0., atol=1.e-7)
+        np.testing.assert_allclose(result[k], known, rtol=0.0, atol=1.0e-7)
     if a.output:
         with a.output.open("xb") as out:
             np.savez(out, words=words, **result)

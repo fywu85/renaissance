@@ -1,10 +1,11 @@
 """Verify and index the unmodified training and validation tar files without unpacking them."""
+
 import argparse
 import hashlib
 import os
-from pathlib import Path
 import re
 import tarfile
+from pathlib import Path
 
 import numpy as np
 
@@ -25,8 +26,12 @@ def members(tar, expression, end):
         if member.isdir():
             continue
         match = pattern.fullmatch(Path(member.name).name)
-        if (not member.isfile() or not match or member.size <= 0
-                or member.offset_data + member.size > end):
+        if (
+            not member.isfile()
+            or not match
+            or member.size <= 0
+            or member.offset_data + member.size > end
+        ):
             raise ValueError(f"Unexpected tar member {member.name}")
         rows.append((int(match[1]), member.offset_data, member.size))
     rows = np.asarray(sorted(rows), dtype=np.int64).reshape(-1, 3)
@@ -68,31 +73,48 @@ def prepare(root):
         rows = members(val, r"ILSVRC2012_val_(\d{8})\.JPEG", path.stat().st_size)
     if not np.array_equal(rows[:, 0], np.arange(1, len(truth) + 1)):
         raise ValueError("Missing validation IDs")
-    return dict(train_ids=train[:, 0], indptr=np.cumsum([0] + [counts[w] for w in sorted(counts)]),
-                train_offset=train[:, 1], train_size=train[:, 2], val_offset=rows[:, 1], val_size=rows[:, 2])
+    return dict(
+        train_ids=train[:, 0],
+        indptr=np.cumsum([0] + [counts[w] for w in sorted(counts)]),
+        train_offset=train[:, 1],
+        train_size=train[:, 2],
+        val_offset=rows[:, 1],
+        val_size=rows[:, 2],
+    )
 
 
 class Images:
     """Random access by the model's training names or one-based validation number."""
 
-    def __init__(self, root, index):
-        _, counts, _ = metadata(root / DEVKIT)
-        self.words = sorted(counts)
+    def __init__(self, root, index, words, validation=False):
+        self.words = list(words)
         self.number = {w: i for i, w in enumerate(self.words)}
         with np.load(index, allow_pickle=False) as f:
             self.rows = {k: f[k] for k in f.files}
-        ptr = self.rows["indptr"]
-        if (ptr[0] != 0 or self.rows["train_ids"].shape != (1281167,)
-                or not np.array_equal(np.diff(ptr), [counts[w] for w in self.words])):
-            raise ValueError("Wrong training index")
+        # Pin the devkit-verified class order and byte index. Inference never reads the devkit.
+        expected = "0238cd4e860aec66e9ff7df72ce4d01667e78e99545876ca40478be6a5563f7e"
+        digest = hashlib.sha256("\n".join(self.words).encode("ascii"))
+        for key in sorted(self.rows):
+            a = self.rows[key]
+            if a.ndim != 1 or a.dtype.kind != "i" or a.dtype.itemsize != 8:
+                raise ValueError("Expected signed int64 index vectors")
+            digest.update(np.ascontiguousarray(a, dtype="<i8").tobytes())
+        if digest.hexdigest() != expected:
+            raise ValueError("Unexpected class order or archive index. Run images.py again.")
         self.streams = {}
         try:
             for split, (filename, _) in ARCHIVES.items():
+                if split == "val" and not validation:
+                    continue
                 path = root / filename
                 offsets, sizes = self.rows[split + "_offset"], self.rows[split + "_size"]
-                if (offsets.shape != (1281167 if split == "train" else 50000,)
-                        or offsets.shape != sizes.shape or offsets.min() < 0 or sizes.min() < 1
-                        or np.any(offsets + sizes > path.stat().st_size)):
+                if (
+                    offsets.shape != (1281167 if split == "train" else 50000,)
+                    or offsets.shape != sizes.shape
+                    or offsets.min() < 0
+                    or sizes.min() < 1
+                    or np.any(offsets + sizes > path.stat().st_size)
+                ):
                     raise ValueError(f"Invalid byte ranges in {split}")
                 self.streams[split] = path.open("rb")
         except BaseException:
@@ -112,7 +134,7 @@ class Images:
         if not match:
             raise KeyError(name)
         i = self.number[match[1]]
-        first, last = self.rows["indptr"][i:i + 2]
+        first, last = self.rows["indptr"][i : i + 2]
         ids = self.rows["train_ids"][first:last]
         value = int(match[2])
         pos = ids.searchsorted(value)
