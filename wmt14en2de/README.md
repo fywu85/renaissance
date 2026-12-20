@@ -42,11 +42,24 @@ The tests use invented sentences and require no network. A Python-only installat
 make -j4 -f native/Makefile check
 ```
 
-For the public training path, build [fast_align](https://github.com/clab/fast_align) and [Moses including KenLM](https://github.com/moses-smt/mosesdecoder) at the revisions pinned in [build.sh](build.sh). With custom library prefixes, export `CMPH_ROOT` and `BOOST_ROOT`, pass `--with-boost="$BOOST_ROOT"` after `work/tools`, and make their shared libraries visible to the dynamic linker. The native Makefile uses `$BOOST_ROOT/include` and `$BOOST_ROOT/lib` when set and accepts `CPPFLAGS` and `LDFLAGS` for other locations.
+For the public training path, build [fast_align](https://github.com/clab/fast_align) and [Moses including KenLM](https://github.com/moses-smt/mosesdecoder) at the revisions pinned in [build.sh](build.sh).
 
 ```bash
 JOBS=8 bash build.sh work/tools
 ```
+
+If Boost, CMPH, bzip2 and xz share a custom prefix, use the following build command instead. Keep these variables in the environment for subsequent builds and decoding. Adjust the library directory for installations using `lib64`.
+
+```bash
+prefix=/path/to/prefix
+export CMPH_ROOT="$prefix" BOOST_ROOT="$prefix"
+export CPATH="$prefix/include${CPATH:+:$CPATH}"
+export LIBRARY_PATH="$prefix/lib${LIBRARY_PATH:+:$LIBRARY_PATH}"
+export LD_LIBRARY_PATH="$prefix/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+JOBS=8 bash build.sh work/tools --with-boost="$BOOST_ROOT"
+```
+
+For separate locations, point `CMPH_ROOT` and `BOOST_ROOT` to their respective prefixes and include each dependency's headers and libraries in the search paths. The native Makefile also accepts `CPPFLAGS` and `LDFLAGS`.
 
 ## Train from public text
 
@@ -62,7 +75,7 @@ JOBS=10 bash moses.sh train work/model work/data/bitext
 export JOBS=20
 bash moses.sh decode work/model work/data/fit.en work/fit-list
 python prepare.py fit work/data/fit.en work/fit work/fit-list --answers work/data/fit.de --jobs 12
-OMP_NUM_THREADS=1 python run.py --workers 5 fit work/fit work/selector.json
+python run.py --workers 5 fit work/fit work/selector.json
 ```
 
 The fit trains five regressors in parallel with one OpenMP thread each. Multiple threads inside a regressor can change the last bits of the exported leaf values, even when translations match. Keep the single-thread setting when comparing model files on the same platform.

@@ -31,6 +31,6 @@ for split in fit validation; do
     python measure.py "$split" "$dir/models" "$dir/$split" --jobs "$JOBS" --concurrent 2
 done
 
-OMP_NUM_THREADS=1 python run.py --workers 5 fit "$dir/fit" "$dir/model.json"
+python run.py --workers 5 fit "$dir/fit" "$dir/model.json"
 python run.py --workers 5 translate "$dir/validation" "$dir/model.json" "$dir/validation.de" --split validation
 python evaluate.py score validation --hyp "$dir/validation.de"
