@@ -1,6 +1,7 @@
 // Translate the same English interval in two ways. Hold all other output fixed.
 #include "search.hpp"
 #include <omp.h>
+#include <limits>
 #include <map>
 #include <set>
 #include <tuple>
@@ -140,7 +141,9 @@ void add(std::map<Key, Edit>& seen, const Tape& y, const Tape& old, const Tape& 
     ++out.ways;
     double p = a.value.score(g.splits), q = b.value.score(g.splits);
     // Identify the best-supported common explanation independent of the German answer.
-    double strength = (std::log(p) + std::log(q)) / (end - start);
+    // A proposal can survive on word order alone when its joint mass underflows.
+    constexpr double floor = std::numeric_limits<float>::denorm_min();
+    double strength = (std::log(std::max(p, floor)) + std::log(std::max(q, floor))) / (end - start);
     if (!fresh && strength <= out.strength)
         return;
     out.sentence = sid;
