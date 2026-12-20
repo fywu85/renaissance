@@ -40,22 +40,26 @@ def check(path, expected):
         raise ValueError(f"Unexpected {path.name} digest {sha.hexdigest()}")
 
 
-def prepare(args, temp):
-    # Fetch the historical English and German nonbreaking prefixes and tokenizer.
-    script = english_tokenizer(args.cache)
-    langs = ("en", "de")
-    for name, stem, digest in ARCHIVES:
-        archive = args.archives / name
+def unpack(folder, temp, archives):
+    for name, stem, digest in archives:
+        archive = folder / name
         check(archive, digest)
-        wanted = {stem + "." + lang: temp / (name + "." + lang) for lang in langs}
+        wanted = {Path(stem).name + "." + lang: temp / (name + "." + lang) for lang in ("en", "de")}
         with tarfile.open(archive, "r|gz") as tar:
             for member in tar:
-                key = member.name.removeprefix("./")
+                key = Path(member.name).name
                 if key in wanted and member.isfile():
                     with tar.extractfile(member) as inp, wanted.pop(key).open("wb") as out:
                         shutil.copyfileobj(inp, out, 1 << 20)
         if wanted:
             raise ValueError(f"Missing {list(wanted)}")
+
+
+def prepare(args, temp):
+    # Fetch the historical English and German nonbreaking prefixes and tokenizer.
+    script = english_tokenizer(args.cache)
+    langs = ("en", "de")
+    unpack(args.archives, temp, ARCHIVES)
 
     def tokenize(lang):
         command = ["perl", script, "-q", "-l", lang, "-threads", str(args.jobs)]
