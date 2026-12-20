@@ -11,6 +11,10 @@ solve in simulation. It gives no estimate of success on unseen scrambles, hardwa
 performance or real-time control. The controller receives exact puzzle angles and
 facelets. It estimates the cube's translation from hand sensing.
 
+We kept the board and plan fixed and changed the seed passed to `release`
+to each integer from 1 through 6. The calibrated controller stopped before
+the first hold in all six trials.
+
 ## Reproduce the result
 
 Run from this directory on Linux x86-64. We used CPython 3.12.12, the CPU wheels
@@ -117,6 +121,13 @@ contact on the moving layer. The reports give two measurements per stroke.
 
 Neither measurement establishes how much of the turn the finger caused.
 Inertia, detents and the other contacts also affect the hinge.
+
+**Contact compliance.** MuJoCo's soft contacts permit overlap.
+`max_hand_cube_overlap_mm` reports the magnitude of the most negative
+hand–cube contact distance, including unloaded contacts, separately for
+strokes and transfers. The reference replay reached 0.92 mm during
+strokes and 4.60 mm during transfers. These diagnostics describe collision
+geometry and do not serve as acceptance thresholds.
 
 ## Scramble and assets
 

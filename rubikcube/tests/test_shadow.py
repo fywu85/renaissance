@@ -117,7 +117,10 @@ class ReproductionTests(unittest.TestCase):
             self.assertGreater(live["turns"][0]["pinky_arc_deg"], 38.0)
             self.assertAlmostEqual(live["turns"][0]["pinky_same_step_deg"], 32.52, places=2)
             replay = run(output, verify=True, strokes=1)
-            for name in ("commands_sha256", "turns", "facelets", "native_samples", "opposed_samples"):
+            for phase in ("stroke", "transfer"):
+                self.assertGreater(live["max_hand_cube_overlap_mm"][phase], 0)
+            for name in ("commands_sha256", "turns", "facelets", "native_samples",
+                         "opposed_samples", "max_hand_cube_overlap_mm"):
                 self.assertEqual(live[name], replay[name], name)
             self.assertTrue((output / "verify.json").is_file())
             # A partial recording must never count as a solve.

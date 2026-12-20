@@ -151,6 +151,7 @@ def run(output: Path, *, verify: bool, strokes: int | None):
         checkpoints=len(checkpoints),
         native_samples=audit.samples,
         opposed_samples=audit.active_samples,
+        max_hand_cube_overlap_mm=audit.max_overlap_mm,
         commands_sha256=sha256(actions.astype("<f4", copy=False)).hexdigest(),
         turns=audit.turns,
     )

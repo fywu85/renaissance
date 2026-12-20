@@ -25,6 +25,7 @@ class TurnAudit:
         self.turns = []
         self.samples = 0
         self.active_samples = 0
+        self.max_overlap_mm = {"stroke": 0.0, "transfer": 0.0}
         self.motion = None
 
     def require(self, valid, message):
@@ -45,6 +46,8 @@ class TurnAudit:
     def sample(self, data, fixed):
         """Euler exposes contacts at the beginning of each 2 ms interval."""
         self.samples += 1
+        phase = "transfer" if self.motion is None else "stroke"
+        self.max_overlap_mm[phase] = max(self.max_overlap_mm[phase], self.scene.hand_cube_overlap_mm(data))
         if self.motion is None:
             self.require(
                 self.guard.holds(data), "lost hand support or disturbed a layer during transfer"
