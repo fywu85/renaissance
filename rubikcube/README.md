@@ -110,9 +110,10 @@ contact on the moving layer. The reports give two measurements per stroke.
 * `pinky_arc_deg` is the calibrated acceptance measure. It requires contact
   in the current or immediately preceding 2 ms step and must reach 30°.
   The reference run ranges from 30.70° to 48.46°.
-* `pinky_same_step_deg` counts only steps in which MuJoCo applied contact
-  force. This stricter diagnostic can be below 30°. For example, stroke 13
-  measures 24.92° in the same step and 30.70° with the extra step of credit.
+* `pinky_same_step_deg` counts only steps in which MuJoCo applied the
+  qualifying contact force. It ranges from 24.92° to 41.35°. **36 of 39**
+  strokes reach 30° by this stricter measure. Strokes 12, 13 and 16 reach
+  28.32°, 24.92° and 29.21°, respectively.
 
 Neither measurement establishes how much of the turn the finger caused.
 Inertia, detents and the other contacts also affect the hinge.
