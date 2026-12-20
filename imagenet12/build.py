@@ -3,7 +3,6 @@
 import argparse
 import hashlib
 import os
-import shutil
 import subprocess
 import tarfile
 import tempfile
@@ -18,7 +17,7 @@ def build(archive):
         raise ValueError("Expected the original VLFeat 0.9.21 source distribution")
     folder = ROOT / ".build"
     folder.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory() as stage:
+    with tempfile.TemporaryDirectory(dir=folder) as stage:
         tmp = Path(stage)
         with tarfile.open(archive) as tar:
             tar.extractall(tmp, filter="data")
@@ -50,6 +49,7 @@ def build(archive):
                 "-I",
                 src,
                 ROOT / "native/dense.c",
+                ROOT / "native/keypoint_sift.c",
                 ROOT / "native/batched_fisher.c",
                 ROOT / "native/component_normalization.c",
                 "-L",
@@ -63,7 +63,7 @@ def build(archive):
             check=True,
         )
         for path in (lib / "libvl.so", so):
-            shutil.copy2(path, folder / path.name)
+            os.replace(path, folder / path.name)
 
 
 if __name__ == "__main__":
