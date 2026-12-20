@@ -54,7 +54,7 @@ class BalanceTest(unittest.TestCase):
             self.assertTrue(allow[selected].all())
             self.assertEqual(delta[selected].sum(), 0)
             lists = [[-1] + [j for j in range(a, b) if allow[j]]
-                     for a, b in zip(offset, offset[1:])]
+                     for a, b in zip(offset[:-1], offset[1:], strict=True)]
             answers = ([j for j in row if j >= 0] for row in product(*lists))
             self.assertAlmostEqual(value[selected].sum(),
                                    max(value[j].sum() for j in answers if delta[j].sum() == 0))
@@ -136,7 +136,7 @@ class ProposalTest(unittest.TestCase):
         unlabeled = measure(([rows], None))
         self.assertEqual(menu, unlabeled[0])
         self.assertIsNone(unlabeled[2])
-        for a, b in zip(features, unlabeled[1]):
+        for a, b in zip(features, unlabeled[1], strict=True):
             self.assertEqual(a[:-1], b[:-1])
             self.assertIsNone(b[-1])
 

@@ -39,7 +39,7 @@ def spans(raw, tokens):
               for w in LETTER.findall(unescape(t))]
     if [m[0] for m in written] != [w for i, w in wanted]:
         return {}
-    return {i: m.span() for (i, w), m in zip(wanted, written) if tokens[i] == w and w.isalpha()}
+    return {i: m.span() for (i, w), m in zip(wanted, written, strict=True) if tokens[i] == w and w.isalpha()}
 
 
 def splice(raw, words, places, i, old, phrase):
@@ -112,7 +112,7 @@ def admissible(folder, sites, prior):
     if prior is None:
         return sites.valid.copy()
     allowed = np.zeros_like(sites.valid)
-    pairs = zip(sites.offset[:-1], sites.offset[1:])
+    pairs = zip(sites.offset[:-1], sites.offset[1:], strict=True)
     for row, incumbent, (a, b) in zip(options(folder), prior, pairs, strict=True):
         _, menu = transfer(row, incumbent, sites.coord[a:b], sites.valid[a:b])
         allowed[a:b][list(menu)] = True

@@ -51,7 +51,7 @@ def blocks(row):
         if not (0 <= i < k <= len(words)):
             raise ValueError("Invalid Moses target offsets")
         # Use only positions that can be verified after detruecasing and retokenization.
-        if any(x.casefold() != y.casefold() for x, y in zip(words[i:k], original[i:k])):
+        if any(x.casefold() != y.casefold() for x, y in zip(words[i:k], original[i:k], strict=True)):
             continue
         yield (a, b), i, k
         if not j:
@@ -59,7 +59,7 @@ def blocks(row):
         (c, d), (left, right) = parts[j - 1]
         if right == i and (a == d or b == c) and max(b, d) - min(a, c) <= 8:
             if all(x.casefold() == y.casefold()
-                   for x, y in zip(words[left:i], original[left:i])):
+                   for x, y in zip(words[left:i], original[left:i], strict=True)):
                 yield (min(a, c), max(b, d)), left, k
 
 
@@ -84,7 +84,7 @@ def pool(systems):
         top = max(row[3] for row in system)
         mass = [math.exp(row[3] - top) for row in system]
         total = sum(mass) * len(systems)
-        for row, weight in zip(system, mass):
+        for row, weight in zip(system, mass, strict=True):
             p = weight / total
             words = row[2]
             events = copies(words)
