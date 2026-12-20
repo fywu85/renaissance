@@ -2,6 +2,14 @@
 
 from pathlib import Path
 import unittest
+from itertools import product
+
+import numpy as np
+
+from balance import allocate
+from cautious import Sites, estimates, fit
+from menus import transfer
+from run import translate
 
 import evaluate
 
@@ -21,3 +29,78 @@ class EvaluationTest(unittest.TestCase):
             evaluate.evaluate(b"", Path("."), "test")
         with self.assertRaisesRegex(ValueError, "3000"):
             evaluate.evaluate(b"satz\n", Path("."), "validation")
+
+
+class BalanceTest(unittest.TestCase):
+    def test_no_positive_trade_alone(self):
+        chosen = allocate(np.array([0, 1, 3]), np.array([1, -1, 0]),
+                          np.ones(3, bool), np.array([4., -1., 2.]))
+        self.assertEqual(chosen.tolist(), [0, 1])
+
+    def test_compare_exhaustive(self):
+        rng = np.random.default_rng(18)
+        for _ in range(40):
+            offset = np.r_[0, np.cumsum(rng.integers(0, 5, 5))]
+            n = offset[-1]
+            delta = rng.integers(-5, 6, n)
+            value = rng.normal(size=n)
+            allow = rng.random(n) > .2
+            result = allocate(offset, delta, allow, value)
+            selected = result[result >= 0]
+            self.assertTrue(allow[selected].all())
+            self.assertEqual(delta[selected].sum(), 0)
+            lists = [[-1] + [j for j in range(a, b) if allow[j]]
+                     for a, b in zip(offset, offset[1:])]
+            answers = ([j for j in row if j >= 0] for row in product(*lists))
+            self.assertAlmostEqual(value[selected].sum(),
+                                   max(value[j].sum() for j in answers if delta[j].sum() == 0))
+
+    def test_ties(self):
+        offsets, delta = np.array([0, 2]), np.zeros(2, int)
+        for score, index in [(0., -1), (3., 0)]:
+            self.assertEqual(allocate(offsets, delta, np.ones(2, bool),
+                                      np.full(2, score)).item(), index)
+
+
+class CautiousTest(unittest.TestCase):
+    def setUp(self):
+        self.batch = dict(
+            schema="example", offset=np.array([0, 4, 5]), valid=np.array([1, 1, 1, 0, 1], bool),
+            coord=np.array([[2, 1, 1]] * 5), counts=np.ones((5, 2, 4), int),
+            shared=np.ones((5, 1), "f"), varying=np.arange(5, dtype="f")[:, None],
+            before=np.empty((5, 0), "f"), after=np.empty((5, 0), "f"),
+            base=np.array([[5, 4, 3, 2], [6, 5, 4, 3]]),
+            labels=np.array([[0, 0, 0, k] for k in (1, -1, 0, 1, -1)]))
+
+    def test_groups(self):
+        sites = Sites(self.batch)
+        self.assertEqual(sites.size.tolist(), [3, 1])
+        self.assertEqual(sites.site[0].tolist(), [3., 1., 0., 1., 2.])
+        self.assertEqual(sites.sample().sum(), 3)
+        net = self.batch["labels"][:, 3]
+        best, cost, regret, gain, loss = sites.targets(net)
+        ok = sites.valid
+        np.testing.assert_array_equal(((best - cost)[sites.group] - regret)[ok], (gain - loss)[ok])
+
+    def test_fit_and_guard(self):
+        model = fit(self.batch, leaf=1)
+        sites = Sites(self.batch)
+        values = estimates(sites, model)
+        self.assertTrue(np.isfinite(values).all())
+        self.assertEqual(values[4, 2], 0.)
+        with self.assertRaisesRegex(ValueError, "supervision"):
+            translate(Path("."), self.batch, model, Path("."))
+
+    def test_transfer(self):
+        base = "Die Stadt hat heute einen alten Park ."
+        prior = "Die Stadt hat heute einen neuen Park ."
+        edit = "Die Gemeinde hat heute einen alten Park ."
+        row = [[s.replace(" .", "."), s] for s in (base, edit)]
+        _, allowed = transfer(row, (prior.replace(" .", "."), prior),
+                              np.array([[1, 1, 1]]), np.array([True]))
+        self.assertEqual(allowed[0], "Die Gemeinde hat heute einen neuen Park.")
+        # An earlier change within three words shares at least one clipping window.
+        near = "Die Stadt hat dort einen alten Park ."
+        _, allowed = transfer(row, (near.replace(" .", "."), near),
+                              np.array([[1, 1, 1]]), np.array([True]))
+        self.assertFalse(allowed)
