@@ -1,0 +1,13 @@
+__pycache__/
+.venv/
+.build/
+*.pyc
+*.so
+*.np[yz]
+*.tar
+*.tar.gz
+*.JPEG
+*.tsv
+data/
+weights/
+output/
