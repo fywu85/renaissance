@@ -8,10 +8,14 @@ LIBS = -pthread -lz -l:libbz2.so.1.0 -l:liblzma.so.5
 FITS = index catalog continuations extract dictionary table orientation examples estimate priors
 SCORES = compose local likelihood matching window news ballots.so risk.so
 
-.PHONY: all fit score
+.PHONY: all fit score check
 all: fit score
 fit: $(addprefix $(OUT)/,$(FITS))
 score: $(addprefix $(OUT)/,$(SCORES))
+
+# The offline fixtures exercise the estimators and vote counters without KenLM.
+check: fit $(OUT)/ballots.so $(OUT)/risk.so
+	NATIVE="$(OUT)" python -m unittest -v
 
 $(OUT):
 	mkdir -p $@
@@ -24,6 +28,6 @@ $(OUT)/%.so: native/%.cpp | $(OUT)
 
 $(OUT)/news: VARIANT = -DNEWS
 $(OUT)/news $(OUT)/window: native/window.cpp $(MOSES_LIB) | $(OUT)
-	test -f "$(MOSES_LIB)"
+	@test -f "$(MOSES_LIB)" || { echo "Missing libmoses.a. Run bash build.sh work/tools or set MOSES to a built Moses tree." >&2; exit 1; }
 	$(CXX) -std=c++14 $(COMMON) -DKENLM_MAX_ORDER=6 $(VARIANT) -isystem $(MOSES) $< \
 	    $(MOSES_LIB) -lboost_thread -lboost_system $(LIBS) -o $@

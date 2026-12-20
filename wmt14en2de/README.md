@@ -36,7 +36,13 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4
 python -m unittest -v
 ```
 
-The tests use invented sentences and require no network. The three native checks run once the native programs are built. They are skipped on a Python-only installation. For the public training path, build [fast_align](https://github.com/clab/fast_align) and [Moses including KenLM](https://github.com/moses-smt/mosesdecoder) at the revisions pinned in [build.sh](build.sh). If the libraries are in custom prefixes set `CMPH_ROOT` and pass `--with-boost=PREFIX` after `work/tools`. Make the corresponding shared libraries visible to the dynamic linker.
+The tests use invented sentences and require no network. A Python-only installation skips three native tests. With GNU Make and a C++17 compiler with OpenMP, run all tests without downloading training data or building Moses.
+
+```bash
+make -j4 -f native/Makefile check
+```
+
+For the public training path, build [fast_align](https://github.com/clab/fast_align) and [Moses including KenLM](https://github.com/moses-smt/mosesdecoder) at the revisions pinned in [build.sh](build.sh). If the libraries are in custom prefixes set `CMPH_ROOT` and pass `--with-boost=PREFIX` after `work/tools`. Make the corresponding shared libraries visible to the dynamic linker.
 
 ```bash
 JOBS=8 bash build.sh work/tools
