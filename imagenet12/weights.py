@@ -1,32 +1,45 @@
 """Read only signed-off data files from the frozen CPU model. No pickles or model code."""
+
 import hashlib
 import json
 from pathlib import Path
 
 import numpy as np
 
-
 MANIFEST_SHA256 = "ae99a77e2848b6b45c20c7d6704f79bdab3468680fc0e6d847c4e51b11fb98e8"
+
+EXPORT_SHA256 = "f80c7aa79085cb9b16f6f473488bd6e48c9391988e83f7a90f5aa13bda0ed336"
 
 
 class Weights:
     def __init__(self, folder):
         self.path = Path(folder).resolve()
         manifest = (self.path / "MANIFEST.json").read_bytes()
-        if hashlib.sha256(manifest).hexdigest() != MANIFEST_SHA256:
+        checksum = hashlib.sha256(manifest).hexdigest()
+        self.portable = checksum == EXPORT_SHA256
+        if not self.portable and checksum != MANIFEST_SHA256:
             raise ValueError("Expected the frozen Cohort model manifest")
         self.files = json.loads(manifest)["files"]
         self.checked = {}
 
-    def file(self, key):
+    def source(self, key):
+        """Validate the path and size. Hard links share verification with their destination."""
         path = self.path / key
         record = self.files[key]
         st = path.stat()
         signature = st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns
-        if (path.suffix not in (".npy", ".npz", ".json", ".gz", ".tsv")
-                or path.is_symlink() or not path.resolve().is_relative_to(self.path)
-                or st.st_size != record["bytes"] or signature != self.checked.get(key, signature)):
+        if (
+            path.suffix not in (".npy", ".npz", ".json", ".gz", ".tsv")
+            or path.is_symlink()
+            or not path.resolve().is_relative_to(self.path)
+            or st.st_size != record["bytes"]
+            or signature != self.checked.get(key, signature)
+        ):
             raise ValueError(f"Invalid or changed parameter file {key}")
+        return path, record, signature
+
+    def file(self, key):
+        path, record, signature = self.source(key)
         if key not in self.checked:
             with path.open("rb") as stream:
                 if hashlib.file_digest(stream, "sha256").hexdigest() != record["sha256"]:
