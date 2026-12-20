@@ -4,10 +4,10 @@ import argparse
 import hashlib
 import io
 import json
-from pathlib import Path
 import re
 import subprocess
 import tarfile
+from pathlib import Path
 from urllib.request import urlopen
 
 from sacrebleu.metrics import BLEU, CHRF
@@ -64,7 +64,7 @@ def download(url):
 def scripts(root, revision):
     for name, digest in FILES[revision].items():
         url = f"https://raw.githubusercontent.com/moses-smt/mosesdecoder/{revision}/{name}"
-        cached(root / revision / name, digest, lambda: download(url))
+        cached(root / revision / name, digest, lambda url=url: download(url))
     return root / revision / "scripts"
 
 

@@ -2,11 +2,10 @@
 
 import argparse
 import hashlib
-from pathlib import Path
 import re
 import shutil
+from pathlib import Path
 from urllib.request import urlopen
-
 
 REV = "b199e406369ec1b7634206d3ded5ba45de2fe696"
 SHARDS = [

@@ -1,10 +1,10 @@
 """Apply one German phrase change, preserving the raw spacing of the incumbent."""
 
-from collections import Counter
 import gzip
-from html import unescape
 import json
 import re
+from collections import Counter
+from html import unescape
 
 import numpy as np
 

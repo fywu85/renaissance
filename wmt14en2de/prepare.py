@@ -1,11 +1,11 @@
 """Make phrase edit proposals, vote features and optional training labels from Moses lists."""
 
 import argparse
-from collections import Counter, defaultdict
 import gzip
-from itertools import groupby
 import json
 import math
+from collections import Counter, defaultdict
+from itertools import groupby
 from multiprocessing import Pool
 from pathlib import Path
 

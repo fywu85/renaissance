@@ -1,18 +1,21 @@
 """Small CPU checks. All text is synthetic. No downloads or benchmark data."""
 
-from pathlib import Path
+import gzip
+import json
 import unittest
 from itertools import product
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from balance import allocate
-from cautious import Sites, estimates, fit
-from menus import transfer
-from run import translate
-from prepare import blocks, copies, measure, orders
-
 import evaluate
+from balance import allocate
+from cautious import NAMES, Sites, estimates, fit
+from expanded import SHARED, VARYING, pack
+from menus import transfer
+from prepare import blocks, copies, measure, orders
+from run import translate
 
 
 class EvaluationTest(unittest.TestCase):
@@ -142,3 +145,38 @@ class ProposalTest(unittest.TestCase):
         chunks = list(blocks(item))
         self.assertIn(((0, 2), 0, 2), chunks)
         self.assertNotIn(((0, 4), 1, 3), chunks)
+
+
+class ExpandedFormatTest(unittest.TestCase):
+    def test_round_trip(self):
+        # Reverse the source column order so loading must use names.
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            columns = (SHARED + VARYING)[::-1]
+            (folder / "columns.json").write_text(json.dumps(columns))
+            x = np.zeros((2, len(columns)), dtype=np.float32)
+            for name in ("index", "old", "new"):
+                x[:, columns.index(name)] = 1
+            risk = np.ones((2, 2, 4, 8), dtype=np.float32)
+            local = np.zeros_like(risk)
+            for name, data in dict(measurements=x, risk=risk, local=local, offset=[0, 2],
+                                   valid=[True, True]).items():
+                np.save(folder / (name + ".npy"), data)
+            pack(folder, "input")
+            text = ["Ein gutes Buch.", "Ein rotes Buch.", "Ein neues Buch."]
+            with gzip.open(folder / "options.gz", "wt") as f:
+                f.write(json.dumps([[s, s.replace(".", " .")] for s in text]) + "\n")
+            with np.load(folder / "features.npz", allow_pickle=False) as batch:
+                sites = Sites(batch)
+                self.assertEqual(sites.site.shape, (1, 390))
+                self.assertEqual(sites.choice.shape, (2, 278))
+                self.assertEqual(sites.coord[0].tolist(), [1, 1, 1])
+                # A model with all components zero must always keep its input.
+                model = dict(schema=str(batch["schema"]), widths=[390, 278],
+                             prices=[1.] * 4, forests=dict.fromkeys(NAMES))
+                body, choices = translate(folder, batch, model, folder)
+                self.assertEqual(choices.tolist(), [-1])
+                self.assertEqual(body, (text[0] + "\n").encode())
+            np.save(folder / "labels.npy", np.zeros((2, 4), int))
+            with self.assertRaisesRegex(ValueError, "supervision"):
+                pack(folder, "input")
