@@ -1,0 +1,45 @@
+"""Read only signed-off data files from the frozen CPU model. No pickles or model code."""
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+
+
+MANIFEST_SHA256 = "ae99a77e2848b6b45c20c7d6704f79bdab3468680fc0e6d847c4e51b11fb98e8"
+
+
+class Weights:
+    def __init__(self, folder):
+        self.path = Path(folder).resolve()
+        manifest = (self.path / "MANIFEST.json").read_bytes()
+        if hashlib.sha256(manifest).hexdigest() != MANIFEST_SHA256:
+            raise ValueError("Expected the frozen Cohort model manifest")
+        self.files = json.loads(manifest)["files"]
+        self.checked = {}
+
+    def file(self, key):
+        path = self.path / key
+        record = self.files[key]
+        st = path.stat()
+        signature = st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns
+        if (path.suffix not in (".npy", ".npz", ".json", ".gz", ".tsv")
+                or path.is_symlink() or not path.resolve().is_relative_to(self.path)
+                or st.st_size != record["bytes"] or signature != self.checked.get(key, signature)):
+            raise ValueError(f"Invalid or changed parameter file {key}")
+        if key not in self.checked:
+            with path.open("rb") as stream:
+                if hashlib.file_digest(stream, "sha256").hexdigest() != record["sha256"]:
+                    raise ValueError(f"Checksum mismatch in {key}")
+            self.checked[key] = signature
+        return path
+
+    def json(self, key):
+        return json.loads(self.file(key).read_bytes())
+
+    def array(self, key):
+        return np.load(self.file(key), mmap_mode="r", allow_pickle=False)
+
+    def arrays(self, key):
+        with np.load(self.file(key), allow_pickle=False) as data:
+            return {k: data[k] for k in data.files}
