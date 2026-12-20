@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 from sklearn.ensemble import HistGradientBoostingRegressor
+from threadpoolctl import threadpool_limits
 
 NAMES = ("potential", "cost", "regret", "gain", "loss")
 
@@ -152,7 +153,9 @@ def fit(batch, workers=1, leaf=120):
             learning_rate=0.09, l2_regularization=4., min_samples_leaf=leaf,
             early_stopping=False, random_state=2012)
         data = np.ascontiguousarray(x[use])
-        model.fit(data, y, sample_weight=weight / weight.mean())
+        # OpenMP limits are local to each worker. Keep histogram sums in a fixed order.
+        with threadpool_limits(limits=1, user_api="openmp"):
+            model.fit(data, y, sample_weight=weight / weight.mean())
         forest = export(model)
         probe = data[::127]
         np.testing.assert_allclose(predict_rate(forest, probe), np.minimum(1., model.predict(probe)),

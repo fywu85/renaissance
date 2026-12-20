@@ -48,15 +48,21 @@ class PinchMotion:
         self.hinge = scene.cube_qpos[center]
         self.sign = 1.0 if move.endswith("'") else -1.0
         self.initial_angle = float(data.qpos[self.hinge])
-        self.peak_angle = self.driven_arc = 0.0
+        self.peak_angle = self.recent_contact_arc = self.same_step_arc = 0.0
         self.previous_contact = False
 
     def record_progress(self, data, on_layer):
-        """Credit new hinge travel only when the working pad touched either end of the interval."""
+        """Count only new forward travel, separately tracking same-step contact.
+
+        After mj_step, qpos ends the interval and contact forces describe its
+        start. The calibrated rule also credits one interval after contact ends.
+        """
         angle = self.sign * (data.qpos[self.hinge] - self.initial_angle)
         progress = max(0.0, angle - self.peak_angle)
+        if on_layer:
+            self.same_step_arc += progress
         if on_layer or self.previous_contact:
-            self.driven_arc += progress
+            self.recent_contact_arc += progress
         self.peak_angle += progress
         self.previous_contact = on_layer
 
@@ -81,6 +87,8 @@ class PinchMotion:
 
     def metrics(self):
         return dict(
+            pinky_arc_deg=float(np.degrees(self.recent_contact_arc)),
+            pinky_same_step_deg=float(np.degrees(self.same_step_arc)),
             isolated=bool(self.isolated),
             core_rotation_deg=float(np.rad2deg(_angle(self.core_trace))),
             core_travel_mm=1000.0 * self.travel,
@@ -308,7 +316,7 @@ def forecast_stroke(model, world, board, move, targets):
     # needs a fresh contact solve after Euler integration.
     model.advance_sequence(trial, actions, contact_sample=check, stop=stop)
     seconds = held * model.m.opt.timestep
-    if not valid or seconds < 1.0 or motion.driven_arc < MIN_PAD_ARC:
+    if not valid or seconds < 1.0 or motion.recent_contact_arc < MIN_PAD_ARC:
         return None
     if not extract_cube_state(scene, trial, board, SEATED_ANGLE).confirms(target):
         return None

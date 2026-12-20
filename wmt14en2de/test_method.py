@@ -13,12 +13,16 @@ import evaluate
 from balance import allocate
 from cautious import NAMES, Sites, estimates, fit
 from expanded import SHARED, VARYING, pack
-from menus import transfer
+from menus import spans, splice, transfer
 from prepare import blocks, copies, measure, orders
 from run import translate
 
 
 class EvaluationTest(unittest.TestCase):
+    def test_blank_corpus_rejected_before_reference_access(self):
+        with self.assertRaisesRegex(ValueError, "All hypotheses are blank"):
+            evaluate.evaluate(b" \t\n" * 3000, Path("."), "validation")
+
     def test_corpus_bleu(self):
         ref = "Das ist ein neuer Tag .\n".encode()
         self.assertAlmostEqual(evaluate.token_bleu(ref, ref)["score"], 100)
@@ -94,6 +98,23 @@ class CautiousTest(unittest.TestCase):
         self.assertEqual(values[4, 2], 0.)
         with self.assertRaisesRegex(ValueError, "supervision"):
             translate(Path("."), self.batch, model, Path("."))
+
+    def test_compound_prefix_deletion(self):
+        text = "Das ist ein alt-neu Haus."
+        words = "Das ist ein alt ##AT##-##AT## neu Haus .".split()
+        places = spans(text, words)
+        self.assertIsNone(splice(text, words, places, 3, 1, []))
+        self.assertEqual(splice(text, words, places, 2, 1, []), "Das ist alt-neu Haus.")
+        self.assertEqual(splice(text, words, places, 3, 1, [], historical_compounds=True),
+                         "Das ist ein-neu Haus.")
+
+    def test_prior_with_identical_tokens_preserves_surface(self):
+        tokens = "Er sagte &quot; hallo &quot; zu dem alten Mann ."
+        prior = ("Er sagte “hallo” zu dem alten Mann.", tokens)
+        row = [('Er sagte "hallo" zu dem alten Mann.', tokens),
+               ('Er sagte "hallo" zu dem jungen Mann.', tokens.replace("alten", "jungen"))]
+        _, allowed = transfer(row, prior, np.array([[7, 1, 1]]), np.array([True]))
+        self.assertEqual(allowed, {0: "Er sagte “hallo” zu dem jungen Mann."})
 
     def test_transfer(self):
         base = "Die Stadt hat heute einen alten Park ."

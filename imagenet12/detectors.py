@@ -63,6 +63,8 @@ class Detectors:
         dots = (x[None] @ self.directions.T)[0]
         dots.masked_fill_(((s @ x) >= 0.98) | ((n @ y) >= 0.98), -torch.inf)
         ids = torch.argsort(dots, descending=True, stable=True)[:64]
+        if not dots[ids].isfinite().all():
+            raise ValueError("Too few distinct exemplar references")
         votes = torch.softmax(dots[ids] / 0.05, dim=0)
         return votes.new_zeros(1000).scatter_add_(0, photos.labels[ids], votes).numpy()
 

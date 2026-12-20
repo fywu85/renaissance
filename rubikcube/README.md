@@ -11,6 +11,10 @@ solve in simulation. It gives no estimate of success on unseen scrambles, hardwa
 performance or real-time control. The controller receives exact puzzle angles and
 facelets. It estimates the cube's translation from hand sensing.
 
+We kept the board and plan fixed and changed the seed passed to `release`
+to each integer from 1 through 6. The calibrated controller stopped before
+the first hold in all six trials.
+
 ## Reproduce the result
 
 Run from this directory on Linux x86-64. We used CPython 3.12.12, the CPU wheels
@@ -36,7 +40,8 @@ simulated time. Physics forecasting can take seconds between commands.
 
 The solve writes `solve.json` and `motors.npz`. Verification rebuilds the scene,
 resamples the release with the same seed and applies the recorded commands
-without constructing the policy. It writes `verify.json`. Both reports include
+without constructing the policy. It removes any previous `verify.json` before
+rechecking and writes a new one only on success. Both reports include
 the move sequence, per-turn measurements, final facelets and wall time.
 
 | Reference check | Expected |
@@ -52,8 +57,8 @@ the move sequence, per-turn measurements, final facelets and wall time.
 
 On an AMD EPYC 7763, a clean installation generated and graded the commands
 in 913.5 s. A separate replay took 324.1 s. The weakest supporting side
-carried at least 1.216 N during strokes, and the little finger drove 30.70° to
-48.46° of each turn. In the final hold the maximum layer error was 2.73°.
+carried at least 1.216 N during strokes. In the final hold the maximum
+layer error was 2.73°.
 
 The reference `commands_sha256` is
 `a540b0de6dd1b0e8f1cdf070dfcdcfe851786e7a45918407e2eab2dad96c6b21`.
@@ -97,10 +102,32 @@ trajectories. Check the first mismatch before comparing scores across machines.
 hand. During transfers the hand must support the puzzle and every piece must
 stay within 8° of its seated orientation. During a turn, the core may move up
 to 8 mm and rotate up to 8°, with at most 8° of inactive-piece rotation relative
-to the core. Opposing sides must load stationary pieces. At least 30° of new
-hinge travel must coincide with pinky contact on the moving layer. Each turn
-ends with a full second of fixed commands on the expected board within 4°.
+to the core. Opposing sides must load stationary pieces. Each turn ends
+with a full second of fixed commands on the expected board within 4°.
 After the last turn the audit tests an extra second of fixed commands.
+
+**Pinky contact.** We count new forward hinge travel only once, even if a
+layer reverses and then recovers. Contact requires more than 0.05 N total
+normal load on the little-finger pad from the cube, with its strongest
+contact on the moving layer. The reports give two measurements per stroke.
+
+* `pinky_arc_deg` is the calibrated acceptance measure. It requires contact
+  in the current or immediately preceding 2 ms step and must reach 30°.
+  The reference run ranges from 30.70° to 48.46°.
+* `pinky_same_step_deg` counts only steps in which MuJoCo applied the
+  qualifying contact force. It ranges from 24.92° to 41.35°. **36 of 39**
+  strokes reach 30° by this stricter measure. Strokes 12, 13 and 16 reach
+  28.32°, 24.92° and 29.21°, respectively.
+
+Neither measurement establishes how much of the turn the finger caused.
+Inertia, detents and the other contacts also affect the hinge.
+
+**Contact compliance.** MuJoCo's soft contacts permit overlap.
+`max_hand_cube_overlap_mm` reports the magnitude of the most negative
+hand–cube contact distance, including unloaded contacts, separately for
+strokes and transfers. The reference replay reached 0.92 mm during
+strokes and 4.60 mm during transfers. These diagnostics describe collision
+geometry and do not serve as acceptance thresholds.
 
 ## Scramble and assets
 

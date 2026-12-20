@@ -93,7 +93,7 @@ def clipped(options, forms, ranks, answer):
 
 
 def make_row(job):
-    (text, line), edits, packed, answer = job
+    (text, line), edits, packed, answer, historical_compounds = job
     forms, ranks = json.loads(packed)
     known = {w for s in forms for w in s.split()}
     words = line.split()
@@ -104,7 +104,7 @@ def make_row(job):
     for edit in edits:
         i, m, n = (int(edit[k]) for k in ("start", "remove", "insert"))
         part = [WORDS[v] for v in edit["words"][:n]]
-        raw = splice(text, words, places, i, m, part)
+        raw = splice(text, words, places, i, m, part, historical_compounds=historical_compounds)
         if raw is None:
             continue
         new = " ".join(words[:i] + part + words[i + m:])
@@ -151,7 +151,7 @@ def generate(args):
     def tasks(edits):
         with gzip.open(inputs / "lists.jsonl.gz", "rb") as f:
             for i, (draft, item, answer) in enumerate(zip(drafts, f, answers, strict=True)):
-                yield draft, edits[ends[i]:ends[i + 1]], item, answer
+                yield draft, edits[ends[i]:ends[i + 1]], item, answer, args.historical_compounds
 
     with gzip.open(dest / "options.gz", "wt", compresslevel=1, encoding="utf-8") as f:
         with get_context("fork").Pool(args.jobs, init, (args.native, vocab)) as pool:
@@ -186,5 +186,7 @@ if __name__ == "__main__":
     p.add_argument("--native", type=Path, default=Path("work/native"))
     p.add_argument("--cache", type=Path, default=Path("work/scorer"))
     p.add_argument("--jobs", type=int, default=8)
+    p.add_argument("--historical-compounds", action="store_true",
+                   help="Reproduce the published menus, including deletions before hyphens")
     p.add_argument("--final-eval", action="store_true")
     generate(p.parse_args())

@@ -15,6 +15,7 @@ from shadow.planning import apply_logical_moves, pinky_quarters, pinky_two_phase
 from shadow.release import BOARD, SCRAMBLE
 from shadow.scene import build_scene
 from shadow.sensors import OracleAngleSensor, observe
+from shadow.support import PinchMotion
 
 
 class SimulationTests(unittest.TestCase):
@@ -30,6 +31,8 @@ class SimulationTests(unittest.TestCase):
         paths = calibrated_targets()
         names = {entry.motion for entry in (*PIVOTS, *RETURNS)}
         names.update(ROLLS)
+        names.update({"roll_after_clockwise", "wrist", "align", "advance_for_roll", "align_for_roll"})
+        names.update({"brace", "present", "sweep", "release", "repeat", "third"})
         names.update(key for landing in RETURNS for key in landing.alternatives)
         self.assertFalse(names.difference(paths))
         for name, targets in paths.items():
@@ -53,6 +56,16 @@ class SimulationTests(unittest.TestCase):
         self.assertTrue(extract_cube_state(s, d).confirms(SOLVED_STR))
         apply_moves(s, d, inverse_moves(strokes))
         self.assertTrue(extract_cube_state(s, d).confirms(BOARD))
+
+    def test_contact_timing_counts_only_new_forward_travel(self):
+        data = mujoco.MjData(self.scene.model)
+        mujoco.mj_forward(self.scene.model, data)
+        motion = PinchMotion(self.scene, data, "U'")
+        for angle, contact in [(4, True), (7, False), (9, False), (6, True), (10, True)]:
+            data.qpos[motion.hinge] = motion.initial_angle + np.deg2rad(angle)
+            motion.record_progress(data, contact)
+        self.assertAlmostEqual(motion.metrics()["pinky_arc_deg"], 8.0)
+        self.assertAlmostEqual(motion.metrics()["pinky_same_step_deg"], 5.0)
 
     def test_sensor_boundary_and_airborne_rejection(self):
         s = self.scene
@@ -83,6 +96,8 @@ class SimulationTests(unittest.TestCase):
 class ReproductionTests(unittest.TestCase):
     def test_recording_validation(self):
         a = np.zeros((3, 20), dtype=np.float32)
+        with self.assertRaises(ValueError):
+            validate_actions(a, np.empty(0, dtype=np.int64), 0)
         for indexes in ([1, 1], [1, 0], [-1, 1], [0, 3], [0]):
             with self.assertRaises(ValueError):
                 validate_actions(a, np.array(indexes), 2)
@@ -100,15 +115,30 @@ class ReproductionTests(unittest.TestCase):
             self.assertEqual((live["commands"], live["checkpoints"]), (316, 9))
             self.assertEqual(live["turns"][0]["move"], "U'")
             self.assertGreater(live["turns"][0]["pinky_arc_deg"], 38.0)
+            self.assertAlmostEqual(live["turns"][0]["pinky_same_step_deg"], 32.52, places=2)
             replay = run(output, verify=True, strokes=1)
-            for name in ("commands_sha256", "turns", "facelets", "native_samples", "opposed_samples"):
+            for phase in ("stroke", "transfer"):
+                self.assertGreater(live["max_hand_cube_overlap_mm"][phase], 0)
+            for name in ("commands_sha256", "turns", "facelets", "native_samples",
+                         "opposed_samples", "max_hand_cube_overlap_mm"):
                 self.assertEqual(live[name], replay[name], name)
+            report = output / "verify.json"
+            verified = report.read_bytes()
+            with self.assertRaisesRegex(ValueError, "strokes"):
+                run(output, verify=True, strokes=99)
+            self.assertEqual(report.read_bytes(), verified)
             # A partial recording must never count as a solve.
             with self.assertRaises(ValueError):
                 run(output, verify=True, strokes=None)
+            self.assertFalse(report.exists())
+            self.assertTrue((output / "solve.json").is_file())
             path = output / "motors.npz"
             with np.load(path, allow_pickle=False) as record:
                 changed = dict(record)
+            # Single-column arrays would otherwise compare like scalar strings.
+            np.savez_compressed(path, **dict(changed, checkpoints=changed["checkpoints"][:, None]))
+            with self.assertRaisesRegex(ValueError, "checkpoint"):
+                run(output, verify=True, strokes=1)
             changed["actions"][0, 0] += 0.0001
             np.savez_compressed(path, **changed)
             with self.assertRaisesRegex(RuntimeError, "state mismatch"):

@@ -6,6 +6,7 @@ import io
 import json
 import re
 import subprocess
+import sys
 import tarfile
 from pathlib import Path
 from urllib.request import urlopen
@@ -99,7 +100,7 @@ def raw(root, split, language):
     side, digest = ("src", source) if language == "en" else ("ref", target)
     path = root / f"{name}.{language}"
     cached(path, digest, lambda: subprocess.check_output(
-        ["sacrebleu", "-t", corpus, "-l", "en-de", "--echo", side]))
+        [sys.executable, "-m", "sacrebleu", "-t", corpus, "-l", "en-de", "--echo", side]))
     return path
 
 
@@ -134,8 +135,11 @@ def token_bleu(predictions, references):
 def evaluate(hyp, root, split, final_eval=False):
     guard(split, final_eval)
     n = SPLITS[split][2]
-    if len(segments(hyp)) != n:
+    lines = segments(hyp)
+    if len(lines) != n:
         raise ValueError(f"Expected {n} hypotheses")
+    if not any(line.strip() for line in lines):
+        raise ValueError("All hypotheses are blank")
     # Hash the fixed hypothesis before opening either reference.
     result = dict(split=split, segments=n, sha256=hashlib.sha256(hyp).hexdigest())
     prior = released(root, split)

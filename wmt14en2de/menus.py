@@ -42,7 +42,7 @@ def spans(raw, tokens):
     return {i: m.span() for (i, w), m in zip(wanted, written, strict=True) if tokens[i] == w and w.isalpha()}
 
 
-def splice(raw, words, places, i, old, phrase):
+def splice(raw, words, places, i, old, phrase, *, historical_compounds=False):
     """Allow only whole word replacements across an unambiguous surface interval."""
     if (i < 0 or i + old > len(words) or not all(w.isalpha() for w in phrase)
             or min(len(words), len(words) - old + len(phrase)) < 3):
@@ -64,6 +64,10 @@ def splice(raw, words, places, i, old, phrase):
         return None
     if not phrase:
         if not start or raw[start - 1] != " ":
+            return None
+        # Removing the leading space can turn "ein alt-neu" into "ein-neu".
+        # Both retokenize as expected, so the round-trip check cannot catch it.
+        if not historical_compounds and raw[end:end + 1] == "-":
             return None
         start -= 1
     return raw[:start] + " ".join(phrase) + raw[end:]
@@ -93,7 +97,7 @@ def transfer(row, prior, coord, valid):
     result = {}
     for j in np.flatnonzero(valid):
         i, old, new = map(int, coord[j])
-        if i + old + 3 <= prefix:
+        if draft == words or i + old + 3 <= prefix:
             pos = i
         elif i >= stop + 3:
             pos = i + end - stop
@@ -102,7 +106,10 @@ def transfer(row, prior, coord, valid):
         target = items[j][1].split()
         if affected & changed(local(draft, i, old), local(target, i, new)):
             continue
-        line = splice(raw, words, places, pos, old, target[i:i + new])
+        # Reapply the original menu's compound edit only when its draft
+        # already had a joined hyphen. Never introduce one from the prior.
+        line = splice(raw, words, places, pos, old, target[i:i + new],
+                      historical_compounds=draft[i + old:i + old + 1] == ["##AT##-##AT##"])
         if line is not None:
             result[j] = line
     return raw, result

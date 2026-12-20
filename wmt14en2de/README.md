@@ -16,11 +16,11 @@ This directory contains a CPU phrase-based translator and the **Cautious** decis
 
 **24.3702 requires the original expanded inputs.** The five trained search systems and their intermediate translations are unavailable in this distribution. With the original search outputs and language resources, we regenerated every proposal and measurement and refit the five regressors on 4,851 earlier news pairs with 1,825,354 proposals at 372,922 printable sites. The new implementation matched every eligibility decision, every edit choice and both output files byte for byte. The largest absolute discrepancy between corresponding model predictions was below 5 × 10⁻¹³.
 
-The incoming translations already scored 21.7925 and 24.3645. The final decision changed 17 validation sentences and seven test sentences. The test difference was +0.0057 BLEU. A paired bootstrap over articles with 2,000 resamples gave a 95% interval of [−0.0008, +0.0152]. This interval omits model selection. There is no clear evidence that the small difference generalizes.
+The incoming translations already scored 21.7925 and 24.3645. The final decision changed 17 validation sentences and seven test sentences. The test difference was +0.0057 BLEU. The original analysis resampled articles in pairs 2,000 times and estimated a 95% interval of [−0.0008, +0.0152]. This historical interval excludes model selection. The original paired samples and resampling code are outside this release. There is no clear evidence that the small difference generalizes.
 
 The expanded system combined one Edinburgh-style phrase search with forward, reverse, hierarchical and word-piece searches. The searches used overlapping bitext preparations of 4,458,470 and 4,500,966 cleaned pairs. The latter included News Commentary v11. Their German word models used an additional 1,784,499,161 token occurrences from News Crawl, WMT supplements and Reuters before cross-corpus deduplication. Earlier bilingual news from 2008–12 supplied 13,071 pairs, including the 4,851 above. Some upstream decoder weights used validation for tuning. Repeated test scores informed development and selection. Historical corpus filtering used overlap fingerprints to reject training rows. Test references supplied no labels or decoding features. This is a monitored benchmark with extra data. A blind, matched-data comparison with the Transformer would require a different experiment.
 
-For both public examples the decoder sees 89,349 sampled pairs before tokenized length filtering and 88,875 afterwards. The selector sees a disjoint set of 4,485 training pairs. The compact inputs use one decoder with default weights and a smaller feature set. On all 3,000 validation sentences the public consensus draft scored 11.7415. The selector changed 1,009 sentences and scored 11.7512. The compact output's SHA-256 was `f5b6fc06e2f9ba67bc17de030f0f8e1abcf045e3d4907c66554bad548a4c234c`. The five-search run changed 1,174 sentences relative to the same draft. Its SHA-256 was `555716c943d76caed98cf7396005a0c0d0cac21931db6728be0525f9d5fb5dd0`. We evaluated both public configurations on validation only. Compiler differences and ranking ties can affect these bytes.
+For both public examples the decoder sees 89,349 sampled pairs before tokenized length filtering and 88,875 afterwards. The selector sees a disjoint set of 4,485 training pairs. The compact inputs use one decoder with default weights and a smaller feature set. On all 3,000 validation sentences the public consensus draft scored 11.7415. The selector changed 1,009 sentences and scored 11.7512. The compact output's SHA-256 was `f5b6fc06e2f9ba67bc17de030f0f8e1abcf045e3d4907c66554bad548a4c234c`. The five-search run changed 1,174 sentences relative to the same draft. Its SHA-256 was `555716c943d76caed98cf7396005a0c0d0cac21931db6728be0525f9d5fb5dd0`. We evaluated both public configurations on validation only. The small differences on this split are descriptive. We did not test statistical significance for these two recipes. Compiler differences and ranking ties can affect these bytes.
 
 ## Install
 
@@ -36,11 +36,30 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4
 python -m unittest -v
 ```
 
-The tests use invented sentences and require no network. The three native checks run once the native programs are built. They are skipped on a Python-only installation. For the public training path, build [fast_align](https://github.com/clab/fast_align) and [Moses including KenLM](https://github.com/moses-smt/mosesdecoder) at the revisions pinned in [build.sh](build.sh). If the libraries are in custom prefixes set `CMPH_ROOT` and pass `--with-boost=PREFIX` after `work/tools`. Make the corresponding shared libraries visible to the dynamic linker.
+The tests use invented sentences and require no network. A Python-only installation skips three native tests. With GNU Make and a C++17 compiler with OpenMP, run all tests without downloading training data or building Moses.
+
+```bash
+make -j4 -f native/Makefile check
+```
+
+For the public training path, build [fast_align](https://github.com/clab/fast_align) and [Moses including KenLM](https://github.com/moses-smt/mosesdecoder) at the revisions pinned in [build.sh](build.sh).
 
 ```bash
 JOBS=8 bash build.sh work/tools
 ```
+
+If Boost, CMPH, bzip2 and xz share a custom prefix, use the following build command instead. Keep these variables in the environment for subsequent builds and decoding. Adjust the library directory for installations using `lib64`.
+
+```bash
+prefix=/path/to/prefix
+export CMPH_ROOT="$prefix" BOOST_ROOT="$prefix"
+export CPATH="$prefix/include${CPATH:+:$CPATH}"
+export LIBRARY_PATH="$prefix/lib${LIBRARY_PATH:+:$LIBRARY_PATH}"
+export LD_LIBRARY_PATH="$prefix/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+JOBS=8 bash build.sh work/tools --with-boost="$BOOST_ROOT"
+```
+
+For separate locations, point `CMPH_ROOT` and `BOOST_ROOT` to their respective prefixes and include each dependency's headers and libraries in the search paths. The native Makefile also accepts `CPPFLAGS` and `LDFLAGS`.
 
 ## Train from public text
 
@@ -58,6 +77,8 @@ bash moses.sh decode work/model work/data/fit.en work/fit-list
 python prepare.py fit work/data/fit.en work/fit work/fit-list --answers work/data/fit.de --jobs 12
 python run.py --workers 5 fit work/fit work/selector.json
 ```
+
+The fit trains five regressors in parallel with one OpenMP thread each. Multiple threads inside a regressor can change the last bits of the exported leaf values, even when translations match. Keep the single-thread setting when comparing model files on the same platform.
 
 Moses normalizes punctuation, tokenizes, truecases and filters the bitext. The script aligns both directions with fast_align and symmetrizes them using grow-diag-final-and. It estimates a modified Kneser–Ney German 5-gram model, extracts phrases of up to five words and trains bidirectional monotone, swap and discontinuous reordering. It keeps the generated Moses feature weights. Set `LM_MEMORY` to change the default 1 GiB KenLM sorting budget. The native tools write intermediate files under the model directory and record absolute paths in the generated decoder configuration. Keep the model in place.
 
@@ -77,6 +98,8 @@ python evaluate.py score validation --hyp work/val/draft.de
 For a new English file use `input` in place of `validation` in preparation and translation, with new output paths. Each line is a sentence. Multiple list prefixes can follow the output folder in `prepare.py`. They must cover the same sentences in the same order. The selector processes a whole file at once, so partitioning the file can change its decisions.
 
 ### Reproduce the public five-search result
+
+The published five-search and expanded runs admitted some proposals that delete the first word of a hyphenated compound and join the preceding word to its suffix. For example, deleting `alt` in `ein alt-neu` produces `ein-neu`. Both replay recipes pass `--historical-compounds` to `propose.py` to reproduce those candidate lists. For new experiments omit the flag to reject such deletions. Regenerate the lists for both fitting and translation.
 
 After the stride-50 commands above, keep the compact model and both n-best lists. The following builds 18 native targets and runs the same expanded feature and decision code used in the monitored replay. It uses the first search plus distortion limits 0, 2, 4 and 8. It uses the German training side before and after cleaning as the two domain inputs. This example also uses the compact drafts for fitting and translation. Allow tens of GiB of memory and temporary disk.
 
@@ -115,3 +138,20 @@ Each model fits the fraction of physically available credit with Poisson regress
 ## Data and software terms
 
 The repository contains original code and no corpus, downloaded scoring scripts, trained weights or translations. Users obtain the data directly from the providers and should check the applicable terms. The build retains the upstream licenses in the downloaded trees, including [fast_align's Apache 2.0 license](https://github.com/clab/fast_align/blob/cab1e9aac8d3bb02ff5ae58218d8d225a039fa11/LICENSE.txt) and [Moses's COPYING file](https://github.com/moses-smt/mosesdecoder/blob/08e782040189e0abb3b43a4ec9245e6179e39eca/COPYING). The scoring scripts are downloaded unchanged and verified by digest. Both public examples use only the public bitext for training. The expanded reconstruction can build a seed-controlled copy of [eflomal](https://github.com/robertostling/eflomal/tree/1fe2a43e3667fb2461736ddb48783ab0cf98a171) in the working directory. Its source and license remain in that checkout. The optional SRILM route requires a separately obtained installation.
+
+## Candidate history
+
+[Download the 18,050 score records](candidate_scores.csv). The project’s historical Tensor2Tensor ledgers supply 14,791 records. Four Edinburgh pilots and the two public recipes above add six full validation results. The remaining rows come from the development logs. The key is `track`, `phase`, `candidate_id`. We merged duplicate reports of one measurement and retained distinct variants, repeated controls and ties. `earlier` covers mixed training budgets, `parallel` uses only the reconstructed parallel data, `expanded` permits additional text and `public` identifies the stride-50 recipes.
+
+All rows use the Tensor2Tensor scorer above. Filter by `evaluation` before comparing scores.
+
+* `monitored_test` has 12,978 pairs of `validation_bleu` (3,000 newstest2013 sentences) and `test_bleu` (3,003 newstest2014 sentences). Another 1,792 rows are `validation_only`. Exclude the 27 `test_design` rows on the `test-fit` track from generalization comparisons because this phase included fitting on test references.
+* `screen_384` gives 3,177 sampling-weighted validation estimates in `screen_estimate`. `subset_2495` gives 76 measured development scores in `subset_bleu`. Neither fills the full-score columns.
+
+Two suffixes distinguish validation protocols on the same 3,000 sentences. `/deployed` scores one configuration on data that may have informed its weights. `/held_documents` pools predictions across five folds, with the relevant weight fit excluding each predicted document. Repeated design decisions used these documents.
+
+Of the 27 early `test_design` rows, 19 used weights fitted on test references. Later fits restarted from earlier models. We found no evidence that those fitted weights or reference labels carried over. Code, ideas and feedback from test results did influence later work.
+
+The headline 24.3702 is the highest test BLEU among all 12,978 monitored pairs. Among 1,551 expanded pairs, 339 scored higher on validation than the selected system (21.7962). Selecting by validation alone in that track would give 21.9281 validation and 24.3389 test BLEU.
+
+`active_hours` counts wall-clock hours from the first project work session, excluding breaks and counting concurrent work once. Times use the first recorded score commit, the later commit for pairs, or the logged screen time. Batches share a timestamp. Blanks mark unavailable or inapplicable values. For 155 pairs no timing evidence was available. The last timed entry is at 297.40949 hours.

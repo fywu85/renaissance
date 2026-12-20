@@ -102,6 +102,13 @@ class Scene:
         support = self._cube_support_pairs[pairs[:, 0], pairs[:, 1]]
         return bool(support.max(where=contacts.efc_address >= 0, initial=0) == 1)
 
+    def hand_cube_overlap_mm(self, data):
+        """Largest penetration at any hand–cube contact, including unloaded contacts."""
+        contacts = data.contact
+        a, b = contacts.geom.T
+        on_hand = self._cube_support_pairs[a, b] == 1
+        return float(-1000 * contacts.dist.min(where=on_hand, initial=0.0))
+
     def hand_support_load(self, data):
         """Sum hand–cube normal loads in newtons, returning None during flight or floor contact."""
         contacts = data.contact

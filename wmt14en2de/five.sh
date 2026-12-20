@@ -25,8 +25,9 @@ for split in fit validation; do
         DISTORTION=$d bash moses.sh decode "$model" "$source_file" "$dir/$split-$d"
     done
     python ranks.py "$split" "$source_file" "$dir/inputs/$split" "work/$short-list" \
-        "$dir/$split-"{0,2,4,8} --draft "work/$short/draft.de" "${args[@]}"
-    python propose.py "$split" "$dir/inputs/$split" "$dir/models" "$dir/$split" --jobs "$JOBS"
+        "$dir/$split-"{0,2,4,8} --jobs "$JOBS" --draft "work/$short/draft.de" "${args[@]}"
+    python propose.py "$split" "$dir/inputs/$split" "$dir/models" "$dir/$split" \
+        --jobs "$JOBS" --historical-compounds
     python measure.py "$split" "$dir/models" "$dir/$split" --jobs "$JOBS" --concurrent 2
 done
 
