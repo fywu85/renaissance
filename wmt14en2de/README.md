@@ -62,8 +62,10 @@ JOBS=10 bash moses.sh train work/model work/data/bitext
 export JOBS=20
 bash moses.sh decode work/model work/data/fit.en work/fit-list
 python prepare.py fit work/data/fit.en work/fit work/fit-list --answers work/data/fit.de --jobs 12
-python run.py --workers 5 fit work/fit work/selector.json
+OMP_NUM_THREADS=1 python run.py --workers 5 fit work/fit work/selector.json
 ```
+
+The fit trains five regressors in parallel with one OpenMP thread each. Multiple threads inside a regressor can change the last bits of the exported leaf values, even when translations match. Keep the single-thread setting when comparing model files on the same platform.
 
 Moses normalizes punctuation, tokenizes, truecases and filters the bitext. The script aligns both directions with fast_align and symmetrizes them using grow-diag-final-and. It estimates a modified Kneser–Ney German 5-gram model, extracts phrases of up to five words and trains bidirectional monotone, swap and discontinuous reordering. It keeps the generated Moses feature weights. Set `LM_MEMORY` to change the default 1 GiB KenLM sorting budget. The native tools write intermediate files under the model directory and record absolute paths in the generated decoder configuration. Keep the model in place.
 

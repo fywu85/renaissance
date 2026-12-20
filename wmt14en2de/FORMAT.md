@@ -45,7 +45,7 @@ For a locally supplied directory tree with these files, run the following comman
 
 ```bash
 python expanded.py fit work/expanded/fit
-python run.py --workers 5 fit work/expanded/fit work/expanded/model.json
+OMP_NUM_THREADS=1 python run.py --workers 5 fit work/expanded/fit work/expanded/model.json
 python expanded.py validation work/expanded/validation
 python run.py --workers 5 translate work/expanded/validation work/expanded/model.json work/expanded/val.de --split validation
 python evaluate.py score validation --hyp work/expanded/val.de

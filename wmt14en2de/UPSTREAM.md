@@ -151,7 +151,7 @@ for split in fit validation; do
     python measure.py "$split" "$r/models" "$r/$split" --jobs "$JOBS"
     python verify.py batch "$r/$split" --split "$split"
 done
-python run.py --workers 5 fit "$r/fit" "$r/selector.json"
+OMP_NUM_THREADS=1 python run.py --workers 5 fit "$r/fit" "$r/selector.json"
 python run.py --workers 5 translate "$r/validation" "$r/selector.json" "$r/validation.de" --split validation
 python evaluate.py score validation --hyp "$r/validation.de"
 ```
