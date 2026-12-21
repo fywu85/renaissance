@@ -1,4 +1,4 @@
-"""Classify images with Fisher vectors and patch matching."""
+"""Classify images with Fisher vectors + patch kernels."""
 
 import argparse
 import sys

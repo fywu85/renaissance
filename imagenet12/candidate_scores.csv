@@ -21081,7 +21081,7 @@ ccd7bc79a8252,class-background-screen,Class response distributions · combined �
 ce19b481bee77,class-background-screen,Class response distributions · combined · Location,Control,validation_full,Validation-tuned,281.650518948,50000,31997,41543,63.994000,83.086000,
 c80c817c56428,class-background-screen,Class response distributions · combined · Spread,Control,validation_full,Validation-tuned,281.650584475,50000,32115,41578,64.230000,83.156000,
 c3db93df18906,class-background-screen,Class response distributions · combined · Shuffled,Control,validation_full,Validation-tuned,281.650651293,50000,31983,41518,63.966000,83.036000,
-c8961309087ab,class-background-screen,Fisher vectors and patch matching,Selected,validation_full,Validation-tuned,281.650717711,50000,32088,41602,64.176000,83.204000,
+c8961309087ab,class-background-screen,Fisher vectors + patch kernels,Selected,validation_full,Validation-tuned,281.650717711,50000,32088,41602,64.176000,83.204000,
 ce084480fe907,boundary-rays,detached,Comparison,training,Held 8000,281.848635197,8000,373,753,4.662500,9.412500,
 c69946a8eeb50,boundary-rays,local,Comparison,training,Held 8000,281.848635197,8000,1495,2678,18.687500,33.475000,
 c7ddedb97f601,boundary-rays,plus_detached,Comparison,training,Held 8000,281.848635197,8000,1698,3009,21.225000,37.612500,

@@ -1,17 +1,18 @@
-# ImageNet-1K with Fisher vectors and patch matching
+# ImageNet-1K with Fisher vectors + patch kernels
 
-The classifier predicts five WordNet synsets from one photograph. Fisher
-vector SVMs and other visual classifiers nominate likely classes. For each
-of the top twelve, the system retrieves eight training photographs and
-checks which local patches match. A final classifier combines this evidence
-with scores for all 1,000 classes.
+The classifier predicts five WordNet synsets from one photograph. Linear
+SVMs on Fisher vectors score the whole image. Patch kernels use learned
+distances to compare local appearance across scales. The system also checks
+local matches against eight training photographs for each of the twelve
+leading classes. A final classifier combines these signals to rank all
+1,000 classes.
 
 The code supports CPU inference, parameter export, final-stage refitting and
 independent scoring. A small Fisher classifier can be trained from scratch.
 
 | Frozen model | Split | Top 1 | Top 5 |
 | --- | --- | ---: | ---: |
-| Fisher vectors and patch matching | ILSVRC2012 validation, 50,000 images, **validation-tuned** | 32,088 (64.176%) | 41,602 (83.204%) |
+| Fisher vectors + patch kernels | ILSVRC2012 validation, 50,000 images, **validation-tuned** | 32,088 (64.176%) | 41,602 (83.204%) |
 
 The original evaluation used the same frozen parameters for all images.
 The model and settings were selected using validation failures and scores.
