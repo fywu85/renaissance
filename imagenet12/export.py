@@ -9,6 +9,9 @@ from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo
 
+import numpy as np
+
+import calibration
 from weights import EXPORT_SHA256, Weights
 
 A = "artifacts/classical-studies/"
@@ -31,7 +34,6 @@ MEMBERS = {
     P + "reference-profiles.npz": "order labels",
     P + "sketch/normalization.npz": "mean scale",
     A + "official-direct-photo-vote/gallery.npz": "s n labels",
-    R + "cohort-screen/model.npz": "words k mean sd cohort",
     R + "nested-grams/dictionary.npz": "sift_axes sift_center color_axes color_center",
     R
     + "patch-metric/dictionary.npz": "sift_axes sift_center color_axes color_center centers sigma temp learned_M learned_mean",
@@ -42,7 +44,7 @@ OMIT = {
     P + "pairs/pair-distribution.npz",
     R + "pooled-orientations/working/base.npz",
 }
-SETTINGS = {R + k + "/model.json" for k in ("prototype-fusion", "cohort-screen", "full-directions")}
+SETTINGS = {R + k + "/model.json" for k in ("prototype-fusion", "full-directions")}
 ROSTER = A + "official-affine-photo-pursuit/gallery-filenames.txt.gz"
 
 
@@ -60,8 +62,6 @@ def canonical(data):
 
 
 def settings(key, d):
-    if key == R + "cohort-screen/model.json":
-        return {"columns": {"cohort": d["columns"]["cohort"]}}
     if key == R + "full-directions/model.json":
         return {"scales": d["scales"], "head": {k: d["head"][k] for k in ("arm", "weights")}}
     if key != R + "prototype-fusion/model.json":
@@ -86,7 +86,12 @@ def converted(cp):
     """Yield a canonical catalog entry and optional replacement content."""
     for key in inventory(cp):
         data = None
-        if key in SETTINGS:
+        if cp.files[key]["sha256"] == calibration.FIT_SHA256:
+            key = "calibration.npz"
+            buf = BytesIO()
+            np.savez(buf, **calibration.parameters(cp))
+            data = buf.getvalue()
+        elif key in SETTINGS:
             data = canonical(settings(key, cp.json(key)))
         elif key in MEMBERS:
             data = select(cp.file(key), MEMBERS[key])

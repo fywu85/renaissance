@@ -8,7 +8,7 @@ import numpy as np
 
 MANIFEST_SHA256 = "ae99a77e2848b6b45c20c7d6704f79bdab3468680fc0e6d847c4e51b11fb98e8"
 
-EXPORT_SHA256 = "f80c7aa79085cb9b16f6f473488bd6e48c9391988e83f7a90f5aa13bda0ed336"
+EXPORT_SHA256 = "2c83a8606ec5f554b9fc9a4d81b3a7be22ccc3180f54d918eaab6fe7723f9ca6"
 
 
 class Weights:
@@ -18,7 +18,7 @@ class Weights:
         checksum = hashlib.sha256(manifest).hexdigest()
         self.portable = checksum == EXPORT_SHA256
         if not self.portable and checksum != MANIFEST_SHA256:
-            raise ValueError("Expected the frozen Cohort model manifest")
+            raise ValueError("Expected the frozen ImageNet model manifest")
         self.files = json.loads(manifest)["files"]
         self.checked = {}
 

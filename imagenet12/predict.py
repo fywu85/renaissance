@@ -1,4 +1,4 @@
-"""Classify raw images, or all or part of the official ILSVRC2012 validation archive."""
+"""Classify images with Fisher vectors + patch kernels."""
 
 import argparse
 import sys
@@ -11,7 +11,7 @@ import numpy as np
 import torch
 from threadpoolctl import threadpool_limits
 
-from cohort import Cohort, evidence
+from calibration import Calibration, evidence
 from front import Front
 from gallery import Gallery
 from images import Images
@@ -47,7 +47,7 @@ def batches(items, size):
 def run(args):
     start = time.monotonic()
     weights = Weights(args.weights)
-    head = Cohort(weights, args.refit)
+    head = Calibration(weights, args.refit)
     output = args.output.open("x", encoding="utf8") if args.output else nullcontext(sys.stdout)
     with (
         output as stream,

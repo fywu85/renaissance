@@ -17,7 +17,7 @@ TERMS = (
     "M",
     *(k + "k" for k in FIELDS),
     *("zV1_" + k for k in FIELDS),
-    *("cohort_" + k for k in FIELDS),
+    *("background_" + k for k in FIELDS),
 )
 
 
@@ -92,19 +92,41 @@ def design(raw, kernel, mean, sd):
     return x
 
 
-class Cohort:
+# The original bundle contains multiple fits. Identify the table by its digest
+# and read the selected coefficient vector from the adjacent study metadata.
+FIT_SHA256 = "481721448c697a852175ee027105724a367e8902be809e8c95c0d236632bb75f"
+
+
+def parameters(checkpoint):
+    if checkpoint.portable:
+        return checkpoint.arrays("calibration.npz")
+    (key,) = (k for k, v in checkpoint.files.items() if v["sha256"] == FIT_SHA256)
+    info = checkpoint.json(key.removesuffix(".npz") + ".json")
+    model = checkpoint.arrays(key)
+    name = info["proposal"].removeprefix("combined_")
+    columns = [c.replace(name + "_", "background_", 1) for c in info["columns"][name]]
+    return dict(
+        words=model["words"],
+        k=model["k"],
+        mean=model["mean"],
+        sd=model["sd"],
+        beta=model[name],
+        columns=np.asarray(columns),
+    )
+
+
+class Calibration:
     def __init__(self, checkpoint, refit=None):
-        base = "results/classical-studies/cohort-screen/model"
-        model = checkpoint.arrays(base + ".npz")
+        model = parameters(checkpoint)
         self.words, self.kernel = model["words"], model["k"]
-        if tuple(checkpoint.json(base + ".json")["columns"]["cohort"]) != TERMS:
+        if tuple(model["columns"]) != TERMS:
             raise ValueError("Different feature order")
         if refit is not None:
             with np.load(refit, allow_pickle=False) as f:
                 if not np.array_equal(self.words, f["words"]):
                     raise ValueError("Different label order")
-                model = {k: f[k] for k in ("cohort", "mean", "sd")}
-        self.beta, self.mean, self.sd = (model[k] for k in ("cohort", "mean", "sd"))
+                model = {k: f[k] for k in ("beta", "mean", "sd")}
+        self.beta, self.mean, self.sd = (model[k] for k in ("beta", "mean", "sd"))
         if (
             self.words.shape != (1000,)
             or not np.all(self.words[1:] > self.words[:-1])
@@ -115,7 +137,7 @@ class Cohort:
             or not self.sd.min() > 0
             or not all(np.isfinite(z).all() for z in (self.beta, self.mean, self.sd, self.kernel))
         ):
-            raise ValueError("Incompatible Cohort head")
+            raise ValueError("Incompatible calibration parameters")
 
     def score(self, raw):
         x = design(raw, self.kernel, self.mean, self.sd)

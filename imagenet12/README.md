@@ -1,14 +1,18 @@
-# ImageNet-1K with Fisher vectors and training-image retrieval
+# ImageNet-1K with Fisher vectors + patch kernels
 
-**Cohort** predicts five WordNet synsets from a single photograph. It combines
-classical image descriptors, linear classifiers, a two-stage patch kernel and
-comparisons to training photographs. The public code implements CPU inference,
-parameter export, final-stage refitting and independent scoring. It includes a
-small Fisher classifier that can be trained from scratch.
+The classifier predicts five WordNet synsets from one photograph. Linear
+SVMs on Fisher vectors score the whole image. Patch kernels use learned
+distances to compare local appearance across scales. The system also checks
+local matches against eight training photographs for each of the twelve
+leading classes. A final classifier combines these signals to rank all
+1,000 classes.
+
+The code supports CPU inference, parameter export, final-stage refitting and
+independent scoring. A small Fisher classifier can be trained from scratch.
 
 | Frozen model | Split | Top 1 | Top 5 |
 | --- | --- | ---: | ---: |
-| Cohort | ILSVRC2012 validation, 50,000 images, **validation-tuned** | 32,088 (64.176%) | 41,602 (83.204%) |
+| Fisher vectors + patch kernels | ILSVRC2012 validation, 50,000 images, **validation-tuned** | 32,088 (64.176%) | 41,602 (83.204%) |
 
 The original evaluation used the same frozen parameters for all images.
 The model and settings were selected using validation failures and scores.
@@ -22,14 +26,14 @@ competition test result. This system includes methods developed after 2012.
 | Code and dependencies | Offline image-to-ranking tests, including training on generated images |
 | A small folder of labeled photos | Train and use the two-channel example below |
 | Original devkit and an ordered validation TSV | Recount top 1 and top 5 without any model |
-| A matching fitted checkpoint and original ImageNet archives | Run Cohort on JPEGs or the validation split |
+| A matching fitted checkpoint and original ImageNet archives | Classify individual JPEGs or the validation split |
 | Checkpoint and four extra training-measurement files | Refit and verify all 29 final coefficients |
 
 **ImageNet alone is insufficient to reproduce the reported model with this
 repository.** No checkpoint, measurements, predictions or ImageNet files are
-distributed here. To run Cohort, obtain the fitted data-only export from an
-authorized holder, or use the original CPU bundle. The final section explains
-the missing upstream training stages.
+distributed here. Obtain the data-only export from an authorized holder or
+use the original CPU bundle. See [Scope of reproducibility](#scope-of-reproducibility)
+for the upstream training stages needed to rebuild the model.
 
 ## Install and test
 
@@ -73,7 +77,8 @@ samples up to 128 sites per image with seed 2012, fits two 16-dimensional
 PCAs, appends position and fits eight diagonal Gaussians per channel with
 12 EM steps. A 576-dimensional gallery and linear-kernel ridge fit with
 penalty 0.1 make this suitable for small datasets. Its dense training solve
-scales cubically in image count. Its weights and results are separate from Cohort.
+scales cubically in image count. The small example has its own weights and
+scores.
 
 ## Supply or export the frozen model
 
@@ -85,7 +90,7 @@ code from the bundle.
 | Directory | SHA-256 of MANIFEST.json |
 | --- | --- |
 | Original CPU bundle | `ae99a77e2848b6b45c20c7d6704f79bdab3468680fc0e6d847c4e51b11fb98e8` |
-| Data-only export | `f80c7aa79085cb9b16f6f473488bd6e48c9391988e83f7a90f5aa13bda0ed336` |
+| Data-only export | `2c83a8606ec5f554b9fc9a4d81b3a7be22ccc3180f54d918eaab6fe7723f9ca6` |
 
 An original bundle holder can verify the required files **in place** with
 `python export.py check /path/to/cpu-bundle`. To make a separate export, use a
@@ -96,12 +101,12 @@ python export.py export /path/to/cpu-bundle /path/to/new-export
 python export.py check /path/to/new-export
 ```
 
-The export retains 352 files (664,926,354,950 bytes plus the manifest).
-It strips training records, comparison models, unused array members and
-software. On one filesystem, `--link` on the export command shares unchanged
-files as hard links. Keep both trees read-only. A write to either link changes
-both. Always run `check` on the destination, especially after linking.
-It checks the data bytes against the pinned inventory.
+The export retains 351 files (664,926,356,439 bytes plus the manifest).
+It saves the selected fit and feature order in `calibration.npz` and omits
+training records, other fits, unused array members and software.
+On one filesystem, `--link` shares unchanged files as hard links. Keep both
+trees read-only. A write to either link changes both. Run `check` on the
+destination to verify the file contents against the pinned inventory.
 
 ## Prepare ILSVRC2012
 
@@ -186,10 +191,11 @@ python fit.py --weights "$MODEL" --patch "$TRAIN/patch.npz" \
     --multiview "$TRAIN/multiview.npz" --output output/refit.npz
 ```
 
-Pass `--refit output/refit.npz` to `predict.py` to substitute this head.
-The filenames below are aliases. Photo keys are relative training names.
-Class columns are in ascending WNID order. Labels and ranks index those
-columns from zero. The reader verifies row joins by photo key.
+Pass `--refit output/refit.npz` to `predict.py` to use the refitted parameters
+(`words`, `mean`, `sd`, `beta`). The filenames below are aliases. Photo keys
+are relative training names. Class columns are in ascending WNID order.
+Labels and ranks index those columns from zero. The reader verifies row
+joins by photo key.
 
 | Input | Required NPZ fields | Original SHA-256 |
 | --- | --- | --- |
@@ -234,10 +240,11 @@ maximum absolute coefficient difference 6.61e-13 from the frozen fit.
    statistics. Its 65,536-dimensional descriptor feeds a [gallery](gallery.py)
    of 1,231,167 training references. The retrieval bank used for local
    matches has 1,069,167 entries. The two populations serve different roles.
-5. [Cohort](cohort.py) combines shortlist evidence and the six fields with
-   class similarity, within-image covariance and the training-background
-   adjustment. It scores all 1,000 classes, including those outside the
-   shortlist. Names and image IDs only address data or label output rows.
+5. [Score calibration](calibration.py) combines the shortlist evidence and
+   six response fields with class similarity, within-image covariance and
+   a correction for each class’s typical response to other classes. All
+   1,000 classes can win. Names and image IDs only address data or label
+   output rows.
 
 ### Scope of reproducibility
 
@@ -249,8 +256,7 @@ projection banks, the class kernel and the held-training measurements.
 The projection matrices contain fitted directions and intercepts.
 They cannot be replaced by an index of JPEGs. The checkpoint digest,
 independent validation recount, raw-image checks, and final-stage refit
-document the parts verified here. A full from-scratch reproduction of
-Cohort would also require those upstream fits.
+document the parts verified here.
 
 ## Candidate scores and active time
 
