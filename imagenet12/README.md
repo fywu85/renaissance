@@ -103,9 +103,9 @@ python export.py check /path/to/new-export
 The export retains 351 files (664,926,356,439 bytes plus the manifest).
 It saves the selected fit and feature order in `calibration.npz` and omits
 training records, other fits, unused array members and software.
-On one filesystem, `--link` shares unchanged files as hard links. Keep both trees read-only. A write to either link changes
-both. Always run `check` on the destination, especially after linking.
-It checks the data bytes against the pinned inventory.
+On one filesystem, `--link` shares unchanged files as hard links. Keep both
+trees read-only. A write to either link changes both. Run `check` on the
+destination to verify the file contents against the pinned inventory.
 
 ## Prepare ILSVRC2012
 
@@ -190,10 +190,11 @@ python fit.py --weights "$MODEL" --patch "$TRAIN/patch.npz" \
     --multiview "$TRAIN/multiview.npz" --output output/refit.npz
 ```
 
-Pass `--refit output/refit.npz` to `predict.py` to substitute this head.
-The filenames below are aliases. Photo keys are relative training names.
-Class columns are in ascending WNID order. Labels and ranks index those
-columns from zero. The reader verifies row joins by photo key.
+Pass `--refit output/refit.npz` to `predict.py` to use the refitted parameters
+(`words`, `mean`, `sd`, `beta`). The filenames below are aliases. Photo keys
+are relative training names. Class columns are in ascending WNID order.
+Labels and ranks index those columns from zero. The reader verifies row
+joins by photo key.
 
 | Input | Required NPZ fields | Original SHA-256 |
 | --- | --- | --- |
