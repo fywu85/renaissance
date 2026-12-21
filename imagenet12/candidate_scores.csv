@@ -494,10 +494,10 @@ ce2caf051883d,joint-classical-evidence,global,Comparison,training,Report,21.6949
 ca019d16b8bb1,joint-classical-evidence,intensity_at_joint_weights,Sweep,training,Report,21.694984004,20000,7505,11559,37.525000,57.795000,
 c5238aa6fc90b,joint-classical-evidence,joint,Comparison,training,Report,21.694984004,20000,7508,11637,37.540000,58.185000,
 ced9310e7442b,joint-classical-evidence,opponent_blend,Comparison,training,Report,21.694984004,20000,7472,11537,37.360000,57.685000,
-cc9a8a654d235,joint-classical-evidence,cohorts · first · covariance_mixture,Comparison,training,Covariance replication,21.697030505,20000,7299,11359,36.495000,56.795000,
-c38cd56f4e7dd,joint-classical-evidence,cohorts · first · reference,Comparison,training,Covariance replication,21.697030505,20000,7171,11174,35.855000,55.870000,
-c29f58725d606,joint-classical-evidence,cohorts · second · covariance_mixture,Comparison,training,Covariance replication,21.697030505,20000,7202,11285,36.010000,56.425000,
-c8408acb7db1a,joint-classical-evidence,cohorts · second · reference,Comparison,training,Covariance replication,21.697030505,20000,7077,11122,35.385000,55.610000,
+cc9a8a654d235,joint-classical-evidence,groups · first · covariance_mixture,Comparison,training,Covariance replication,21.697030505,20000,7299,11359,36.495000,56.795000,
+c38cd56f4e7dd,joint-classical-evidence,groups · first · reference,Comparison,training,Covariance replication,21.697030505,20000,7171,11174,35.855000,55.870000,
+c29f58725d606,joint-classical-evidence,groups · second · covariance_mixture,Comparison,training,Covariance replication,21.697030505,20000,7202,11285,36.010000,56.425000,
+c8408acb7db1a,joint-classical-evidence,groups · second · reference,Comparison,training,Covariance replication,21.697030505,20000,7077,11122,35.385000,55.610000,
 cba7c719044e8,strong-opponent-transfer,intensity · 0,Sweep,training,Selection,21.854678609,10000,5903,7633,59.030000,76.330000,
 c9a911cc60325,strong-opponent-transfer,intensity · 0.0625,Sweep,training,Selection,21.854678609,10000,5905,7635,59.050000,76.350000,
 ca32599b238af,strong-opponent-transfer,intensity · 0.125,Sweep,training,Selection,21.854678609,10000,5914,7638,59.140000,76.380000,
@@ -20914,16 +20914,16 @@ c2da3858c242d,pooled-metric,reflected,Comparison,training,Held 8000,277.76953068
 c8cca98c48bb5,pooled-metric,repeat,Comparison,training,Held 8000,277.769530684,8000,2069,3529,25.862500,44.112500,cd021abee04d8
 c1227cdc7d532,pooled-metric,scrambled,Comparison,training,Held 8000,277.769530684,8000,2095,3560,26.187500,44.500000,
 c3950a699a6b1,pooled-metric,spectral,Comparison,training,Held 8000,277.769530684,8000,2069,3529,25.862500,44.112500,cd021abee04d8
-c3acee5c64452,cohort-contrast,cohort,Study passed,training,Five folds 3607,277.837015887,3607,2497,3107,69.226504,86.138065,
-cdb539794cd54,cohort-contrast,common,Comparison,training,Five folds 3607,277.837015887,3607,2492,3105,69.087885,86.082617,ca338402d010c
-c0a57f8655b20,cohort-contrast,joint,Comparison,training,Five folds 3607,277.837015887,3607,2474,3067,68.588855,85.029110,c09eae3f58097
-cea017c147612,cohort-contrast,location,Comparison,training,Five folds 3607,277.837015887,3607,2492,3104,69.087885,86.054893,
-c3521502d7b46,cohort-contrast,mixed,Comparison,training,Five folds 3607,277.837015887,3607,2489,3106,69.004713,86.110341,c7c649f3a4b58
-c5ef85ca80033,cohort-contrast,parent,Comparison,training,Five folds 3607,277.837015887,3607,2372,3028,65.761020,83.947879,c9c8d9e084921
-c1facd78ae9bb,cohort-contrast,refit,Comparison,training,Five folds 3607,277.837015887,3607,2470,3067,68.477960,85.029110,c5f1bf5989b2d
-c4b3ceaea4fe8,cohort-contrast,shuffled,Comparison,training,Five folds 3607,277.837015887,3607,2489,3099,69.004713,85.916274,
-cdaa908000d8c,cohort-contrast,spread,Comparison,training,Five folds 3607,277.837015887,3607,2498,3114,69.254228,86.332132,
-c9083da8fa6e9,cohort-contrast,uniform,Comparison,training,Five folds 3607,277.837015887,3607,2493,3107,69.115609,86.138065,c217ea4d2b31f
+c3acee5c64452,class-background-contrast,class background correction,Study passed,training,Five folds 3607,277.837015887,3607,2497,3107,69.226504,86.138065,
+cdb539794cd54,class-background-contrast,common,Comparison,training,Five folds 3607,277.837015887,3607,2492,3105,69.087885,86.082617,ca338402d010c
+c0a57f8655b20,class-background-contrast,joint,Comparison,training,Five folds 3607,277.837015887,3607,2474,3067,68.588855,85.029110,c09eae3f58097
+cea017c147612,class-background-contrast,location,Comparison,training,Five folds 3607,277.837015887,3607,2492,3104,69.087885,86.054893,
+c3521502d7b46,class-background-contrast,mixed,Comparison,training,Five folds 3607,277.837015887,3607,2489,3106,69.004713,86.110341,c7c649f3a4b58
+c5ef85ca80033,class-background-contrast,parent,Comparison,training,Five folds 3607,277.837015887,3607,2372,3028,65.761020,83.947879,c9c8d9e084921
+c1facd78ae9bb,class-background-contrast,refit,Comparison,training,Five folds 3607,277.837015887,3607,2470,3067,68.477960,85.029110,c5f1bf5989b2d
+c4b3ceaea4fe8,class-background-contrast,shuffled,Comparison,training,Five folds 3607,277.837015887,3607,2489,3099,69.004713,85.916274,
+cdaa908000d8c,class-background-contrast,spread,Comparison,training,Five folds 3607,277.837015887,3607,2498,3114,69.254228,86.332132,
+c9083da8fa6e9,class-background-contrast,uniform,Comparison,training,Five folds 3607,277.837015887,3607,2493,3107,69.115609,86.138065,c217ea4d2b31f
 ccf5c1a9546cd,metric-exposure,distinct,Stopped,training,Held 8000,277.912257028,8000,2071,3532,25.887500,44.150000,
 cc4f539840927,metric-exposure,identity,Comparison,training,Held 8000,277.912257028,8000,1730,2920,21.625000,36.500000,
 c56873078068a,metric-exposure,permuted,Comparison,training,Held 8000,277.912257028,8000,1610,2757,20.125000,34.462500,
@@ -20956,17 +20956,17 @@ c2aaac145f394,reflection-products,plus_independent,Comparison,training,Held 8000
 ce4bdd065514d,reflection-products,plus_magnitude,Comparison,training,Held 8000,278.595046028,8000,2101,3658,26.262500,45.725000,
 c65f551c600bd,reflection-products,plus_odd,Comparison,training,Held 8000,278.595046028,8000,2019,3582,25.237500,44.775000,
 c7dabcdf8f338,reflection-products,spectral,Comparison,training,Held 8000,278.595046028,8000,2069,3529,25.862500,44.112500,cd021abee04d8
-c00ab37416f10,cohort-screen,combined_cohort,Screen passed,validation_subset,Focused sample,278.702919764,5000,2070,3554,41.400000,71.080000,
-c135bfe6301d0,cohort-screen,combined_common,Comparison,validation_subset,Focused sample,278.702919764,5000,2049,3535,40.980000,70.700000,
-c1046a89f5ce9,cohort-screen,combined_joint,Comparison,validation_subset,Focused sample,278.702919764,5000,2008,3487,40.160000,69.740000,cff7a6b726c32
-c6173f0fb48a9,cohort-screen,combined_location,Comparison,validation_subset,Focused sample,278.702919764,5000,2057,3534,41.140000,70.680000,
-cb370374b2df8,cohort-screen,combined_mixed,Comparison,validation_subset,Focused sample,278.702919764,5000,2054,3532,41.080000,70.640000,
-c5c8812d37646,cohort-screen,combined_refit,Comparison,validation_subset,Focused sample,278.702919764,5000,1996,3478,39.920000,69.560000,
-c6645efe34b08,cohort-screen,combined_shuffled,Comparison,validation_subset,Focused sample,278.702919764,5000,2055,3535,41.100000,70.700000,
-c3ba1f55a1dd6,cohort-screen,combined_spectral,Comparison,validation_subset,Focused sample,278.702919764,5000,1750,3300,35.000000,66.000000,c1622a1c73df3
-c26438d29233c,cohort-screen,combined_spread,Comparison,validation_subset,Focused sample,278.702919764,5000,2061,3558,41.220000,71.160000,
-cab2f19855f78,cohort-screen,combined_uniform,Comparison,validation_subset,Focused sample,278.702919764,5000,2054,3534,41.080000,70.680000,
-c2ec9ad62c34e,cohort-screen,patch_spectral,Comparison,validation_subset,Focused sample,278.702919764,5000,1488,2814,29.760000,56.280000,cb798e6a04d5f
+c00ab37416f10,class-background-screen,combined_background,Screen passed,validation_subset,Focused sample,278.702919764,5000,2070,3554,41.400000,71.080000,
+c135bfe6301d0,class-background-screen,combined_common,Comparison,validation_subset,Focused sample,278.702919764,5000,2049,3535,40.980000,70.700000,
+c1046a89f5ce9,class-background-screen,combined_joint,Comparison,validation_subset,Focused sample,278.702919764,5000,2008,3487,40.160000,69.740000,cff7a6b726c32
+c6173f0fb48a9,class-background-screen,combined_location,Comparison,validation_subset,Focused sample,278.702919764,5000,2057,3534,41.140000,70.680000,
+cb370374b2df8,class-background-screen,combined_mixed,Comparison,validation_subset,Focused sample,278.702919764,5000,2054,3532,41.080000,70.640000,
+c5c8812d37646,class-background-screen,combined_refit,Comparison,validation_subset,Focused sample,278.702919764,5000,1996,3478,39.920000,69.560000,
+c6645efe34b08,class-background-screen,combined_shuffled,Comparison,validation_subset,Focused sample,278.702919764,5000,2055,3535,41.100000,70.700000,
+c3ba1f55a1dd6,class-background-screen,combined_spectral,Comparison,validation_subset,Focused sample,278.702919764,5000,1750,3300,35.000000,66.000000,c1622a1c73df3
+c26438d29233c,class-background-screen,combined_spread,Comparison,validation_subset,Focused sample,278.702919764,5000,2061,3558,41.220000,71.160000,
+cab2f19855f78,class-background-screen,combined_uniform,Comparison,validation_subset,Focused sample,278.702919764,5000,2054,3534,41.080000,70.680000,
+c2ec9ad62c34e,class-background-screen,patch_spectral,Comparison,validation_subset,Focused sample,278.702919764,5000,1488,2814,29.760000,56.280000,cb798e6a04d5f
 c61eb902a1adb,reference-whitening,exchangeable,Comparison,training,Held 8000,278.785918171,8000,2168,3668,27.100000,45.850000,
 c6536aeee6b38,reference-whitening,length,Comparison,training,Held 8000,278.785918171,8000,2168,3668,27.100000,45.850000,c61eb902a1adb
 cd23e7c6a21b0,reference-whitening,marginal,Comparison,training,Held 8000,278.785918171,8000,2168,3668,27.100000,45.850000,c61eb902a1adb
@@ -20982,7 +20982,7 @@ ca0a6f106da7c,window-subsets,regions,Comparison,training,Held 8000,278.858193156
 cca2e0c5fce80,window-subsets,rotated,Comparison,training,Held 8000,278.858193156,8000,2192,3706,27.400000,46.325000,
 c9017289fdcac,window-subsets,spectral,Comparison,training,Held 8000,278.858193156,8000,2069,3529,25.862500,44.112500,cd021abee04d8
 c5bccc92b666d,window-subsets,together,Stopped,training,Held 8000,278.858193156,8000,2205,3736,27.562500,46.700000,
-cc4402d899832,background-dependence,cohort,Comparison,training,Five folds 3607,280.443887318,3607,2497,3107,69.226504,86.138065,c3acee5c64452
+cc4402d899832,background-dependence,class background correction,Comparison,training,Five folds 3607,280.443887318,3607,2497,3107,69.226504,86.138065,c3acee5c64452
 c73461fab1c49,background-dependence,conditional,Stopped,training,Five folds 3607,280.443887318,3607,2497,3105,69.226504,86.082617,
 c2134987c483f,background-dependence,joint,Comparison,training,Five folds 3607,280.443887318,3607,2474,3067,68.588855,85.029110,c09eae3f58097
 cd0d580aa1245,background-dependence,marginal,Comparison,training,Five folds 3607,280.443887318,3607,2500,3111,69.309676,86.248960,
@@ -21006,7 +21006,7 @@ cdfd19096fb99,cell-colour-covariance,plus_remaining,Comparison,training,Held 800
 c69867efcf41b,cell-colour-covariance,remaining,Comparison,training,Held 8000,280.787352932,8000,1842,3073,23.025000,38.412500,c1b5f3897ebed
 c76212a09e343,cell-colour-covariance,spectral,Comparison,training,Held 8000,280.787352932,8000,2069,3529,25.862500,44.112500,cd021abee04d8
 cb6c11690cdef,negative-quantiles,average,Comparison,training,Five folds 3607,280.862644257,3607,2493,3107,69.115609,86.138065,
-c56359c0307c1,negative-quantiles,cohort,Comparison,training,Five folds 3607,280.862644257,3607,2497,3107,69.226504,86.138065,c3acee5c64452
+c56359c0307c1,negative-quantiles,class background correction,Comparison,training,Five folds 3607,280.862644257,3607,2497,3107,69.226504,86.138065,c3acee5c64452
 c7cb0fb86df05,negative-quantiles,gaussian,Comparison,training,Five folds 3607,280.862644257,3607,2489,3103,69.004713,86.027169,
 c7be93d2a1cc0,negative-quantiles,joint,Comparison,training,Five folds 3607,280.862644257,3607,2474,3067,68.588855,85.029110,c09eae3f58097
 cc878fe56932e,negative-quantiles,parent,Comparison,training,Five folds 3607,280.862644257,3607,2372,3028,65.761020,83.947879,c9c8d9e084921
@@ -21037,7 +21037,7 @@ c2b75b5fbe62d,interpolation-variance,rotated,Comparison,training,Held 8000,281.0
 c31de5a24db8d,interpolation-variance,shared,Comparison,training,Held 8000,281.011674532,8000,2332,3897,29.150000,48.712500,
 c7e25616c9cb2,interpolation-variance,spectral,Comparison,training,Held 8000,281.011674532,8000,2069,3529,25.862500,44.112500,cd021abee04d8
 c26e25e36b764,interpolation-variance,travel,Comparison,training,Held 8000,281.011674532,8000,1871,3269,23.387500,40.862500,cebfc7478b916
-c8cc532c07f74,response-kriging,cohort,Comparison,training,Five folds 3607,281.079951101,3607,2497,3107,69.226504,86.138065,c3acee5c64452
+c8cc532c07f74,response-kriging,class background correction,Comparison,training,Five folds 3607,281.079951101,3607,2497,3107,69.226504,86.138065,c3acee5c64452
 c61f59d80b199,response-kriging,empirical,Stopped,training,Five folds 3607,281.079951101,3607,2491,3110,69.060161,86.221236,
 cf564136b45d9,response-kriging,joint,Comparison,training,Five folds 3607,281.079951101,3607,2474,3067,68.588855,85.029110,c09eae3f58097
 c7fc4265a4aeb,response-kriging,parent,Comparison,training,Five folds 3607,281.079951101,3607,2372,3028,65.761020,83.947879,c9c8d9e084921
@@ -21071,17 +21071,17 @@ cfce784969e7e,cell-colour-order,plus_mix_shared,Comparison,training,Held 8000,28
 cd26cb9cd6748,cell-colour-order,plus_remaining,Comparison,training,Held 8000,281.300276586,8000,2181,3708,27.262500,46.350000,cf50db1c04be8
 c45d4f784ca07,cell-colour-order,remaining,Comparison,training,Held 8000,281.300276586,8000,1842,3073,23.025000,38.412500,c1b5f3897ebed
 c4d52652356a9,cell-colour-order,spectral,Comparison,training,Held 8000,281.300276586,8000,2069,3529,25.862500,44.112500,cd021abee04d8
-c20ccca56e514,cohort-screen,Class response distributions · patch · Spectral,Control,validation_full,Validation-tuned,281.650054762,50000,25729,36492,51.458000,72.984000,cca06e0482f45
-c175e0af9f3c0,cohort-screen,Class response distributions · combined · Spectral,Control,validation_full,Validation-tuned,281.650121347,50000,30484,40337,60.968000,80.674000,c64fd1d762ab5
-c512ab8be16f6,cohort-screen,Class response distributions · combined · Joint,Control,validation_full,Validation-tuned,281.650187687,50000,31654,41235,63.308000,82.470000,c147281e877a8
-c0d4a9aea88ba,cohort-screen,Class response distributions · combined · Refit,Control,validation_full,Validation-tuned,281.650253928,50000,31634,41212,63.268000,82.424000,
-cb316b6c5109a,cohort-screen,Class response distributions · combined · Common,Control,validation_full,Validation-tuned,281.650320464,50000,31993,41515,63.986000,83.030000,
-cc01a0f9bdaea,cohort-screen,Class response distributions · combined · Uniform,Control,validation_full,Validation-tuned,281.650386748,50000,31999,41522,63.998000,83.044000,
-ccd7bc79a8252,cohort-screen,Class response distributions · combined · Mixed,Control,validation_full,Validation-tuned,281.650452905,50000,32012,41513,64.024000,83.026000,
-ce19b481bee77,cohort-screen,Class response distributions · combined · Location,Control,validation_full,Validation-tuned,281.650518948,50000,31997,41543,63.994000,83.086000,
-c80c817c56428,cohort-screen,Class response distributions · combined · Spread,Control,validation_full,Validation-tuned,281.650584475,50000,32115,41578,64.230000,83.156000,
-c3db93df18906,cohort-screen,Class response distributions · combined · Shuffled,Control,validation_full,Validation-tuned,281.650651293,50000,31983,41518,63.966000,83.036000,
-c8961309087ab,cohort-screen,"Cohort, class background correction",Selected,validation_full,Validation-tuned,281.650717711,50000,32088,41602,64.176000,83.204000,
+c20ccca56e514,class-background-screen,Class response distributions · patch · Spectral,Control,validation_full,Validation-tuned,281.650054762,50000,25729,36492,51.458000,72.984000,cca06e0482f45
+c175e0af9f3c0,class-background-screen,Class response distributions · combined · Spectral,Control,validation_full,Validation-tuned,281.650121347,50000,30484,40337,60.968000,80.674000,c64fd1d762ab5
+c512ab8be16f6,class-background-screen,Class response distributions · combined · Joint,Control,validation_full,Validation-tuned,281.650187687,50000,31654,41235,63.308000,82.470000,c147281e877a8
+c0d4a9aea88ba,class-background-screen,Class response distributions · combined · Refit,Control,validation_full,Validation-tuned,281.650253928,50000,31634,41212,63.268000,82.424000,
+cb316b6c5109a,class-background-screen,Class response distributions · combined · Common,Control,validation_full,Validation-tuned,281.650320464,50000,31993,41515,63.986000,83.030000,
+cc01a0f9bdaea,class-background-screen,Class response distributions · combined · Uniform,Control,validation_full,Validation-tuned,281.650386748,50000,31999,41522,63.998000,83.044000,
+ccd7bc79a8252,class-background-screen,Class response distributions · combined · Mixed,Control,validation_full,Validation-tuned,281.650452905,50000,32012,41513,64.024000,83.026000,
+ce19b481bee77,class-background-screen,Class response distributions · combined · Location,Control,validation_full,Validation-tuned,281.650518948,50000,31997,41543,63.994000,83.086000,
+c80c817c56428,class-background-screen,Class response distributions · combined · Spread,Control,validation_full,Validation-tuned,281.650584475,50000,32115,41578,64.230000,83.156000,
+c3db93df18906,class-background-screen,Class response distributions · combined · Shuffled,Control,validation_full,Validation-tuned,281.650651293,50000,31983,41518,63.966000,83.036000,
+c8961309087ab,class-background-screen,Fisher vectors and patch matching,Selected,validation_full,Validation-tuned,281.650717711,50000,32088,41602,64.176000,83.204000,
 ce084480fe907,boundary-rays,detached,Comparison,training,Held 8000,281.848635197,8000,373,753,4.662500,9.412500,
 c69946a8eeb50,boundary-rays,local,Comparison,training,Held 8000,281.848635197,8000,1495,2678,18.687500,33.475000,
 c7ddedb97f601,boundary-rays,plus_detached,Comparison,training,Held 8000,281.848635197,8000,1698,3009,21.225000,37.612500,
@@ -21106,7 +21106,7 @@ ca4b792a5134f,cell-bispectrum,plus_mix_reversal,Comparison,training,Held 8000,28
 c1840219e7e3d,cell-bispectrum,plus_remaining,Comparison,training,Held 8000,281.923140283,8000,2181,3708,27.262500,46.350000,cf50db1c04be8
 cdf752acab31a,cell-bispectrum,remaining,Comparison,training,Held 8000,281.923140283,8000,1842,3073,23.025000,38.412500,c1b5f3897ebed
 c4abd12ea645e,cell-bispectrum,spectral,Comparison,training,Held 8000,281.923140283,8000,2069,3529,25.862500,44.112500,cd021abee04d8
-c76fd246b6840,class-detectability,cohort,Comparison,training,Five folds 3607,281.993868458,3607,2497,3107,69.226504,86.138065,c3acee5c64452
+c76fd246b6840,class-detectability,class background correction,Comparison,training,Five folds 3607,281.993868458,3607,2497,3107,69.226504,86.138065,c3acee5c64452
 c4c31305ebc8c,class-detectability,common,Comparison,training,Five folds 3607,281.993868458,3607,2494,3108,69.143332,86.165789,
 cb250d261de11,class-detectability,detectable,Stopped,training,Five folds 3607,281.993868458,3607,2494,3106,69.143332,86.110341,
 cb37f55a8a0e2,class-detectability,false_only,Comparison,training,Five folds 3607,281.993868458,3607,2491,3106,69.060161,86.110341,
@@ -21116,7 +21116,7 @@ c442ef38feb8a,class-detectability,joint,Comparison,training,Five folds 3607,281.
 ce39fc7ad7149,class-detectability,offset,Comparison,training,Five folds 3607,281.993868458,3607,2495,3107,69.171056,86.138065,
 c1ec22d7fdcde,class-detectability,parent,Comparison,training,Five folds 3607,281.993868458,3607,2372,3028,65.761020,83.947879,c9c8d9e084921
 c60fe515ae773,class-detectability,scrambled,Comparison,training,Five folds 3607,281.993868458,3607,2494,3103,69.143332,86.027169,
-c1708071078fc,detail-gallery,cohort,Comparison,training,Five folds 3607,282.331192562,3607,2497,3107,69.226504,86.138065,c3acee5c64452
+c1708071078fc,detail-gallery,class background correction,Comparison,training,Five folds 3607,282.331192562,3607,2497,3107,69.226504,86.138065,c3acee5c64452
 c2907aa70bbc3,detail-gallery,forecast,Comparison,training,Five folds 3607,282.331192562,3607,2508,3123,69.531467,86.581647,
 cfd7bb2d5b9c5,detail-gallery,half,Comparison,training,Five folds 3607,282.331192562,3607,2506,3110,69.476019,86.221236,
 cc9b31dfeba8f,detail-gallery,joint,Comparison,training,Five folds 3607,282.331192562,3607,2474,3067,68.588855,85.029110,c09eae3f58097
@@ -21156,7 +21156,7 @@ c10abb505b65e,exclusive-appearance,random,Comparison,training,Held 8000,282.9699
 cb9ffe75bcb0a,exclusive-appearance,same,Comparison,training,Held 8000,282.969960768,8000,2125,3562,26.562500,44.525000,
 c43769a2c0c1f,exclusive-appearance,spectral,Comparison,training,Held 8000,282.969960768,8000,2069,3529,25.862500,44.112500,cd021abee04d8
 cdb3092b90e0c,exclusive-appearance,uncorrected,Comparison,training,Held 8000,282.969960768,8000,2084,3553,26.050000,44.412500,
-c7ac069756200,frame-background,cohort,Comparison,training,Five folds 3607,283.038191337,3607,2497,3107,69.226504,86.138065,c3acee5c64452
+c7ac069756200,frame-background,class background correction,Comparison,training,Five folds 3607,283.038191337,3607,2497,3107,69.226504,86.138065,c3acee5c64452
 c8ec5f658c30d,frame-background,frame,Stopped,training,Five folds 3607,283.038191337,3607,2504,3107,69.420571,86.138065,
 cf1b57791a5fc,frame-background,interior,Comparison,training,Five folds 3607,283.038191337,3607,2501,3110,69.337400,86.221236,
 cbaaf390c88ab,frame-background,joint,Comparison,training,Five folds 3607,283.038191337,3607,2474,3067,68.588855,85.029110,c09eae3f58097
@@ -21379,7 +21379,7 @@ ccedcead2adc0,residual-allocation,pooled_offset,Diagnostic,training,Held 8000,28
 c5bf4d1f43a7c,residual-allocation,pooled_spectral,Diagnostic,training,Held 8000,287.936117312,8000,2347,3897,29.337500,48.712500,c7a93ef20944c
 cf1e9354c611e,residual-allocation,spectral,Diagnostic,training,Held 8000,287.936117312,8000,2069,3529,25.862500,44.112500,cd021abee04d8
 c789628bf460a,posterior-balance,balanced,Stopped,training,Five folds 3607,288.286079549,3607,2485,3108,68.893818,86.165789,
-ce983f90b0042,posterior-balance,cohort,Comparison,training,Five folds 3607,288.286079549,3607,2497,3107,69.226504,86.138065,c3acee5c64452
+ce983f90b0042,posterior-balance,class background correction,Comparison,training,Five folds 3607,288.286079549,3607,2497,3107,69.226504,86.138065,c3acee5c64452
 c2fc40cd5d131,posterior-balance,shuffled,Comparison,training,Five folds 3607,288.286079549,3607,2501,3098,69.337400,85.888550,
 cdf01642d1326,posterior-balance,uniform,Comparison,training,Five folds 3607,288.286079549,3607,2493,3107,69.115609,86.138065,c217ea4d2b31f
 c1600637c4bda,posterior-balance,uniform_balanced,Comparison,training,Five folds 3607,288.286079549,3607,2489,3107,69.004713,86.138065,
@@ -21437,7 +21437,7 @@ c07f4ac99b958,fisher-edge-contrast,joint_exchange,Comparison,training,Held 8000,
 c6e93155ba043,fisher-edge-contrast,raw,Comparison,training,Held 8000,289.966600803,8000,2168,3668,27.100000,45.850000,c61eb902a1adb
 c1a8ab2860631,fisher-edge-contrast,separate,Comparison,training,Held 8000,289.966600803,8000,2459,4067,30.737500,50.837500,c17b32cb38b29
 cd53f9a0e2af0,fisher-edge-contrast,spectral,Comparison,training,Held 8000,289.966600803,8000,2069,3529,25.862500,44.112500,cd021abee04d8
-ccb2eab8d3dba,crop-incidence,cohort,Comparison,training,Five folds 3607,290.061990340,3607,2497,3107,69.226504,86.138065,c3acee5c64452
+ccb2eab8d3dba,crop-incidence,class background correction,Comparison,training,Five folds 3607,290.061990340,3607,2497,3107,69.226504,86.138065,c3acee5c64452
 cb671517fc919,crop-incidence,common,Comparison,training,Five folds 3607,290.061990340,3607,2501,3112,69.337400,86.276684,
 c9eefe58a9055,crop-incidence,diagonal,Comparison,training,Five folds 3607,290.061990340,3607,2500,3113,69.309676,86.304408,
 c04c860c605f2,crop-incidence,incidence,Stopped,training,Five folds 3607,290.061990340,3607,2495,3112,69.171056,86.276684,
@@ -21489,7 +21489,7 @@ c86569eebaa0c,class-views,shifted128,Comparison,training,Transfer 37950,290.1568
 c202564f0e74d,class-views,shifted32,Comparison,training,Transfer 37950,290.156877594,37950,1303,3758,3.433465,9.902503,
 cb58a1a266c9f,class-views,shifted512,Comparison,training,Transfer 37950,290.156877594,37950,3241,8032,8.540184,21.164690,
 cb63b2a0095aa,frame-matches,center,Comparison,training,Five folds 3607,290.679218346,3607,2498,3107,69.254228,86.138065,
-cc7d119f8ff9a,frame-matches,cohort,Comparison,training,Five folds 3607,290.679218346,3607,2497,3107,69.226504,86.138065,c3acee5c64452
+cc7d119f8ff9a,frame-matches,class background correction,Comparison,training,Five folds 3607,290.679218346,3607,2497,3107,69.226504,86.138065,c3acee5c64452
 c316c82066cba,frame-matches,exchange,Comparison,training,Five folds 3607,290.679218346,3607,2497,3107,69.226504,86.138065,
 c652fd999ad94,frame-matches,halves,Comparison,training,Five folds 3607,290.679218346,3607,2497,3107,69.226504,86.138065,
 ceeee2cef1c65,frame-matches,mean,Comparison,training,Five folds 3607,290.679218346,3607,2497,3107,69.226504,86.138065,c3acee5c64452
@@ -21664,7 +21664,7 @@ c7a362f855af9,boundary-normalization,plus_turned,Comparison,training,Transfer 37
 c00aab58a07ed,boundary-normalization,pooled,Comparison,training,Transfer 37950,294.412047171,37950,19833,28037,52.260870,73.878788,ca934b75bc4b9
 c419f06718e70,boundary-normalization,root,Comparison,training,Transfer 37950,294.412047171,37950,5157,11150,13.588933,29.380764,
 c230568b92df2,boundary-normalization,turned,Comparison,training,Transfer 37950,294.412047171,37950,5496,11489,14.482213,30.274045,
-cfad9747d3813,balanced-halves,cohort,Comparison,training,Five folds 3607,294.479095934,3607,2497,3107,69.226504,86.138065,c3acee5c64452
+cfad9747d3813,balanced-halves,class background correction,Comparison,training,Five folds 3607,294.479095934,3607,2497,3107,69.226504,86.138065,c3acee5c64452
 ca00c45677e37,balanced-halves,late,Comparison,training,Five folds 3607,294.479095934,3607,2500,3114,69.309676,86.332132,
 c3aa53de4cf2e,balanced-halves,mean,Comparison,training,Five folds 3607,294.479095934,3607,2499,3104,69.281952,86.054893,
 cf5cbd1d980d8,balanced-halves,moved,Comparison,training,Five folds 3607,294.479095934,3607,2499,3116,69.281952,86.387580,
@@ -21725,7 +21725,7 @@ c56937b343814,crop-votes,average,Comparison,training,Five folds 3607,294.9336957
 ceae6cb3f5844,crop-votes,camera,Stopped,training,Five folds 3607,294.933695736,3607,2493,3110,69.115609,86.221236,
 c5605c14cf6aa,crop-votes,center,Comparison,training,Five folds 3607,294.933695736,3607,2496,3115,69.198780,86.359856,
 c28b252a51e83,crop-votes,classes,Comparison,training,Five folds 3607,294.933695736,3607,2486,3114,68.921541,86.332132,
-cdd0bfda25166,crop-votes,cohort,Comparison,training,Five folds 3607,294.933695736,3607,2497,3107,69.226504,86.138065,c3acee5c64452
+cdd0bfda25166,crop-votes,class background correction,Comparison,training,Five folds 3607,294.933695736,3607,2497,3107,69.226504,86.138065,c3acee5c64452
 cee169379c10d,crop-votes,individual,Comparison,training,Five folds 3607,294.933695736,3607,2490,3110,69.032437,86.221236,
 c456164cf1591,crop-votes,moved,Comparison,training,Five folds 3607,294.933695736,3607,2490,3113,69.032437,86.304408,
 c7bcebcee8161,crop-votes,whole,Comparison,training,Five folds 3607,294.933695736,3607,2497,3107,69.226504,86.138065,
@@ -22018,7 +22018,7 @@ ca54dbbe21483,paired-gates,plus_truth,Comparison,training,Transfer 37950,298.121
 cc1030e14a4e3,paired-gates,pooled,Comparison,training,Transfer 37950,298.121883141,37950,19833,28037,52.260870,73.878788,ca934b75bc4b9
 c974427159e9b,paired-gates,shuffle,Comparison,training,Transfer 37950,298.121883141,37950,908,2252,2.392622,5.934124,
 c39e7adc3c89e,paired-gates,truth,Comparison,training,Transfer 37950,298.121883141,37950,2598,5828,6.845850,15.357049,
-cda79351b25d0,negative-gradients,cohort,Comparison,training,Five folds 3607,298.216836646,3607,2497,3107,69.226504,86.138065,c3acee5c64452
+cda79351b25d0,negative-gradients,class background correction,Comparison,training,Five folds 3607,298.216836646,3607,2497,3107,69.226504,86.138065,c3acee5c64452
 c478835c7e12f,negative-gradients,joint,Comparison,training,Five folds 3607,298.216836646,3607,2474,3067,68.588855,85.029110,c09eae3f58097
 c9ecb875c16a2,negative-gradients,linear,Comparison,training,Five folds 3607,298.216836646,3607,2498,3105,69.254228,86.082617,
 c2a7c4ada31be,negative-gradients,parent,Comparison,training,Five folds 3607,298.216836646,3607,2372,3028,65.761020,83.947879,c9c8d9e084921
@@ -22076,7 +22076,7 @@ c991ad15cff89,fisher-sensitivity,second,Diagnostic,training,Transfer 37950,298.8
 c075920e2b33a,fisher-sensitivity,svm,Diagnostic,training,Transfer 37950,298.886895608,37950,22182,28979,58.450593,76.361001,
 c7bbe958b581d,fisher-sensitivity,third,Diagnostic,training,Transfer 37950,298.886895608,37950,10587,17870,27.897233,47.088274,
 c2c8f6c60d2b7,gallery-balancing,adjusted,Stopped,training,Five folds 3607,298.975043680,3607,2501,3103,69.337400,86.027169,
-c3a4116e3ae8c,gallery-balancing,cohort,Comparison,training,Five folds 3607,298.975043680,3607,2497,3107,69.226504,86.138065,c3acee5c64452
+c3a4116e3ae8c,gallery-balancing,class background correction,Comparison,training,Five folds 3607,298.975043680,3607,2497,3107,69.226504,86.138065,c3acee5c64452
 c0373bb73ad41,gallery-balancing,frame,Comparison,training,Five folds 3607,298.975043680,3607,2502,3105,69.365123,86.082617,
 c151aba0ce9d3,gallery-balancing,full,Comparison,training,Five folds 3607,298.975043680,3607,2498,3106,69.254228,86.110341,
 ce2666ed10667,gallery-balancing,half,Comparison,training,Five folds 3607,298.975043680,3607,2501,3104,69.337400,86.054893,
