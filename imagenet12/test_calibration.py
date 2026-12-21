@@ -5,12 +5,12 @@ from itertools import combinations
 
 import numpy as np
 
-from cohort import design, precision
+from calibration import design, precision
 from fit import backgrounds, objective
 from gallery import neighbors, profile
 
 
-class TestCohort(unittest.TestCase):
+class TestCalibration(unittest.TestCase):
     def test_order_statistics_by_enumeration(self):
         x = np.arange(34, dtype=float) ** 2
         mean = np.mean(

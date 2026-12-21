@@ -1,4 +1,4 @@
-"""Training-gallery measurements used in the final Cohort classifier."""
+"""Training-gallery measurements used for class score calibration."""
 
 from functools import lru_cache
 

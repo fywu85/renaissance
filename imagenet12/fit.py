@@ -1,4 +1,4 @@
-"""Refit the Cohort calibration on the original training-query measurements."""
+"""Refit the final score calibration on the original training-query measurements."""
 
 import argparse
 from pathlib import Path
@@ -7,7 +7,7 @@ import numpy as np
 from scipy.special import logsumexp, softmax
 from threadpoolctl import threadpool_limits
 
-from cohort import Cohort, design, evidence, standard
+from calibration import Calibration, design, evidence, standard
 from weights import Weights
 
 
@@ -123,7 +123,7 @@ def fit(raw, y, kernel):
     del b, s
     beta, steps, error = solve(x, y)
     print(f"{steps} Newton steps, max absolute gradient {error:.3g}")
-    return dict(mean=mean, sd=sd, cohort=beta)
+    return dict(mean=mean, sd=sd, beta=beta)
 
 
 def main():
@@ -139,11 +139,11 @@ def main():
         p.error("Use a new output file")
     weights = Weights(a.weights)
     params = weights.json("results/classical-studies/prototype-fusion/model.json")["support"]
-    reference = Cohort(weights)
+    reference = Calibration(weights)
     raw, labels, words = measurements(params, a.patch, a.gallery, a.proposals, a.multiview)
     np.testing.assert_array_equal(words, reference.words)
     result = fit(raw, labels, reference.kernel)
-    for k, known in (("mean", reference.mean), ("sd", reference.sd), ("cohort", reference.beta)):
+    for k, known in (("mean", reference.mean), ("sd", reference.sd), ("beta", reference.beta)):
         print(f"{k} max absolute error {np.max(abs(result[k] - known)):.4g}")
         np.testing.assert_allclose(result[k], known, rtol=0.0, atol=1.0e-7)
     if a.output:

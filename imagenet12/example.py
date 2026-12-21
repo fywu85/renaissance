@@ -1,4 +1,4 @@
-"""Small trainable two-channel Fisher example. Its weights cannot replace the Cohort model."""
+"""Small trainable two-channel Fisher example. It uses its own fitted weights."""
 
 import argparse
 from pathlib import Path
