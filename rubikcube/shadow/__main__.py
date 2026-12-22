@@ -48,7 +48,7 @@ def validate_actions(actions, starts, strokes):
         raise ValueError("expected one ordered reach index per requested stroke")
 
 
-def run(output: Path, *, verify: bool, strokes: int | None):
+def run(output: Path, *, verify: bool, strokes: int | None, capture=None):
     started = perf_counter()
     mode = "verify" if verify else "solve"
     report_path = output / f"{mode}.json"
@@ -104,6 +104,8 @@ def run(output: Path, *, verify: bool, strokes: int | None):
         audit.sample(world, fixed)
 
     checkpoint(0)
+    if capture is not None:
+        capture(0, data)
     for tick in range(budget):
         if verify:
             action, reach = actions[tick], events.get(tick)
@@ -127,6 +129,8 @@ def run(output: Path, *, verify: bool, strokes: int | None):
         state = extract_cube_state(scene, data, state.facelet_str, SEATED_ANGLE)
         end = tick + 1
         held = audit.finish(data, end, state)
+        if capture is not None:
+            capture(end, data)
         if held or reach or end % 50 == 0:
             checkpoint(end)
         if held:
