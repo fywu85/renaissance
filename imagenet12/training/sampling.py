@@ -88,14 +88,35 @@ def opponent_sample(parts):
         return parts["dev"][f["opponent"]]
 
 
-def specialists(run):
-    """Return the ordered 300 rows per class for the smaller training problems."""
+def specialist_key(run, i):
     import hashlib
 
-    def key(i):
-        c = run.labels[i]
-        w = run.words[c]
-        number = run.db.rows["train_ids"][i]
-        return hashlib.sha256(f"22706849 train/{w}/{w}_{number}.JPEG".encode()).digest()
+    word = run.words[run.labels[i]]
+    number = run.db.rows["train_ids"][i]
+    return hashlib.sha256(f"22706849 train/{word}/{word}_{number}.JPEG".encode()).digest()
 
-    return np.asarray([sorted(run.rows[g], key=key)[:300] for g in run.groups], dtype=np.int32).T
+
+def specialists(run):
+    """Return the ordered 300 rows per class for the smaller training problems."""
+    return np.asarray(
+        [sorted(run.rows[g], key=lambda i: specialist_key(run, i))[:300] for g in run.groups],
+        dtype=np.int32,
+    ).T
+
+
+def pair_visitors(run, order, dictionary_rows):
+    """Five out-of-fit visitors per class, excluding both dictionaries and specialist sets.
+
+    Return positions within the current phase, which also index the projection table.
+    """
+    mask = np.zeros_like(run.labels, dtype=bool)
+    mask[run.rows[run.roles["readout"]]] = True
+    mask[dictionary_rows] = False
+    mask[opponent_sample(run.parts)] = False
+    mask[order.ravel()] = False
+    groups = [g[mask[run.rows[g]]] for g in run.groups]
+    if any(len(g) < 5 for g in groups):
+        raise ValueError("Missing out-of-fit pair calibration photos")
+    return np.asarray(
+        [sorted(g, key=lambda i: specialist_key(run, run.rows[i]))[:5] for g in groups], np.int32
+    ).T.ravel()

@@ -186,7 +186,7 @@ def train(run):
     if not done("opponent"):
         enc = cp.arrays(GLOBAL + "opponent-dictionary.npz")
         color = run.features(run.split + "/opponent", run.rows, lambda b: opponent(b, enc))
-        w, b, restart = solve(color, "opponent")
+        w, b, restart = solve(color, "opponent", seed=730637)
         persist("opponent", w, b)
         restart.unlink()
         del w

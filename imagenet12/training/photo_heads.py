@@ -9,7 +9,9 @@ from detectors import PAIR, PANEL, blocks, color_fields, gallery_input
 from photos import AFFINE, GLOBAL, VOTE, responses
 from rankings import opponent
 from sift import normalize_components
+from training.dictionaries import jobs
 from training.global_heads import covariance, fold, group, signed, ungroup
+from training.sampling import pair_visitors
 from training.solvers import multiclass, platt, svm
 from training.store import by_class, slices
 
@@ -126,7 +128,14 @@ def fit_affine(run):
     for i, j in enumerate(ids):
         _, a = responses(x[j].copy(), (s, n), labels)
         measure[i] = a.numpy()
-    run.cp.save(key, dict(prefix=multiclass(measure, run.y[ids])))
+    run.cp.save(
+        key,
+        dict(
+            prefix=multiclass(
+                measure, run.y[ids], penalty=0.001 * len(ids), standardize=False, iterations=150
+            )
+        ),
+    )
 
 
 def fit_statistics(x, labels, device):
@@ -286,13 +295,7 @@ def true_margins(weights, x, y, c):
 
 
 def calibrate_pairs(run, order):
-    # Reserve readout visitors outside the specialist fit and projection dictionaries.
-    mask = np.zeros_like(run.labels, dtype=bool)
-    mask[run.rows[run.roles["readout"]]] = True
-    mask[order.ravel()] = False
-    ids = np.concatenate([g[mask[run.rows[g]]][:5] for g in run.groups])
-    if len(ids) != 5000:
-        raise ValueError("Missing out-of-fit pair calibration photos")
+    ids = pair_visitors(run, order, [i for i, _ in jobs(run)])
     coords = run.work.array(run.split + "/projected.npy")
     dictionary = run.cp.arrays(GLOBAL + "opponent-dictionary.npz")
     basis = run.cp.arrays(PAIR + "opponent-basis.npz")
@@ -337,7 +340,9 @@ def color_and_pairs(run, order, held):
             return ungroup(z @ transform, *LAYOUT)
 
         restart = run.work.path / run.split / "svm-color.npz"
-        w, b = svm(cache, run.y, len(run.words), apply, device=run.device, state=restart)
+        w, b = svm(
+            cache, run.y, len(run.words), apply, device=run.device, state=restart, seed=730637
+        )
         run.cp.save(COLOR + "weights.npy", fold(w, transform, LAYOUT))
         run.cp.save(COLOR + "bias.npy", b)
         restart.unlink()

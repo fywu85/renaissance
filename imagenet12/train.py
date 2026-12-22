@@ -138,8 +138,12 @@ def populations(run):
         )
         if len(np.unique(orders[split])) != 300000 or not np.isin(orders[split], run.rows).all():
             raise ValueError("Bad specialist population")
-        if len(list(dictionaries.jobs(run))) != 5000:
-            raise ValueError("Bad descriptor sample")
+        fit = [i for i, _ in dictionaries.jobs(run)]
+        visitors = sampling.pair_visitors(run, orders[split], fit)
+        if len(fit) != 5000 or len(np.unique(visitors)) != 5000:
+            raise ValueError("Bad dictionary sample or pair calibration")
+        if np.intersect1d(visitors, run.roles["gallery"]).size:
+            raise ValueError("Pair calibration overlaps the gallery")
         print(
             split,
             len(run.rows),
