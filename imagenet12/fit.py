@@ -29,8 +29,13 @@ def measurements(weights, patch, gallery, proposals, multiview):
     with np.load(gallery, allow_pickle=False) as d:
         np.testing.assert_array_equal(photos, d["photos"])
         np.testing.assert_array_equal(words, d["classes"])
-        # Omit the three auxiliary orders. Use Complete, Adaptive, Mean and Joint.
-        terms = d["support"][[0, 1, 3, 6]].transpose(1, 2, 0)
+        # The historical tables also stored three unused auxiliary orders.
+        support = d["support"]
+        if support.shape == (7, n, 1000):
+            support = support[[0, 1, 3, 6]]
+        if support.shape != (4, n, 1000):
+            raise ValueError("Expected Complete, Adaptive, Mean and Joint gallery terms")
+        terms = support.transpose(1, 2, 0)
     with np.load(proposals, allow_pickle=False) as d:
         np.testing.assert_array_equal(photos, d["names"])
         np.testing.assert_array_equal(words, d["classes"])

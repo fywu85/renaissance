@@ -95,18 +95,20 @@ def ridge(x, y, classes, penalty, block=512, normalize=False):
     return coef, counts / n - mean @ coef
 
 
-def multiclass(x, y, offset=None, valid=None, penalty=1.0, iterations=250):
+def multiclass(x, y, offset=None, valid=None, penalty=1.0, iterations=250, standardize=True):
     """One coefficient per evidence field. A row competes only with eligible classes."""
     if len(y) != len(x) or np.min(y) < 0 or np.max(y) >= x.shape[1]:
         raise ValueError("Invalid targets")
     if valid is not None and not valid[np.arange(len(y)), y].all():
         raise ValueError("Target excluded")
-    scale2 = np.zeros(x.shape[-1])
-    for sl in slices(len(x), 128):
-        block = np.asarray(x[sl], float)
-        scale2 += block.var(axis=1).sum(0)
-    scale = np.sqrt(scale2 / len(x))
-    scale[scale < 1e-10] = 1.0
+    scale = np.ones(x.shape[-1])
+    if standardize:
+        scale2 = np.zeros(x.shape[-1])
+        for sl in slices(len(x), 128):
+            block = np.asarray(x[sl], float)
+            scale2 += block.var(axis=1).sum(0)
+        scale = np.sqrt(scale2 / len(x))
+        scale[scale < 1e-10] = 1.0
 
     def objective(b):
         f = 0.5 * penalty * (b @ b)

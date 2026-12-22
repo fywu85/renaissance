@@ -44,6 +44,9 @@ def training_roles(parts, labels):
         or len(np.unique(labels[transfer])) != 1000
     ):
         raise ValueError("Overlapping or incomplete training folds")
+    # The first 8,000 unused photos in the seeded holdout permutation.
+    # Some classes have fewer than 37 clean examples, so keep the natural prior.
+    result["arbiter"] = available[~np.isin(available, combined)][:8000]
     return prefix, prefix_by_class, remaining, result
 
 
