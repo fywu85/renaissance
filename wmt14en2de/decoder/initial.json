@@ -1,0 +1,47 @@
+{
+  "forward": {
+    "LexicalReordering0": [0.100079, 0.0327211, 0.0563514, 0.0768083, 0.0387178, 0.0483829, 0.036979, 0.115305],
+    "Distortion0": [0.0216378],
+    "LM0": [0.0436305],
+    "OSM0": [0.0282491, 0.00693814, 0.045038, 0.0357636, 0.0281514],
+    "ClassLM0": [0.0277501],
+    "ClassOSM0": [0.0646624],
+    "WordPenalty0": [-0.211271],
+    "PhrasePenalty0": [0.0578415],
+    "TranslationModel0": [0.0155943, 0.0350488, 0.0461056, 0.00571951],
+    "UnknownWordPenalty0": [1]
+  },
+  "reverse": {
+    "LexicalReordering0": [0.00368823, 0.02993, 0.115321, 0.0356592, 0.00154939, -0.0028702],
+    "Distortion0": [0.00100373],
+    "LM0": [0.0544123],
+    "OSM0": [0.109674, -0.00418934, 0.0363257, 0.0198641, -0.04373],
+    "ClassLM0": [0.0235098],
+    "WordPenalty0": [-0.264093],
+    "PhrasePenalty0": [0.0385678],
+    "CommonPhrases0": [0.00356757, 0.0495347, 0.0333082, 0.0140366],
+    "TranslationModel0": [0.0164029, 0.0359314, 0.0353083, 0.0275225],
+    "UnknownWordPenalty0": [1]
+  },
+  "chart": {
+    "LM0": [0.1158735],
+    "WordPenalty0": [-0.364701],
+    "PhrasePenalty0": [-0.00915289],
+    "TranslationModel0": [0.0754839, 0.082623, 0.141204, 0.0482842],
+    "TranslationModel1": [0.124054],
+    "UnknownWordPenalty0": [1],
+    "ChartClass0": [0.01931225],
+    "ChartEmission0": [0.01931225],
+    "ChartClass1": [0.01931225],
+    "ChartEmission1": [0.01931225]
+  },
+  "pieces": {
+    "UnknownWordPenalty0": [1],
+    "WordPenalty0": [-1],
+    "PhrasePenalty0": [0.2],
+    "TranslationModel0": [0.2, 0.2, 0.2, 0.2],
+    "LexicalReordering0": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
+    "Distortion0": [0.3],
+    "LM0": [0.5]
+  }
+}

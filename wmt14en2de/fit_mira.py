@@ -138,6 +138,11 @@ if __name__ == "__main__":
     p.add_argument("output", type=Path)
     p.add_argument("--period", type=Path, default=Path("work/tools/period"))
     p.add_argument("--workers", type=int, default=1)
+    p.add_argument(
+        "--check-weights",
+        action="store_true",
+        help="At extraction check weights against the published settings",
+    )
     p.add_argument("--stage", choices=["prepare", "full", "reduced", "extract"])
     p.add_argument("--rounds", type=int, default=8, help="Include the donor searches through pass seven")
     a = p.parse_args()
@@ -150,5 +155,9 @@ if __name__ == "__main__":
         elif stage == "extract":
             result = extract(output / "full/run", output / "reduced/run")
             (output / "weights.json").write_text(json.dumps(result, indent=1) + "\n")
+            if a.check_weights:
+                if result != json.loads((factored.HERE / "factored.json").read_bytes()):
+                    raise ValueError(f"MIRA weights differ, retained in {output}")
+                print("Verified all MIRA weights")
         else:
             optimize(period, models, output, stage, a.workers, a.rounds)

@@ -124,6 +124,43 @@ def render(groups, detok):
         raise ValueError("Extra translation in detokenization")
 
 
+def prepare_words(name, tools, models, cache, raw):
+    tokenizer = english_tokenizer(cache)
+    detokenizer = tokenizer.with_name("detokenizer.perl")
+    url = f"https://raw.githubusercontent.com/moses-smt/mosesdecoder/{OLD}/scripts/tokenizer/detokenizer.perl"
+    cached(detokenizer, DETOK, lambda: download(url))
+    raw = factored.run(["perl", tokenizer, "-q", "-l", "en"], raw)
+    if name == "reverse":
+        raw = encode(" ".join(reversed(row.split())) for row in segments(raw))
+    if name == "pieces":
+        raw = encode_pieces(tools, models / "phrase-subwords/joint.codes", raw)
+    return raw, detokenizer
+
+
+def parse_weights(config):
+    lines = config.read_text().split("[weight]\n")[1].splitlines()
+    values = {}
+    for line in lines:
+        if line and not line.startswith("#"):
+            name, fields = line.split("=", 1)
+            values[name.strip()] = [float(v) for v in fields.split()]
+    return values
+
+
+def replace_weights(config, weights):
+    expected = parse_weights(config)
+    if weights.keys() != expected.keys() or any(
+        len(v) != len(expected[k]) or not np.isfinite(v).all() for k, v in weights.items()
+    ):
+        raise ValueError("MERT weights and decoder features differ")
+    header = config.read_text().split("[weight]\n")[0]
+    config.write_text(
+        header
+        + "[weight]\n"
+        + "".join(name + "= " + " ".join(map(str, v)) + "\n" for name, v in weights.items())
+    )
+
+
 def generate(a, name, raw, folder):
     tools = a.tools
     models = a.root / "decoders"
@@ -142,15 +179,10 @@ def generate(a, name, raw, folder):
         def detok(batch):
             return factored.detokenize(period, batch)
     else:
-        tokenizer = english_tokenizer(a.cache)
-        detokenizer = tokenizer.with_name("detokenizer.perl")
-        url = f"https://raw.githubusercontent.com/moses-smt/mosesdecoder/{OLD}/scripts/tokenizer/detokenizer.perl"
-        cached(detokenizer, DETOK, lambda: download(url))
-        raw = factored.run(["perl", tokenizer, "-q", "-l", "en"], raw)
-        if name == "reverse":
-            raw = encode(" ".join(reversed(row.split())) for row in segments(raw))
-        if name == "pieces":
-            raw = encode_pieces(tools, models / "phrase-subwords/joint.codes", raw)
+        raw, detokenizer = prepare_words(name, tools, models, a.cache, raw)
+        if a.mert:
+            fitted = json.loads((a.mert / (name + ".json")).read_bytes())
+            replace_weights(cfg, fitted)
 
         def detok(batch):
             return factored.run(["perl", detokenizer, "-q", "-l", "de"], batch)
@@ -220,6 +252,7 @@ def main():
     p.add_argument(
         "--anchor", type=Path, help="Earlier machine translations to intern first in ranks.py"
     )
+    p.add_argument("--mert", type=Path, help="Use freshly tuned weights for the four later searches")
     p.add_argument("--weights", type=Path, default=HERE / "factored.json")
     p.add_argument("--mira", type=Path, help="Retained earlier-news MIRA run directory")
     p.add_argument("--family", choices=SEARCH, help="Exercise one search in isolation")

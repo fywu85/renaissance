@@ -1,14 +1,20 @@
 import json
+import gzip
+import contextlib
+import io
 from pathlib import Path
 import tempfile
 import unittest
 
 import numpy as np
 
+from compare_search import compare
 from decoder.classes import category, class_ids
 from decoder.factored import coordinates, ordered, pool
 from search import configuration, escape, restore, surface
 from train_search import mirror_links
+from fit_mert import TUNING, start
+from search import parse_weights, replace_weights
 
 
 class NativeSearch(unittest.TestCase):
@@ -43,6 +49,38 @@ class NativeSearch(unittest.TestCase):
         self.assertEqual(
             class_ids({b"x": b"n", b"y": b"n"}, {b"x": 2, b"y": 1}, b"D"), {b"x": b"D1", b"y": b"D0"}
         )
+
+    def test_rank_check_distinguishes_order_and_mass(self):
+        def store(path, order, weights, recorded):
+            path.mkdir(exist_ok=True)
+            factor = 5 if recorded else 1
+            for key, record in [
+                ("printed", ["seed" if recorded else order[0], [order] * factor]),
+                ("mass", [weights] * factor),
+            ]:
+                with gzip.open(path / (key + ".jsonl.gz"), "wt") as out:
+                    out.write(json.dumps(record) + "\n")
+
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            ref, new = Path(tmp) / "ref", Path(tmp) / "new"
+            store(ref, ["a", "b"], [0.75, 0.25], True)
+            store(new, ["a", "b"], [0.75, 0.25], False)
+            self.assertEqual(compare(ref, new, "reverse"), [2])
+            for order, mass in [(["b", "a"], [0.75, 0.25]), (["a", "b"], [0.5, 0.5])]:
+                store(new, order, mass, False)
+                with self.assertRaises(ValueError):
+                    compare(ref, new, "reverse")
+
+    def test_training_and_search_setup(self):
+        initial = json.loads((Path(__file__).parent / "decoder/initial.json").read_bytes())
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            for name in TUNING:
+                cfg = start(name, work, work)
+                self.assertEqual(parse_weights(cfg), initial[name])
+                self.assertNotIn("table-limit=60", cfg.read_text())
+                with self.assertRaises(ValueError):
+                    replace_weights(cfg, {"invalid": [1.0]})
 
     def test_inventory_includes_all_configs(self):
         r = Path(__file__).resolve().parent
