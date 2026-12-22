@@ -3,6 +3,7 @@
 This directory contains a CPU phrase-based translator and the **Cautious** decision rule for selecting German phrase replacements. It uses word alignment, a phrase table, lexicalized reordering, a 5-gram language model, boosted decision trees and a length-constrained search. Neither training nor translation needs a neural model.
 
 * **Replay 24.3702 or refit the five selectors.** [Checkpoint instructions](CHECKPOINT.md) use the original trained trees, ranked translations, drafts and feature arrays from the separate download. The monitored-test command requires `--final-eval`.
+* **Regenerate the expanded draft and incumbent.** [Train the ten earlier models](CHECKPOINT.md#regenerate-the-draft-and-incumbent) on the supplied numerical examples or apply their released weights.
 * **Train from public text.** The compact recipe below builds a Moses system and learns when to edit its consensus outputs. [five.sh](five.sh) also runs the full feature pipeline on five searches from this model. Both examples can be built without any historical model files.
 * **Reconstruct the expanded system from supplied translations.** [UPSTREAM.md](UPSTREAM.md) gives exact commands to rebuild evidence tables, ranking inputs, proposals, language scores, training labels and predictions. It identifies the original search outputs, drafts, incumbents and additional German resources required for the recorded result. [FORMAT.md](FORMAT.md) covers the array interface.
 
