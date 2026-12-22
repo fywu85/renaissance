@@ -9,7 +9,15 @@ This directory contains a CPU phrase-based translator and the **Cautious** decis
 * **Train from public text.** The compact recipe below builds a Moses system and learns when to edit its consensus outputs. [five.sh](five.sh) also runs the full feature pipeline on five searches from this model. Both examples can be built without any historical model files.
 * **Inspect the feature pipeline.** [UPSTREAM.md](UPSTREAM.md) gives exact commands to rebuild evidence tables, ranking inputs, proposals, language scores, training labels and predictions. It identifies the original search outputs, drafts, incumbents and additional German resources required for the recorded result. [FORMAT.md](FORMAT.md) covers the array interface.
 
-The three checkpoint bundles have different starting points. Only the first is needed to check the reported BLEU. The second adds the training and inference menus for the ten upstream models. The third adds 91.35 GB of fitted search and evidence models. The exact replay uses archived intermediate measurements. A complete run from raw public text alone has no verified 24.3702 result. See the [reproduction limits](DECODERS.md#reproduction-limits) before planning a full rebuild.
+Download only the bundles needed for your starting point. [CHECKPOINT.md](CHECKPOINT.md) gives the download and verification commands. Sizes use decimal GB.
+
+| Bundle | Files | Size | What it adds |
+| --- | ---: | ---: | --- |
+| `wmt14en2de` | 17 | 1.20 GB | Reproduce both scores or refit the selector. Includes all five ranked lists |
+| `wmt14en2de-ensemble` | 26 | 4.40 GB | Refit ten upstream models and generate the drafts and incumbents for the two evaluation splits |
+| `wmt14en2de-decoders` | 66 | 91.35 GB | Load native search models and recover the evidence models used to measure new proposals |
+
+Only the first bundle is needed to check the reported BLEU. Exact replay uses archived intermediate measurements. Regenerating the original expanded **searches** requires additional licensed resources, including the Reuters archive. A complete run from raw public text alone has no verified 24.3702 result. See the [reproduction limits](DECODERS.md#reproduction-limits) before planning a full rebuild.
 
 ## Verified results
 
@@ -33,7 +41,7 @@ For both public examples the decoder sees 89,349 sampled pairs before tokenized 
 The commands use Bash and assume this directory as the working directory. Use a fresh `work/` and a path without spaces. Python 3.10, GCC 11, Boost 1.74, Perl and Linux x86-64 were used for verification. For Ubuntu 22.04, install the following system packages or use equivalent local libraries.
 
 ```bash
-sudo apt-get install build-essential cmake git python3-venv perl libboost-all-dev \
+sudo apt-get install build-essential cmake git curl python3-venv perl libboost-all-dev \
     libcmph-dev libbz2-dev liblzma-dev zlib1g-dev
 python3 -m venv .venv
 source .venv/bin/activate
