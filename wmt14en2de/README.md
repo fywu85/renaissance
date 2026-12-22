@@ -4,8 +4,12 @@ This directory contains a CPU phrase-based translator and the **Cautious** decis
 
 * **Replay 24.3702 or refit the five selectors.** [Checkpoint instructions](CHECKPOINT.md) use the original trained trees, ranked translations, drafts and feature arrays from the separate download. The monitored-test command requires `--final-eval`.
 * **Regenerate the expanded draft and incumbent.** [Train the ten earlier models](CHECKPOINT.md#regenerate-the-draft-and-incumbent) on the supplied numerical examples or apply their released weights.
+* **Build or load the five original searches.** [DECODERS.md](DECODERS.md) covers the trained tables, CPU toolchains, separate data requirements, alignment, estimation, MIRA, MERT and native hypothesis generation.
+* **Recompute the selector measurements.** [Rebuild from rankings](CHECKPOINT.md#rebuild-from-rankings) trains both ensemble branches, recovers the draft and incumbent, recomputes all 307 feature columns and fits the selector.
 * **Train from public text.** The compact recipe below builds a Moses system and learns when to edit its consensus outputs. [five.sh](five.sh) also runs the full feature pipeline on five searches from this model. Both examples can be built without any historical model files.
-* **Reconstruct the expanded system from supplied translations.** [UPSTREAM.md](UPSTREAM.md) gives exact commands to rebuild evidence tables, ranking inputs, proposals, language scores, training labels and predictions. It identifies the original search outputs, drafts, incumbents and additional German resources required for the recorded result. [FORMAT.md](FORMAT.md) covers the array interface.
+* **Inspect the feature pipeline.** [UPSTREAM.md](UPSTREAM.md) gives exact commands to rebuild evidence tables, ranking inputs, proposals, language scores, training labels and predictions. It identifies the original search outputs, drafts, incumbents and additional German resources required for the recorded result. [FORMAT.md](FORMAT.md) covers the array interface.
+
+The three checkpoint bundles have different starting points. Only the first is needed to check the reported BLEU. The second adds the training and inference menus for the ten upstream models. The third adds 91.35 GB of fitted search and evidence models. The exact replay uses archived intermediate measurements. A complete run from raw public text alone has no verified 24.3702 result. See the [reproduction limits](DECODERS.md#reproduction-limits) before planning a full rebuild.
 
 ## Verified results
 

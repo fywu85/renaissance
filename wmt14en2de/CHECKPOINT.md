@@ -2,11 +2,13 @@
 
 Use the Python and Perl installation in [README.md](README.md). Run in this directory with the checkpoint unpacked so `$r/selector.json` exists. [checkpoint.json](checkpoint.json) lists the byte count and SHA-256 of each file in the download. These digests cover the actual compressed files. The [reference digests](reference.json) instead check intermediate production files, with gzip streams decompressed. Only the packaging of the selector arrays changed to reduce download size.
 
-From the repository root, download into a single directory. The first command gets everything needed for the selector. The second adds the two earlier decision branches described below.
+From the repository root, download into a single directory. The first command gets everything needed for the selector. The second adds the two earlier decision branches described below. The optional third download supplies the [native searches and feature models](DECODERS.md). All three use different relative filenames.
 
 ```bash
 python checkpoints.py wmt14en2de wmt14en2de/work/checkpoint --gh
 python checkpoints.py wmt14en2de-ensemble wmt14en2de/work/checkpoint --gh
+# Optional for native decoding or regenerating measurements, 91,354,908,808 bytes
+python checkpoints.py wmt14en2de-decoders wmt14en2de/work/checkpoint --gh
 cd wmt14en2de
 ```
 
@@ -70,3 +72,30 @@ The four arrays per split contain measured options, masks, column names and sent
 * The command checks both generated translations against their production hashes. With `--finish` it gives the regenerated incumbent and the matching selector measurements to Cautious. The final translation is `cautious.de`. The cached measurements already incorporate the verified draft. For fresh measurements use [UPSTREAM.md](UPSTREAM.md).
 
 Both the exported forests and independently refitted forests reproduced all five intermediate files on both splits byte for byte. This check begins at the measured menus. The initial translations in those menus and the earlier proposal measurements are inputs to these fits. The commands do not derive them from decoder scores alone.
+
+## Rebuild from rankings
+
+This route regenerates the Cautious training set, labels and predictions **without reading the selector feature download**. It needs all three bundles, the first three parallel training archives and `dev.tgz` from [the archive table](UPSTREAM.md#1-bilingual-evidence). Put the archives in `work/archives`. Use the [installation](README.md#install) including `bash build.sh work/tools`. The ensemble starts with measured menus. Five ranked lists and the resulting draft are inputs to the feature builder.
+
+```bash
+set -euo pipefail
+export JOBS=4 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4
+r=work/checkpoint
+p=work/rebuild
+mkdir -p "$p"
+make -j"$JOBS" -f native/Makefile
+python bundles.py "$r" decoders
+python earlier.py work/archives/dev.tgz "$p/earlier"
+python corpus.py work/archives "$p/bitext" --jobs "$JOBS"
+python align.py "$p/bitext"
+bash restore_evidence.sh "$r" "$p/bitext" "$p/models"
+python rebuild.py "$r" fit "$p" --jobs "$JOBS"
+python rebuild.py "$r" validation "$p" --jobs "$JOBS"
+python rebuild.py "$r" test "$p" --jobs "$JOBS" --final-eval
+```
+
+The bitext preparation reserves the earlier ranking sample. [restore_evidence.sh](restore_evidence.sh) recreates the sentence indexes, bilingual projections and occurrence catalog that could expose original text. It links the published parameters without modifying them, then checks all 37 model files. To estimate those parameters yourself, use [UPSTREAM.md](UPSTREAM.md#1-bilingual-evidence) sections 1 and 2 in place of the restore step.
+
+[rebuild.py](rebuild.py) saves the fitted models in `$p/trained`, decisions in `$p/decisions/SPLIT`, rankings in `$p/inputs/SPLIT`, selector measurements in `$p/batch/SPLIT` and outputs in `$p/SPLIT.de`. For a lower-cost check, skip the fit command and add `--published` to the validation and test commands. That option still regenerates the measurements. Each stage checks the corresponding digests in [reference.json](reference.json). The final step compares the generated output hash before scoring.
+
+Use `--stage ensemble` (fit only), `--stage inputs`, `--stage measure`, then `--stage finish` to split these commands into smaller jobs. Inputs and batches require fresh output directories. The input stage runs the two ensemble branches at inference. To use newly decoded matching lists, pass `--rankings DIRECTORY` produced by the [recorded search recipe](DECODERS.md#compare-the-original-searches). The check compares every translation and posterior mass before generating selector features.
