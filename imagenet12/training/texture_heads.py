@@ -333,9 +333,10 @@ def specialist_svms(run, order):
 
     def fit(base, name, rows, feature):
         root = base + name + "/"
-        if cp.exists(root + "bias.npy"):
-            return
         tag = f"{run.split}/{name}-{len(rows)}"
+        if cp.exists(root + "bias.npy"):
+            run.discard(tag)
+            return
         data = run.features(tag, rows, feature)
         restart = run.work.path / (tag + ".npz")
         w, b = svm(data, run.labels[rows], len(run.words), device=run.device, state=restart)

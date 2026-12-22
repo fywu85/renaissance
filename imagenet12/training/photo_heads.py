@@ -374,7 +374,6 @@ def color_and_pairs(run, order, held):
     x = gallery_input(np.column_stack((data["s"], data["n"])))
     pair_model(run.cp, "fisher", x, run.y[run.roles["gallery"]], run.device)
     calibrate_pairs(run, order)
-    cache.remove()
 
 
 def train(run, order, held):
@@ -382,5 +381,6 @@ def train(run, order, held):
     if not run.work.exists(ready):
         color_and_pairs(run, order, held)
         run.work.save(ready, {"completed": True})
+    run.discard(run.split + "/opponent")
     fit_affine(run)
     fit_exemplars(run)

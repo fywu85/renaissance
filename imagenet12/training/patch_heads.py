@@ -26,9 +26,10 @@ HEAD = BASE + "full-directions/model.json"
 def train(run):
     state = tensor_state(run.model)
     for i, key in enumerate((SPECTRAL, PARTIAL)):
-        if run.cp.exists(key):
-            continue
         name = f"{run.split}/patch-{i}"
+        if run.cp.exists(key):
+            run.discard(name)
+            continue
         data = run.features(
             name, run.rows, lambda b: vector(b, state, other=bool(i)), dtype=np.float16, step=512
         )

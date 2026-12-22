@@ -148,6 +148,7 @@ def train(run, held):
     """Fit score transforms on whole images, then combine whole and center ranks."""
     key = GLOBAL + "small.npz"
     if "rank_coefficients" in run.cp.arrays(key):
+        run.discard("rank-margins")
         return
     fields = Fields(run.cp, run.cp.arrays(GLOBAL + "global-dictionary.npz"))
     rows = held["ranks"]

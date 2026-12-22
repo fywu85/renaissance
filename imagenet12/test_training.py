@@ -5,12 +5,14 @@ from io import BytesIO, StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
+from unittest.mock import patch
 
 import numpy as np
 from PIL import Image
 
 from features import encode
 from sift import CFG
+from training import photo_heads
 from training.dictionaries import MIX, dense, fit_children, sample, two_channel
 from training.solvers import logistic, multiclass, ridge, svm
 from training.store import Parameters, Run
@@ -87,6 +89,30 @@ class TestTraining(TestCase):
             with self.assertRaises(ValueError):
                 Weights(model.path, expected=digest).file("weights.npy")
             cache.remove()
+
+    def test_interrupted_cache_removal(self):
+        with TemporaryDirectory() as tmp, redirect_stdout(StringIO()):
+            run = fixture(Path(tmp))
+            run.split = "dev"
+            run.work = Parameters(Path(tmp) / "work")
+            cache = run.features("dev/opponent", np.arange(8), lambda b: [len(b)], step=4)
+            first = cache.folder / "0000000.npy"
+
+            def interrupt(name):
+                first.unlink()
+                raise InterruptedError()
+
+            with (
+                patch.object(photo_heads, "color_and_pairs") as fit,
+                patch.object(photo_heads, "fit_affine"),
+                patch.object(photo_heads, "fit_exemplars"),
+            ):
+                with patch.object(run, "discard", interrupt), self.assertRaises(InterruptedError):
+                    photo_heads.train(run, None, None)
+                photo_heads.train(run, None, None)
+                fit.assert_called_once()
+            self.assertFalse(cache.folder.exists())
+            run.discard("dev/opponent")
 
     def test_streamed_fits(self):
         with TemporaryDirectory() as tmp, redirect_stdout(StringIO()):
