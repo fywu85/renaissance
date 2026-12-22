@@ -1,0 +1,63 @@
+# Model and replay downloads
+
+The [GitHub release](https://github.com/fywu85/renaissance/releases/tag/checkpoints-v1)
+stores the large binary files separately from the code. Run the examples
+from the repository root with Python 3.10 or later. For a private checkout,
+sign in with [GitHub CLI](https://cli.github.com/) and keep `--gh`. For a
+public download omit `--gh`. The downloader needs only the Python standard
+library for public downloads.
+
+| Bundle | Installed size | What it lets you check |
+| --- | ---: | --- |
+| `rubikcube` | 213 kB | Replay 10,770 recorded commands on a fresh simulation and render the full solve. The solver can also generate these commands from scratch. |
+| `imagenet12-rankings` | 3.95 MB | Recount 50,000 original validation predictions against the official ImageNet devkit. |
+| `wmt14en2de` | 1.20 GB | Recompute the German outputs with the fitted edit selector or fit its five regressors again. Includes machine translations and numerical examples. |
+
+## Smallest checks
+
+Install the dependencies documented in the relevant task directory first.
+Choose a fresh output folder for each task.
+
+```bash
+python checkpoints.py rubikcube rubikcube/out/replay --gh
+(cd rubikcube && python -m shadow verify out/replay)
+```
+
+Use the [video instructions](../rubikcube/README.md#render-the-full-solve)
+with `out/replay` as the recording directory to make the MP4.
+
+```bash
+python checkpoints.py imagenet12-rankings imagenet12/work/recount --gh
+python imagenet12/score.py imagenet12/work/recount/predictions.tsv /path/to/ILSVRC2012_devkit_t12.tar.gz
+```
+
+The TSV contains the five predicted synsets per image in validation order.
+The scorer obtains labels independently from the devkit. This checks the
+reported counts. Testing the raw-image classifier requires the fitted model
+and licensed photographs.
+
+```bash
+python checkpoints.py wmt14en2de wmt14en2de/work/checkpoint --gh
+(cd wmt14en2de && python release.py work/checkpoint validation --check-only --verify-search)
+```
+
+For actual translation, scoring and retraining see the
+[expanded WMT14 instructions](../wmt14en2de/CHECKPOINT.md).
+
+## Integrity and restarts
+
+Each JSON inventory pins the GitHub asset name, byte count, SHA-256 and
+asset ID, along with the expected contents. The downloader checks every
+asset and each installed file. Repeating a command reuses verified files.
+Files larger than one asset retain their checked prefix in a sibling
+`.partial` file after interruption. Move aside a corrupted final file
+before retrying. Use one downloader per destination.
+
+Budget the installed size plus 4 GB of temporary space per worker. The
+default is two workers. Set `--jobs 1` for a smaller working footprint.
+To verify a completed download offline, use the same command with
+`--verify` in place of `--gh`.
+
+The downloads exclude source corpora, evaluation references and ImageNet
+images. Check the task instructions for the specific datasets and software
+needed for each experiment.
