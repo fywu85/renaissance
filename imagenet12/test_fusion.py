@@ -37,6 +37,15 @@ class TestFusion(unittest.TestCase):
             np.testing.assert_array_equal(ids[0], elig[selected])
             np.testing.assert_allclose(out[0, ids[0]], z[selected])
 
+    def test_nonoverlapping_profiles(self):
+        labels = self.rng.permutation(np.arange(7).repeat(5))
+        folds = fusion.profile_folds(labels)
+        for k in range(5):
+            np.testing.assert_array_equal(np.sort(labels[folds == k]), np.arange(7))
+        np.testing.assert_array_equal(folds, fusion.profile_folds(labels))
+        with self.assertRaises(ValueError):
+            fusion.profile_folds(labels[:-1])
+
     def test_templates_and_score_margins(self):
         n = 12
         labels = np.arange(1000)
@@ -52,7 +61,8 @@ class TestFusion(unittest.TestCase):
         with TemporaryDirectory() as tmp, redirect_stdout(StringIO()):
             cp = Parameters(Path(tmp))
             ref = nominations.reference_profiles(examples, labels)
-            weights = fusion.fit_templates(ref, orders, y)
+            small = fusion.orders(self.rng.normal(size=(60, 15, 12)))
+            weights = fusion.fit_templates(small, np.tile(np.arange(12), 5), classes=12)
             cp.save("reference-profiles.npz", dict(order=examples, labels=labels))
             cp.save("coef.npz", dict(templates=weights))
             head = nominations.Template(cp, "", "coef")

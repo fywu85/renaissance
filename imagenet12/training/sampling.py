@@ -6,7 +6,7 @@ import numpy as np
 
 from training.store import by_class, sha
 
-SCHEDULE = "4438369e7e10de74fb213c4c62f72632e1efa7c3f51d40108519d34cea9f3af8"
+SCHEDULE = "bb43b1f10269f184c20585242505a75902b861d6b688e9577ef13e9f513c1b6d"
 
 
 def training_roles(parts, labels):
@@ -17,37 +17,26 @@ def training_roles(parts, labels):
     dev, held = parts["dev"], parts["holdout"]
     with np.load(path, allow_pickle=False) as f:
         prefix = dev[f["prefix"]]
-        transfer = held[f["transfer"]]
+        roles = {k: held[f[k]] for k in ("ranks", "profiles", "fusion", "arbiter", "transfer")}
+        excluded = held[f["exclude"]]
         available = np.delete(held, np.r_[f["transfer"], f["exclude"]])
     groups = by_class(labels[prefix])
     if len(np.unique(prefix)) != 180000 or any(len(g) != 180 for g in groups):
         raise ValueError("Invalid metric training population")
     prefix_by_class = prefix[np.stack(groups)]
     remaining = dev[~np.isin(dev, prefix)]
-    clean = [available[g] for g in by_class(labels[available])]
-
-    def take(start, end):
-        return np.concatenate([rows[start:end] for rows in clean])
-
-    result = {
-        "profiles": take(0, 5),
-        "fusion": take(5, 13),
-        "patch": take(16, 24),
-        "ranks": np.concatenate([np.r_[v[13:16], v[24:29]] for v in clean]),
-        "transfer": transfer,
-    }
-    combined = np.concatenate(list(result.values()))
-    if (
-        len(np.unique(combined)) != 32607
-        or len(available) != 45950
-        or len(np.intersect1d(combined, dev))
-        or len(np.unique(labels[transfer])) != 1000
-    ):
-        raise ValueError("Overlapping or incomplete training folds")
-    # The first 8,000 unused photos in the seeded holdout permutation.
-    # Some classes have fewer than 37 clean examples, so keep the natural prior.
-    result["arbiter"] = available[~np.isin(available, combined)][:8000]
-    return prefix, prefix_by_class, remaining, result
+    stack = np.concatenate([excluded, *roles.values()])
+    if len(np.unique(stack)) != len(stack) or len(available) != 45950:
+        raise ValueError("Overlapping or incomplete score calibration groups")
+    # Patch fits proceed independently of the rank and margin stack. Both
+    # withhold the final transfer images until their outputs are combined.
+    roles["patch"] = np.concatenate([available[g[16:24]] for g in by_class(labels[available])])
+    for k, count in (("profiles", 5), ("fusion", 8), ("ranks", 5), ("patch", 8)):
+        if not np.array_equal(np.bincount(labels[roles[k]]), np.full(1000, count)):
+            raise ValueError(f"Unbalanced calibration group {k}")
+    if len(roles["arbiter"]) != 9393 or len(np.unique(labels[roles["transfer"]])) != 1000:
+        raise ValueError("Incorrect training population")
+    return prefix, prefix_by_class, remaining, roles
 
 
 def projection_groups(prefix, remaining, labels):

@@ -29,12 +29,30 @@ def orders(raw, original=None):
     return values
 
 
-def fit_templates(reference, examples, labels):
-    x = np.empty((len(labels), 1000, 60), np.float32)
+def profile_folds(labels):
+    """Choose one photograph per class for each query fold."""
+    folds = np.empty(len(labels), np.int16)
+    for c in np.unique(labels):
+        ids = np.flatnonzero(labels == c)
+        if len(ids) != 5:
+            raise ValueError("Expected five profiles per class")
+        folds[np.random.default_rng([22706849, int(c)]).permutation(ids)] = np.arange(5)
+    return folds
+
+
+def fit_templates(order, labels, classes=1000):
+    """Learn coefficients on comparisons to the other four folds only."""
+    folds = profile_folds(labels)
+    x = np.empty((len(labels), classes, 60), np.float32)
     prior = np.empty(x.shape[:2], np.float32)
-    for sl in slices(len(labels), 64):
-        offset, terms = template_terms(examples[sl], reference)
-        prior[sl], x[sl] = offset.numpy(), terms.numpy()
+    for held in range(5):
+        others = folds != held
+        reference = reference_profiles(order[others], labels[others], classes)
+        query = np.flatnonzero(~others)
+        for sl in slices(len(query), 64):
+            i = query[sl]
+            offset, terms = template_terms(order[i], reference)
+            prior[i], x[i] = offset.numpy(), terms.numpy()
     return multiclass(x, labels, prior, penalty=0.001 * len(labels), standardize=False)
 
 
@@ -59,13 +77,9 @@ def train_profiles(run, support, calibration, held):
         if run.cp.exists(name):
             continue
 
-        def rankings(data):
-            return orders(data[:, :15], None if large else data[:, 15:17])
-
-        order = rankings(support)
+        order = orders(support[:, :15], None if large else support[:, 15:17])
         run.cp.save(folder + "reference-profiles.npz", dict(order=order, labels=labels))
-        reference = reference_profiles(order, labels)
-        weights = fit_templates(reference, rankings(calibration), y)
+        weights = fit_templates(order, labels)
         run.cp.save(name, dict(templates=weights))
 
     name = TRANSFER + "margin-weights.npz"
