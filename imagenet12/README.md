@@ -29,11 +29,9 @@ competition test result. This system includes methods developed after 2012.
 | A matching fitted checkpoint and original ImageNet archives | Classify individual JPEGs or the validation split |
 | Checkpoint and four extra training-measurement files | Refit and verify all 29 final coefficients |
 
-**ImageNet alone is insufficient to reproduce the reported model with this
-repository.** No checkpoint, measurements, predictions or ImageNet files are
-distributed here. Obtain the data-only export from an authorized holder or
-use the original CPU bundle. See [Scope of reproducibility](#scope-of-reproducibility)
-for the upstream training stages needed to rebuild the model.
+The [download instructions](#download-model-parameters-or-just-the-rankings)
+cover two independent release assets. The original ImageNet archives must
+be obtained separately under their access terms.
 
 ## Install and test
 
@@ -80,9 +78,44 @@ penalty 0.1 make this suitable for small datasets. Its dense training solve
 scales cubically in image count. The small example has its own weights and
 scores.
 
+## Download model parameters or just the rankings
+
+Run these commands from `imagenet12/` after installing the dependencies.
+The [release downloader](../checkpoints.py) uses an authenticated GitHub
+CLI with `--gh` for private access. Omit that flag for a public repository.
+Supply your own licensed ImageNet files as described below.
+
+To check the table, download just the rankings and use the original devkit.
+This path needs neither the image archives nor the large checkpoint.
+
+```bash
+DATA=/path/to/archives
+mkdir -p work
+python ../checkpoints.py imagenet12-rankings work/recount --gh
+python score.py work/recount/predictions.tsv "$DATA/ILSVRC2012_devkit_t12.tar.gz"
+```
+
+The expected SHA-256 of `predictions.tsv` is
+`1fcc434dac136db6b89708ed6611b8c1a5588ac31eb0663e5bb32dc5726e243a`.
+The scorer verifies row order and class IDs and counts the 32,088 and
+41,602 hits directly.
+
+For inference download all 350 data files and `MANIFEST.json` (664,916,692,485
+bytes in total). Allow extra space for the downloader's temporary files.
+The second command checks the entire model with the reader used for inference.
+
+```bash
+python ../checkpoints.py imagenet12 work/checkpoint --gh
+python export.py check work/checkpoint
+```
+
+This checkpoint contains parameters and reference projections. The model
+also retrieves local evidence from the user's original training tar.
+No images, devkit, training filenames or executable files are in the download.
+
 ## Supply or export the frozen model
 
-`--weights` accepts either directory format below. Place `MANIFEST.json` at
+`--weights` accepts the directory formats below. Place `MANIFEST.json` at
 the root. All parameter names are relative to it. The reader pins the manifest,
 checks file sizes and SHA-256 on first use, disables pickle and never imports
 code from the bundle.
@@ -123,7 +156,7 @@ with your own. Use new filenames for generated outputs.
 
 ```bash
 DATA=/path/to/archives
-MODEL=/path/to/new-export
+MODEL=work/checkpoint
 mkdir -p output
 python images.py "$DATA" output/images.npz
 ```

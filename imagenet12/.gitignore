@@ -12,3 +12,4 @@ data/
 weights/
 output/
 !training/sampling.npz
+work/
