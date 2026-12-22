@@ -284,3 +284,20 @@ Failed and superseded trials with scores remain. `same_order_as` links an
 earlier identical top-five ranking where verified. Blanks leave duplication
 undetermined. Lost records, unscored stops, optimizer traces and label-assisted
 oracles are excluded. No competition test scores are included.
+
+## Codex usage during development
+
+Four ImageNet threads recorded usage, including 444 context compactions.
+Two short operations threads contributed 55 responses for session recovery
+and administration. Those threads are outside the research clock used for
+candidate scores. An abandoned fork and 13 automatic reviews recorded no usage.
+
+| Model | Responses | Input | Cache reads | Cache writes | Output | Reasoning | Total tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `gpt-6.2-astra` | 22,724 | 3,417,845,357 | 3,381,185,996 | 1,619,423 | 17,051,501 | 6,414,873 | 3,434,896,858 |
+| `gpt-6.3-astra` | 64,570 | 9,443,536,367 | 9,373,759,988 | 67,562,625 | 21,007,596 | 5,140,035 | 9,464,543,963 |
+| Total | 87,294 | 12,861,381,724 | 12,754,945,984 | 69,182,048 | 38,059,097 | 11,554,908 | 12,899,440,821 |
+
+Input includes cache reads and writes. Output includes reasoning.
+See [development costs](../USAGE.md) for the shared cutoff, counting method
+and API-equivalent prices.

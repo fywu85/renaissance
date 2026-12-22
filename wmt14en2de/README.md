@@ -155,3 +155,18 @@ Of the 27 early `test_design` rows, 19 used weights fitted on test references. L
 The headline 24.3702 is the highest test BLEU among all 12,978 monitored pairs. Among 1,551 expanded pairs, 339 scored higher on validation than the selected system (21.7962). Selecting by validation alone in that track would give 21.9281 validation and 24.3389 test BLEU.
 
 `active_hours` counts wall-clock hours from the first project work session, excluding breaks and counting concurrent work once. Times use the first recorded score commit, the later commit for pairs, or the logged screen time. Batches share a timestamp. Blanks mark unavailable or inapplicable values. For 155 pairs no timing evidence was available. The last timed entry is at 297.40949 hours.
+
+## Codex usage during development
+
+One translation thread recorded usage, including unsuccessful experiments
+and 728 context compactions. Eight linked automatic reviews recorded no usage.
+
+| Model | Responses | Input | Cache reads | Cache writes | Output | Reasoning | Total tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `gpt-6.2-astra` | 38,408 | 5,911,834,554 | 5,830,906,144 | 64,261,999 | 28,143,486 | 8,496,281 | 5,939,978,040 |
+| `gpt-6.3-astra` | 96,649 | 13,900,505,106 | 13,805,243,587 | 92,353,691 | 32,364,305 | 7,308,021 | 13,932,869,411 |
+| Total | 135,057 | 19,812,339,660 | 19,636,149,731 | 156,615,690 | 60,507,791 | 15,804,302 | 19,872,847,451 |
+
+Input includes cache reads and writes. Output includes reasoning.
+See [development costs](../USAGE.md) for the shared cutoff, counting method
+and API-equivalent prices.

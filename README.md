@@ -15,6 +15,9 @@ result. The ImageNet validation set informed development, as did the monitored
 WMT14 test scores. The cube result measures one fixed release. Keep these
 conditions with any reported numbers.
 
+[Development usage and API-equivalent cost](USAGE.md) reports token counts,
+pricing assumptions and coverage for all three projects.
+
 ## Candidate histories
 
 The [ImageNet CSV](imagenet12/candidate_scores.csv) records top-1 and top-5 accuracy.
