@@ -8,7 +8,7 @@ uses its own Python environment. Model files live in GitHub Releases.
 
 | Task | Method | What you can reproduce |
 | --- | --- | --- |
-| [Rubik’s cube](rubikcube/README.md) | Two-phase planning and calibrated Shadow E3M5 motions | Reproduce the 215.40 s simulated solve from the estimated opening of OpenAI’s 2019 demo and [render the full video](rubikcube/README.md#render-the-full-solve). The cube has detents. Success is sensitive to the exact starting pose and numerical environment. |
+| [Rubik’s cube](rubikcube/README.md) | Two-phase planning and calibrated Shadow E3M5 motions | [Watch](https://github.com/fywu85/renaissance/releases/tag/shadow-solve-v1) or [render](rubikcube/README.md#render-the-full-solve) the 215.40 s simulated solve from the estimated opening of OpenAI’s 2019 demo. The cube has detents. Success is sensitive to the exact starting pose and numerical environment. |
 | [ImageNet 2012](imagenet12/README.md) | Fisher vectors + patch kernels | Check 64.176% top-1 and 83.204% top-5 against the official devkit. Use the released parameters and licensed images to run the classifier, or fit it from training images. |
 | [WMT14 English → German](wmt14en2de/README.md) | Phrase-based decoding and learned edit selection | Recompute 24.3702 monitored-test BLEU from the released hypotheses and features, refit the decision models, or train the phrase-based systems. Rebuilding the original searches requires additional text and tools. |
 

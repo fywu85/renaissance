@@ -82,6 +82,11 @@ same command and integration digests.
 
 ## Render the full solve
 
+[Download the complete MP4](https://github.com/fywu85/renaissance/releases/tag/shadow-solve-v1)
+to watch without installing anything. The 75 MB release uses procedural
+materials, the CPU renderer and `--samples 12`. It plays at simulation speed
+and includes a chapter for the opening grip and each of the 24 strokes.
+
 The optional film renderer makes a **standalone** H.264 MP4 from the
 commands in `out/opening/motors.npz`. It needs a C++17 compiler with
 OpenMP, for example g++ on Linux. The Python dependencies supply Embree 3
