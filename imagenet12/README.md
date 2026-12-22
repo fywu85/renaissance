@@ -7,8 +7,10 @@ local matches against eight training photographs for each of the twelve
 leading classes. A final classifier combines these signals to rank all
 1,000 classes.
 
-The code supports CPU inference, parameter export, final-stage refitting and
-independent scoring. A small Fisher classifier can be trained from scratch.
+You can [recount the released predictions](#download-model-parameters-or-just-the-rankings),
+[run the frozen classifier](#predict-and-evaluate) or
+[train a new model](#train-from-the-original-archives). A small two-channel
+example trains on a laptop.
 
 | Frozen model | Split | Top 1 | Top 5 |
 | --- | --- | ---: | ---: |
@@ -26,6 +28,7 @@ competition test result. This system includes methods developed after 2012.
 | Code and dependencies | Offline image-to-ranking tests, including training on generated images |
 | A small folder of labeled photos | Train and use the two-channel example below |
 | Original devkit and an ordered validation TSV | Recount top 1 and top 5 without any model |
+| Original archives, devkit and the included sampling schedule | Rebuild all model components, generate training measurements and evaluate the resulting fit |
 | A matching fitted checkpoint and original ImageNet archives | Classify individual JPEGs or the validation split |
 | Checkpoint and four extra training-measurement files | Refit and verify all 29 final coefficients |
 
@@ -168,6 +171,54 @@ images. Keep the archives unchanged. Prediction checks the index and class
 order and uses no devkit labels. Up to 96 training JPEGs are retrieved for
 each query, so even a single new image needs the original **training** tar.
 
+## Train from the original archives
+
+Use the install and data preparation above. A fresh fit reads the training
+tar, verified index, devkit class order and the numeric sampling schedule in
+this repository. It needs no released parameters, saved predictions or
+external training features. Run the preflight before committing resources.
+
+```bash
+python train.py --archives "$DATA" --index output/images.npz --audit-only
+```
+
+Allow **about 2 TB of free working space** in addition to the archives and
+at least 96 GB of host RAM for a single worker. These are planning estimates.
+The largest feature bank alone is 1.39 TB. The script releases it before
+building the 645.50 GB of reference maps. This is a large offline training
+job. [Training details](TRAINING.md) cover the order of fits, solver settings,
+hardware assumptions and differences from the historical run.
+
+```bash
+RUN=work/training
+python train.py --archives "$DATA" --index output/images.npz \
+    --output "$RUN" --jobs 1 --device cpu
+```
+
+Use a new output path. Add `--through dictionary` to stop after the first
+three PCA and mixture fits. To continue a stopped run use the same
+environment and paths with `--resume`. The last stage checks all 350 model
+paths, hashes the parameters and reloads them for a one-photo prediction.
+Use the digest it prints to select your own fit explicitly.
+
+```bash
+python train.py --archives "$DATA" --index output/images.npz \
+    --output "$RUN" --jobs 1 --device cpu --resume
+SHA=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["manifest_sha256"])' "$RUN/model.json")
+python export.py check "$RUN/model" --manifest-sha256 "$SHA"
+python predict.py --weights "$RUN/model" --manifest-sha256 "$SHA" \
+    --archives "$DATA" --index output/images.npz data/query.jpg
+python predict.py --weights "$RUN/model" --manifest-sha256 "$SHA" \
+    --archives "$DATA" --index output/images.npz --validation \
+    --batch 512 --output output/local-validation.tsv
+python score.py output/local-validation.tsv "$DATA/ILSVRC2012_devkit_t12.tar.gz"
+```
+
+This is a **new fit** of the classifier. The result above belongs
+to the released weights. We have checked the archive populations, numerical
+operators and individual fits. A full retraining and validation of this
+consolidated pipeline remains unmeasured.
+
 ## Predict and evaluate
 
 ```bash
@@ -215,8 +266,8 @@ fewer passes. Other queries never contribute evidence for the current query.
 
 ## Refit the final classifier
 
-This **optional** stage needs the frozen class kernel, gallery calibration
-and four original training-only NPZs in addition to the code. The original
+This **optional** stage needs the class kernel, gallery calibration and four
+training-only NPZs from the corresponding fit. The original
 fit used 3,607 queries from the ILSVRC2012 training set. Several upstream
 measurements came from temporary fits excluding those photographs.
 Rescoring training images with the final deployed weights would leak labels.
@@ -241,6 +292,18 @@ joins by photo key.
 | gallery | photos, classes, support [7,3607,1000] | `ed4281fa280e9f720fe7765707c6f89630c1036decfdf5c5bb5d55f44293fa75` |
 | proposals | names, classes, hundred [3607,100], stats [3607,12,4] | `d2f82a8639b7e58dd6d5c401b0cee38cf4c3733b2870be4bf86106377392b931` |
 | multiview | names, classes, parent [4000,1000] | `2d886e13f929b08e4b23a74d8bad7905bcc6ea64b61fa9b21ecdcda2d1e46835` |
+
+A [new training run](#train-from-the-original-archives) writes its matching
+files in `$RUN/measurements/`. In that case `gallery.npz` stores just the four
+used terms (Complete, Adaptive, Mean, Joint), and `multiview.npz` contains
+only the 3,607 matching rows. Check the fit against that run's model.
+
+```bash
+TRAIN="$RUN/measurements"
+python fit.py --weights "$RUN/model" --manifest-sha256 "$SHA" \
+    --patch "$TRAIN/patch.npz" --gallery "$TRAIN/gallery.npz" \
+    --proposals "$TRAIN/proposals.npz" --multiview "$TRAIN/multiview.npz"
+```
 
 The score is shared across classes. Six response fields are standardized
 within each photograph. For each class the fit estimates the mean and
@@ -286,15 +349,14 @@ maximum absolute coefficient difference 6.61e-13 from the frozen fit.
 
 ### Scope of reproducibility
 
-This port starts the large system at the fitted-parameter boundary.
-It omits the original training splits and fitting programs for the
-dictionaries and metrics, the fifteen classifiers and their alternate
-heads, class templates and rank calibrations, the retrieval and spectral
-projection banks, the class kernel and the held-training measurements.
-The projection matrices contain fitted directions and intercepts.
-They cannot be replaced by an index of JPEGs. The checkpoint digest,
-independent validation recount, raw-image checks, and final-stage refit
-document the parts verified here.
+Use the release checkpoint for the reported model. The complete trainer
+rebuilds the dictionaries, patch metrics, classifiers, retrieval banks,
+projection matrices and stacked readouts from training data. It consolidates
+several historical development folds, transfers calibration across visual
+refits and uses portable numerical solvers. The [training notes](TRAINING.md)
+identify these choices. Those differences and numerical ordering can change
+fitted weights and predictions. The original validation recount, raw-image
+checks and final-stage refit above are independent of this reconstruction.
 
 ## Candidate scores and active time
 
