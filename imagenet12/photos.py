@@ -1,6 +1,5 @@
 """Class votes, affine reconstruction and reciprocal local matching from training photos."""
 
-import gzip
 from io import BytesIO
 from itertools import combinations
 
@@ -9,6 +8,7 @@ import torch
 from PIL import Image
 
 from features import encode, unit_rows
+from population import reference_rows
 from sift import CFG, dsift
 
 VOTE = "artifacts/classical-studies/official-direct-photo-vote/"
@@ -149,9 +149,9 @@ class Photos:
         raw = cp.arrays(VOTE + "gallery.npz")
         self.s, self.n = (unit(raw[k]) for k in ("s", "n"))
         self.bank = tuple(l2(torch.as_tensor(raw[k], dtype=torch.double)) for k in ("s", "n"))
-        with gzip.open(cp.file(AFFINE + "gallery-filenames.txt.gz"), "rt") as f:
-            self.names = f.read().splitlines()
-        labels = raw["labels"].astype(np.int64)
+        self.rows, labels = reference_rows(db.rows)
+        if "labels" in raw and not np.array_equal(labels, raw["labels"]):
+            raise ValueError("Gallery row order differs from training order")
         self.groups = np.split(np.argsort(labels, kind="stable"), np.bincount(labels).cumsum()[:-1])
         self.labels = torch.from_numpy(labels)
         self.weight = torch.from_numpy(cp.arrays(AFFINE + "heads.npz")["prefix"])
@@ -159,10 +159,7 @@ class Photos:
             len(self.groups) != 1000
             or self.s.shape != self.n.shape
             or self.s.shape != (1069167, 128)
-            or any(
-                not p.startswith("train/" + db.words[j] + "/") or ".." in p
-                for p, j in zip(self.names, labels, strict=True)
-            )
+            or len(self.rows) != len(self.s)
         ):
             raise ValueError("Inconsistent photo gallery")
 
@@ -172,7 +169,7 @@ class Photos:
 
     def verify(self, blob, projection, shortlist):
         ids = reference_indices(projection, shortlist[:12], self.s, self.n, self.groups)
-        views = np.stack([pixels(self.db.train(self.names[j])) for j in ids.flat])
+        views = np.stack([pixels(self.db.training_row(self.rows[j])) for j in ids.flat])
         return summarize(links(pixels(blob), views.reshape(12, K, SITES, D)))
 
     def scores(self, projection):

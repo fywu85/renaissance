@@ -90,7 +90,8 @@ code from the bundle.
 | Directory | SHA-256 of MANIFEST.json |
 | --- | --- |
 | Original CPU bundle | `ae99a77e2848b6b45c20c7d6704f79bdab3468680fc0e6d847c4e51b11fb98e8` |
-| Data-only export | `2c83a8606ec5f554b9fc9a4d81b3a7be22ccc3180f54d918eaab6fe7723f9ca6` |
+| Earlier export | `2c83a8606ec5f554b9fc9a4d81b3a7be22ccc3180f54d918eaab6fe7723f9ca6` |
+| Data-only export | `5680c068ee448f748ee56a6945ba8005ca6f0e0315091632bede51a9444c4023` |
 
 An original bundle holder can verify the required files **in place** with
 `python export.py check /path/to/cpu-bundle`. To make a separate export, use a
@@ -101,9 +102,13 @@ python export.py export /path/to/cpu-bundle /path/to/new-export
 python export.py check /path/to/new-export
 ```
 
-The export retains 351 files (664,926,356,439 bytes plus the manifest).
+The export retains 350 files (664,916,628,742 bytes plus the manifest).
 It saves the selected fit and feature order in `calibration.npz` and omits
 training records, other fits, unused array members and software.
+The current export also omits the training filename list and the photo
+bank's class labels. [Training permutations](population.py) recover
+all 1,069,167 assignments from the user's verified archive index. Each
+one was checked against the original list and class order.
 On one filesystem, `--link` shares unchanged files as hard links. Keep both
 trees read-only. A write to either link changes both. Run `check` on the
 destination to verify the file contents against the pinned inventory.

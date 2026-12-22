@@ -33,7 +33,7 @@ MEMBERS = {
     + "gaussians/dictionary.npz": "sift_means sift_variances sift_priors child_means child_variances child_prob",
     P + "reference-profiles.npz": "order labels",
     P + "sketch/normalization.npz": "mean scale",
-    A + "official-direct-photo-vote/gallery.npz": "s n labels",
+    A + "official-direct-photo-vote/gallery.npz": "s n",
     R + "nested-grams/dictionary.npz": "sift_axes sift_center color_axes color_center",
     R
     + "patch-metric/dictionary.npz": "sift_axes sift_center color_axes color_center centers sigma temp learned_M learned_mean",
@@ -45,13 +45,12 @@ OMIT = {
     R + "pooled-orientations/working/base.npz",
 }
 SETTINGS = {R + k + "/model.json" for k in ("prototype-fusion", "full-directions")}
-ROSTER = A + "official-affine-photo-pursuit/gallery-filenames.txt.gz"
 
 
 def inventory(cp):
     # Membership is fixed by the signed-off source manifest digest in weights.py.
     return sorted(
-        ({k for k in cp.files if k.endswith((".npy", ".npz"))} - OMIT) | SETTINGS | {ROSTER}
+        ({k for k in cp.files if k.endswith((".npy", ".npz"))} - OMIT) | SETTINGS
     )
 
 
@@ -110,7 +109,8 @@ def verify(cp):
         if i % 25 == 0 or i == len(keys):
             print(f"Verified {i}/{len(keys)}", flush=True)
     catalog = cp.files if cp.portable else {k: r for k, r, _ in converted(cp)}
-    if hashlib.sha256(canonical({"files": catalog})).hexdigest() != EXPORT_SHA256:
+    expected = cp.checksum if cp.portable else EXPORT_SHA256
+    if hashlib.sha256(canonical({"files": catalog})).hexdigest() != expected:
         raise ValueError("Different data-only inventory")
     print(f"{sum(t['bytes'] for t in catalog.values()):,} parameter bytes")
 
