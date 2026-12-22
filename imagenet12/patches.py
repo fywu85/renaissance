@@ -189,7 +189,7 @@ def local(z):
     return 0.5 * (lr.mean((-1, -2)) + ud.mean((-1, -2))), square.mean((-1, -2))
 
 
-def combine(total, base, maps, weights):
+def spatial_columns(base, maps):
     """Positive and negative coverage and adjacency relative to random tiles."""
     z = maps - maps.mean(1, keepdim=True)
     z = z / z.square().mean(dim=1, keepdim=True).sqrt().clamp_min(1.0e-12)
@@ -201,6 +201,11 @@ def combine(total, base, maps, weights):
         columns.extend(
             (ordered.mean(-1), ordered[..., 0], pairs, fours, edge - pairs, square - fours)
         )
+    return columns
+
+
+def combine(total, base, maps, weights):
+    columns = spatial_columns(base, maps)
     result = total.numpy()
     for col, w in zip(columns, weights[1:], strict=True):
         a = col.numpy()
