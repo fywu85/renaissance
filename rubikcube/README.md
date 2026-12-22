@@ -13,8 +13,15 @@ detents that help finish turns.
 
 **Scope.** The grasp and transfer rules were calibrated on this one opening.
 The solver receives exact facelets and angles. It estimates cube translation
-from the hand. The result measures neither generalization to new placements
-nor real-time or hardware performance.
+from the hand. The result gives no success rate on other placements and makes
+no claim about real-time control or hardware performance.
+
+Two small changes to the initial position stopped the solve before the first
+turn. For each trial we changed one coordinate of [`POSE`](shadow/release.py)
+before settling and ran the solve command below with `--strokes 1` and a new
+output directory. Adding 0.0003 m to x made the controller reject its first
+turnover at command 85. Restoring x and subtracting 0.0005 m from y caused
+the transfer audit to stop at physics step 1,478.
 
 ## Run
 
@@ -122,13 +129,17 @@ the move plan or timing.
 ## Physical checks
 
 [The audit](shadow/audit.py) uses native contacts and poses on the evaluation
-hand. During transfers the hand must support the puzzle and every piece must
-stay within 8° of its seated orientation. During a turn the core may move up
-to 8 mm and rotate up to 8°, with at most 8° of inactive-piece rotation relative
-to the core. Opposing sides must load stationary pieces. The weaker side
-carried at least 1.069 N during strokes. Each turn ends with a full second
-of fixed commands on the expected board within 4°. In the extra second after
-the solve the largest layer error was 2.714°.
+hand. Transfers require an active hand contact, no active floor contact and
+at most 8° of rotation from each piece’s seated orientation. Contact can be
+light. Sampling [the total hand normal load](shadow/scene.py) at each 2 ms
+step of the reference replay gave a minimum of 0.023 N during transfers.
+
+During a turn the core may move up to 8 mm and rotate up to 8°. Inactive
+pieces must stay within 8° of their seated orientation relative to the core.
+Opposing sides must load stationary pieces. The weaker side carried at least
+1.069 N during strokes. Each turn ends with a full second of fixed commands
+on the expected board within 4°. In the extra second after the solve the
+largest layer error was 2.714°.
 
 **Pinky travel.** We count new forward hinge travel only once, even if the
 layer reverses. Contact requires more than 0.05 N total normal load on the
