@@ -1,12 +1,13 @@
 """Recreate the order of the training experiments without distributing a filename list."""
 
 from pathlib import Path
+from typing import NamedTuple
 
 import numpy as np
 
 from training.store import by_class, sha
 
-SCHEDULE = "bb43b1f10269f184c20585242505a75902b861d6b688e9577ef13e9f513c1b6d"
+SCHEDULE = "2f5d298130a680e4e6e4f761f85af6f9cdb279e0dc1234c6fc6d209db8e5771f"
 
 
 def training_roles(parts, labels):
@@ -101,7 +102,7 @@ def specialist_key(run, i):
     return hashlib.sha256(f"22706849 train/{word}/{word}_{number}.JPEG".encode()).digest()
 
 
-def specialists(run):
+def full_specialists(run):
     """Return the ordered 300 rows per class for the smaller training problems."""
     return np.asarray(
         [sorted(run.rows[g], key=lambda i: specialist_key(run, i))[:300] for g in run.groups],
@@ -125,3 +126,61 @@ def pair_visitors(run, order, dictionary_rows):
     return np.asarray(
         [sorted(g, key=lambda i: specialist_key(run, run.rows[i]))[:5] for g in groups], np.int32
     ).T.ravel()
+
+
+class SpecialistRows(NamedTuple):
+    """Absolute training rows, preserving the order seen by each solver."""
+
+    visual: np.ndarray
+    fisher: np.ndarray
+    tree: np.ndarray
+    wavelet: np.ndarray
+    spatial: np.ndarray
+    sketch: np.ndarray
+    readout: np.ndarray
+    visitors: np.ndarray
+
+
+def specialists(run, color, prefix, ranks, dictionary_rows):
+    if run.split == "full":
+        order = full_specialists(run)
+        path = Path(__file__).with_suffix(".npz")
+        if sha(path) != SCHEDULE:
+            raise ValueError("Changed training schedule")
+        with np.load(path, allow_pickle=False) as f:
+            extension = run.rows[f["extension"]]
+        return SpecialistRows(
+            order.ravel(),
+            np.r_[order[:90].ravel(), extension],
+            order[:2].ravel(),
+            order[2:32].ravel(),
+            order[:8].ravel(),
+            order[:48].T.ravel(),
+            order[60:210].ravel(),
+            run.rows[pair_visitors(run, order, dictionary_rows)],
+        )
+
+    # The development texture fits used a separate 90,000-photo sample.
+    # For the wavelet tree preserve the encounter order of each subset.
+    first, extra = color[:90000], color[90000:300000]
+    index = np.stack(by_class(run.labels[first]))
+    tree = first[np.sort(index[:, :2].ravel())]
+    wavelet = np.concatenate(
+        [first[np.sort(index[:, a:b].ravel())] for a, b in ((2, 26), (26, 32))]
+    )
+    structural = np.zeros(len(extra), bool)
+    for c, group in enumerate(by_class(run.labels[extra])):
+        rng = np.random.default_rng([22423171, 1, c])
+        structural[rng.choice(group, 60, replace=False)] = True
+    pool = extra[structural]
+    index = np.stack(by_class(run.labels[pool]))
+    return SpecialistRows(
+        color[:300000],
+        prefix,
+        tree,
+        wavelet,
+        pool[np.sort(index[:, :8].ravel())],
+        pool[index[:, :48].ravel()],
+        extra[~structural],
+        ranks,
+    )

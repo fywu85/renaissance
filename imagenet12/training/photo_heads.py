@@ -6,12 +6,12 @@ from scipy.optimize import minimize
 from scipy.special import logsumexp
 
 from detectors import PAIR, PANEL, blocks, color_fields, gallery_input
+from features import encode, unit_rows
 from photos import AFFINE, GLOBAL, VOTE, responses
 from rankings import opponent
-from sift import normalize_components
-from training.dictionaries import jobs
+from sift import CFG, normalize_components
 from training.global_heads import covariance, fold, group, signed, ungroup
-from training.sampling import color_order, pair_visitors
+from training.sampling import color_order
 from training.solvers import multiclass, platt, svm
 from training.store import by_class, slices
 
@@ -295,16 +295,21 @@ def true_margins(weights, x, y, c):
 
 
 def calibrate_pairs(run, order):
-    ids = pair_visitors(run, order, [i for i, _ in jobs(run)])
-    coords = run.work.array(run.split + "/projected.npy")
+    rows = order.visitors
+    encoder = run.cp.arrays(GLOBAL + "global-dictionary.npz")
+    projection = run.cp.arrays(VOTE + "projection.npz")
     dictionary = run.cp.arrays(GLOBAL + "opponent-dictionary.npz")
     basis = run.cp.arrays(PAIR + "opponent-basis.npz")
 
-    def color(blob):
+    def coordinates(blob):
+        v = (
+            unit_rows(encode(blob, CFG, encoder)[None]) @ projection["matrix"]
+            + projection["offset"]
+        )
         x = normalize_components(opponent(blob, dictionary), *LAYOUT)
-        return x @ basis["basis"] + basis["offset"]
+        return gallery_input(v)[0], x @ basis["basis"] + basis["offset"]
 
-    x = (gallery_input(coords[ids]), np.stack(list(run.apply(color, run.rows[ids]))))
+    x = [np.stack(values) for values in zip(*run.apply(coordinates, rows), strict=True)]
     terms = []
     for key, values in zip(("fisher", "opponent"), x, strict=True):
         stats = run.cp.arrays(PAIR + key + "-statistics.npz")
@@ -314,7 +319,7 @@ def calibrate_pairs(run, order):
             true_margins(
                 weights,
                 np.column_stack((z, np.ones(len(z)))).astype(np.float32),
-                run.y[ids],
+                run.labels[rows],
                 len(run.words),
             )
         )
@@ -364,8 +369,8 @@ def color_and_pairs(run, order, held):
     run.cp.save(COLOR + "field-calibration.npz", run.work.arrays("color-calibration.npz"))
     inverse = np.full_like(run.labels, -1)
     inverse[ids] = np.arange(len(ids))
-    fit = inverse[order[:90].ravel()]
-    covariance_rows = inverse[order[90:300].ravel()]
+    fit = inverse[order.visual[:90000]]
+    covariance_rows = inverse[order.visual[90000:]]
     basis = color_basis(opponent_rows(cache, fit, y, save_mean=True))
     run.cp.save(PAIR + "opponent-basis.npz", basis)
     color = opponent_rows(cache, covariance_rows, y, basis=basis)
@@ -374,7 +379,6 @@ def color_and_pairs(run, order, held):
     x = gallery_input(np.column_stack((data["s"], data["n"])))
     pair_model(run.cp, "fisher", x, run.y[run.roles["gallery"]], run.device)
     calibrate_pairs(run, order)
-    cache.remove()
 
 
 def train(run, order, held):
@@ -382,5 +386,6 @@ def train(run, order, held):
     if not run.work.exists(ready):
         color_and_pairs(run, order, held)
         run.work.save(ready, {"completed": True})
+    run.discard(run.split + "/opponent")
     fit_affine(run)
     fit_exemplars(run)

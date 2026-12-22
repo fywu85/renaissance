@@ -291,7 +291,7 @@ def fit_spatial(run, order):
     path = SPATIAL + "aligned-maps.npz"
     if run.cp.exists(path):
         return
-    rows = order[:8].ravel()
+    rows = order.spatial
     x = torch.empty((len(rows), 24, 24, 142), device=run.device, dtype=torch.float32)
     mask = torch.empty(x.shape[:-1], device=run.device, dtype=torch.bool)
     basis = torch.as_tensor(kernel.position_basis(), device=run.device)
@@ -307,7 +307,7 @@ def fit_spatial(run, order):
 def fit_sketch(run, order):
     if run.cp.exists(SKETCH + "final-sketch.npz"):
         return
-    rows = order[:48].T.ravel()
+    rows = order.sketch
     filters, geometry = tree.gabor_bank(run.device), tree.geometry(run.device)
     data = torch.empty((len(rows), tree.CHANNELS, 16, 16), device=run.device)
     support = torch.empty((len(rows), 1, 16, 16), device=run.device)
@@ -350,7 +350,7 @@ def train(run, order):
             lambda a: tree.describe(a, filters, geometry, stats, templates),
         ),
     }
-    rows = order[60:210].ravel()
+    rows = order.readout
     for name, (widths, feature) in readouts.items():
         if run.cp.exists(name):
             continue

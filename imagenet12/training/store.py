@@ -127,6 +127,12 @@ class Run:
             for block in slices(len(rows), step):
                 yield from pool.map(lambda r: func(self.db.training_row(r)), rows[block])
 
+    def discard(self, name):
+        """Finish interrupted cleanup without re-encoding missing shards."""
+        folder = self.cache / name
+        if (folder / "layout.json").is_file():
+            Shards(folder).remove()
+
     def features(self, name, rows, encode, dtype=np.float32, step=128):
         """Resume at a shard boundary. Shards can be read repeatedly without decoding."""
         folder = self.cache / name

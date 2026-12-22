@@ -191,7 +191,7 @@ def train(run):
             persist("full_covariance", fold(w, matrix), b)
             restart.unlink()
             del w
-        cache.remove()
+    run.discard(run.split + "/global")
 
     if not done("opponent"):
         enc = cp.arrays(GLOBAL + "opponent-dictionary.npz")

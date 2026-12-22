@@ -1,5 +1,6 @@
 """Check the training schedule, its public numeric inputs and interrupted runs."""
 
+import hashlib
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
@@ -33,6 +34,7 @@ class TestSchedule(TestCase):
                     "fusion",
                     "ranks",
                     "arbiter",
+                    "extension",
                 },
             )
             for k, n, limit in (
@@ -46,6 +48,7 @@ class TestSchedule(TestCase):
                 ("ranks", 5000, 50000),
                 ("arbiter", 9393, 50000),
                 ("transfer", 3607, 50000),
+                ("extension", 90000, 1281167),
             ):
                 a = f[k]
                 self.assertIn(a.dtype.kind, "iu")
@@ -60,6 +63,14 @@ class TestSchedule(TestCase):
         self.assertEqual(steps["gallery"][0], "dev")
         self.assertEqual(steps["refit-patches"][0], "full")
         self.assertEqual(list(steps)[-1], "freeze")
+
+    def test_order_checks_indices_in_sequence(self):
+        digest = hashlib.sha256(np.arange(8, dtype="<i4").tobytes()).hexdigest()
+        with patch.dict(train.ORDERS, test=digest):
+            groups = np.split(np.arange(8, dtype=">i8"), 2)
+            train.check_order("test", groups)
+            with self.assertRaises(ValueError):
+                train.check_order("test", groups[::-1])
 
     def test_interrupt_and_resume(self):
         calls = []

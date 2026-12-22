@@ -350,15 +350,23 @@ def conditioned_color(rows, run, route):
 
 
 def fit_local(run, order):
-    rows = order[:5].ravel()
     route_key = PANEL + "binding/routing.npz"
     dictionary_key = PANEL + "gaussians/dictionary.npz"
     color_key = PANEL + "binding/conditional-color.npz"
     pair_key = PANEL + "pairs/word-centers.npz"
     if all(run.cp.exists(k) for k in (route_key, dictionary_key, color_key, pair_key)):
         return
-    data = sample(run, jobs(run, rows), 200, dense)
-    route = two_channel(data, folder=run.work.path / run.split / "split", both=False)
+    if run.split == "dev":
+        # All three early specialists inherited the original 5,000-photo
+        # global sample, including its within-image patch choices.
+        plan = list(jobs(run))
+        rows = [row for row, _ in plan]
+        data = sample(run, plan, 200, dense)
+        route = run.cp.arrays(GLOBAL + "global-dictionary.npz")
+    else:
+        rows = order.fisher[:5000]
+        data = sample(run, jobs(run, rows), 200, dense)
+        route = two_channel(data, folder=run.work.path / run.split / "split", both=False)
     run.cp.save(
         route_key, {k: v for k, v in route.items() if k.endswith(("_center", "_projection"))}
     )
@@ -386,7 +394,7 @@ def fit_scattering(run, order):
     key = PANEL + "scatter/dictionary.npz"
     if run.cp.exists(key):
         return
-    rows = order[:90].ravel()
+    rows = order.visual[:90000]
     y = run.labels[rows]
     rng = np.random.default_rng(22420337)
     selected = np.sort(

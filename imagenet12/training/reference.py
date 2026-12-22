@@ -98,6 +98,8 @@ def class_kernel(prototypes):
 def build(run, groups, remaining):
     """Encode each development photo once for all forty maps and the common scatter."""
     if run.model.exists(DIRECTIONS):
+        for i in range(40):
+            run.discard(f"references/{i:02d}")
         return
     batches, counts = projection_groups(groups, remaining, run.labels)
     state = tensor_state(run.model)
@@ -147,6 +149,9 @@ def query_columns(run, rows, patch_logits, name):
     """Multiply each map once, then reduce its responses for each held photograph."""
     file = run.work.path / (name + "-gallery.npy")
     if file.exists():
+        for i in range(40):
+            (run.work.path / f"{name}-responses/{i:02d}.npy").unlink(missing_ok=True)
+        run.discard(name + "-queries")
         return np.load(file, mmap_mode="r")
     bank = Gallery(run.model)
     state = tensor_state(run.model)
