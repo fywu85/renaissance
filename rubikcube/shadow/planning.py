@@ -3,7 +3,7 @@
 import logging
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
-from itertools import groupby
+from itertools import groupby, pairwise
 from os import cpu_count
 from threading import Lock
 
@@ -173,7 +173,7 @@ def _short_pinky_solution(board):
     for depth in range(6):
         matches = [head + finishes[state] for state, head in layer.items() if state in finishes]
         if matches:
-            path = min(matches, key=lambda p: (len(p), sum(a != b for a, b in zip(p, p[1:])), p))
+            path = min(matches, key=lambda p: (len(p), sum(a != b for a, b in pairwise(p)), p))
             # A shortest directed path has at most three consecutive turns of one face.
             suffix = ("'", "2", "")
             return tuple(FACES[face] + suffix[sum(1 for _ in run) - 1] for face, run in groupby(path))
@@ -202,9 +202,9 @@ def pinky_two_phase_plan(board):
 
     def workload(moves):
         strokes = pinky_quarters(moves)
-        changes = sum(a != b for a, b in zip(strokes, strokes[1:]))
+        changes = sum(a != b for a, b in pairwise(strokes))
         quarters = sum(1 + token.endswith("2") for token in moves)
-        opposite = sum(_OPPOSITE[a[0]] == b[0] for a, b in zip(strokes, strokes[1:]))
+        opposite = sum(_OPPOSITE[a[0]] == b[0] for a, b in pairwise(strokes))
         return len(strokes), changes, quarters, opposite
 
     limit = workload(chosen)

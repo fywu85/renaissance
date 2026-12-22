@@ -86,14 +86,14 @@ class PinchMotion:
         )
 
     def metrics(self):
-        return dict(
-            pinky_arc_deg=float(np.degrees(self.recent_contact_arc)),
-            pinky_same_step_deg=float(np.degrees(self.same_step_arc)),
-            isolated=bool(self.isolated),
-            core_rotation_deg=float(np.rad2deg(_angle(self.core_trace))),
-            core_travel_mm=1000.0 * self.travel,
-            off_layer_rotation_deg=float(np.rad2deg(_angle(self.other_trace))),
-        )
+        return {
+            "pinky_arc_deg": float(np.degrees(self.recent_contact_arc)),
+            "pinky_same_step_deg": float(np.degrees(self.same_step_arc)),
+            "isolated": bool(self.isolated),
+            "core_rotation_deg": float(np.rad2deg(_angle(self.core_trace))),
+            "core_travel_mm": 1000.0 * self.travel,
+            "off_layer_rotation_deg": float(np.rad2deg(_angle(self.other_trace))),
+        }
 
 
 class SupportedBoard:
@@ -271,6 +271,7 @@ def pinky_on_layer(scene, data, moving):
 class Stroke:
     final: mujoco.MjData
     target: str
+    held_s: float
 
 
 def forecast_stroke(model, world, board, move, targets):
@@ -320,4 +321,4 @@ def forecast_stroke(model, world, board, move, targets):
         return None
     if not extract_cube_state(scene, trial, board, SEATED_ANGLE).confirms(target):
         return None
-    return Stroke(trial, target)
+    return Stroke(trial, target, seconds)

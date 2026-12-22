@@ -47,7 +47,9 @@ class TurnAudit:
         """Euler exposes contacts at the beginning of each 2 ms interval."""
         self.samples += 1
         phase = "transfer" if self.motion is None else "stroke"
-        self.max_overlap_mm[phase] = max(self.max_overlap_mm[phase], self.scene.hand_cube_overlap_mm(data))
+        self.max_overlap_mm[phase] = max(
+            self.max_overlap_mm[phase], self.scene.hand_cube_overlap_mm(data)
+        )
         if self.motion is None:
             self.require(
                 self.guard.holds(data), "lost hand support or disturbed a layer during transfer"
@@ -110,9 +112,9 @@ def terminal_hold(model, data, move):
         model.integrate(data, contact_sample=check)
     check(data)  # Euler's last integrated endpoint
     hand, side, error = np.asarray(loads).T
-    return dict(
-        samples=len(loads),
-        min_hand_n=float(hand.min()),
-        min_side_n=float(side.min()),
-        max_layer_error_deg=float(error.max()),
-    )
+    return {
+        "samples": len(loads),
+        "min_hand_n": float(hand.min()),
+        "min_side_n": float(side.min()),
+        "max_layer_error_deg": float(error.max()),
+    }

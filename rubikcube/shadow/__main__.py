@@ -12,12 +12,19 @@ import numpy as np
 from .audit import TurnAudit, terminal_hold
 from .cube import SOLVED_STR, extract_cube_state
 from .physics import ForwardModel, snapshot
-from .planning import apply_logical_moves, pinky_quarters, pinky_two_phase_plan, prefer_forward_pivots
+from .planning import (
+    apply_logical_moves,
+    pinky_quarters,
+    pinky_two_phase_plan,
+    prefer_forward_pivots,
+)
 from .release import BOARD, release
 from .scene import build_scene
 from .sensors import SEATED_ANGLE, OracleAngleSensor, observe
 
 MAX_COMMANDS = 30000
+# Computed from the original demo recording, independently of the port.
+DEMO_SHA256 = "bc6fcde5abcf2bf42b608b75041af65eb7941747e47099c745b1c7601d0f5048"
 
 
 def validate_actions(actions, starts, strokes):
@@ -66,7 +73,7 @@ def run(output: Path, *, verify: bool, strokes: int | None):
         events = dict(zip(starts, moves[:count], strict=True))
         budget = len(actions)
     else:
-        from .control import ShadowPolicy
+        from .linked import LinkedOpeningPolicy
 
         output.mkdir(parents=True, exist_ok=False)
         actions, starts = [], []
@@ -77,8 +84,9 @@ def run(output: Path, *, verify: bool, strokes: int | None):
     data = release(model)
     audit = TurnAudit(scene, data, BOARD, moves)
     if not verify:
-        policy = ShadowPolicy(scene, model.physics, moves)
+        policy = LinkedOpeningPolicy(scene, model.physics, moves)
         sensor = OracleAngleSensor(scene)
+        action = model.action(data.ctrl[scene.actuators])
     state = extract_cube_state(scene, data, BOARD, SEATED_ANGLE)
     checkpoints = []
 
@@ -101,7 +109,9 @@ def run(output: Path, *, verify: bool, strokes: int | None):
             action, reach = actions[tick], events.get(tick)
         else:
             reading = sensor.reading(data, state.facelet_str, state.is_aligned and not state.is_mid_turn)
-            action = policy.act(observe(scene, data), reading)
+            obs = observe(scene, data)
+            obs["prev_action"] = action
+            action = policy.act(obs, reading)
             if policy.failure:
                 raise RuntimeError(f"command {tick} in {policy.phase}: {policy.failure}")
             reach = policy.reach
@@ -137,24 +147,32 @@ def run(output: Path, *, verify: bool, strokes: int | None):
     full = count == len(moves)
     if not state.confirms(apply_logical_moves(BOARD, moves[:count])):
         raise RuntimeError("wrong final facelets")
-    report = dict(
-        mode=mode,
-        mujoco=mujoco.__version__,
-        initial_facelets=BOARD,
-        plan=" ".join(plan),
-        solved=full,
-        facelets=state.facelet_str,
-        commands=end,
-        simulated_s=end * model.physics.control_dt,
-        checkpoints=len(checkpoints),
-        native_samples=audit.samples,
-        opposed_samples=audit.active_samples,
-        max_hand_cube_overlap_mm=audit.max_overlap_mm,
-        commands_sha256=sha256(actions.astype("<f4", copy=False)).hexdigest(),
-        turns=audit.turns,
-    )
+    # Bind each reach and every sampled physical state to the motor sequence.
+    digest = sha256(actions.astype("<f4", copy=False))
+    commands_sha256 = digest.hexdigest()
+    digest.update(starts.astype("<i8", copy=False))
+    digest.update(bytes.fromhex("".join(checkpoints)))
+    report = {
+        "mode": mode,
+        "mujoco": mujoco.__version__,
+        "initial_facelets": BOARD,
+        "plan": " ".join(plan),
+        "solved": full,
+        "facelets": state.facelet_str,
+        "commands": end,
+        "simulated_s": end * model.physics.control_dt,
+        "checkpoints": len(checkpoints),
+        "native_samples": audit.samples,
+        "opposed_samples": audit.active_samples,
+        "max_hand_cube_overlap_mm": audit.max_overlap_mm,
+        "commands_sha256": commands_sha256,
+        "turns": audit.turns,
+    }
     if full:
         report["terminal_hold"] = terminal_hold(model, data, moves[-1])
+        report["recording_sha256"] = digest.hexdigest()
+        report["matches_demo"] = digest.hexdigest() == DEMO_SHA256
+        print("Exact demo match" if report["matches_demo"] else "Trajectory differs from the demo")
     report["wall_s"] = perf_counter() - started
     if not verify:
         np.savez_compressed(archive, actions=actions, starts=starts, checkpoints=checkpoints)
