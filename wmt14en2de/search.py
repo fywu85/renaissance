@@ -210,9 +210,28 @@ def compact(obj):
     return json.dumps(obj, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n"
 
 
+def anchors(path, size, split):
+    if path is None:
+        return [None] * size
+    if path.name.endswith(".jsonl.gz"):
+        if split == "custom":
+            raise ValueError("Supply one draft translation per line for new text")
+        # Recorded menus interned the earlier translation before counting any votes.
+        with gzip.open(path, "rt", encoding="utf-8") as stream:
+            items = [json.loads(row)[0] for row in stream]
+    else:
+        items = segments(path.read_bytes())
+    if len(items) != size or any(
+        not isinstance(v, str) or not v.strip() or "\n" in v or "\r" in v for v in items
+    ):
+        raise ValueError("Expected one earlier translation per input")
+    return items
+
+
 def export(a, raw):
     # Keep only ranked translations and their mass. Discard native derivations after each block.
     files = []
+    baseline = anchors(a.anchor, len(segments(raw)), a.split)
     a.output.mkdir(parents=True, exist_ok=False)
     families = [a.family] if a.family else list(SEARCH)
     with TemporaryDirectory(dir=a.output) as tmp:
@@ -226,9 +245,8 @@ def export(a, raw):
         paths = a.output / "printed.jsonl.gz"
         masses = a.output / "mass.jsonl.gz"
         counts = np.zeros(len(families), np.int64)
-        anchors = segments(a.anchor.read_bytes()) if a.anchor else [None] * len(segments(raw))
         with gzip.open(paths, "wt", encoding="utf-8") as out, gzip.open(masses, "wt") as posterior:
-            for _, anchor, *lines in zip(segments(raw), anchors, *files, strict=True):
+            for _, anchor, *lines in zip(segments(raw), baseline, *files, strict=True):
                 texts, prob = zip(*(json.loads(v) for v in lines))
                 out.write(compact([anchor if anchor is not None else texts[0][0], texts]))
                 posterior.write(compact(prob))

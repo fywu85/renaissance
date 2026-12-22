@@ -11,7 +11,7 @@ import numpy as np
 from compare_search import compare
 from decoder.classes import category, class_ids
 from decoder.factored import coordinates, ordered, pool
-from search import configuration, escape, restore, surface
+from search import anchors, configuration, escape, restore, surface
 from train_search import mirror_links
 from fit_mert import TUNING, start
 from search import parse_weights, replace_weights
@@ -49,6 +49,18 @@ class NativeSearch(unittest.TestCase):
         self.assertEqual(
             class_ids({b"x": b"n", b"y": b"n"}, {b"x": 2, b"y": 1}, b"D"), {b"x": b"D1", b"y": b"D0"}
         )
+
+    def test_interning_anchor(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "printed.jsonl.gz"
+            with gzip.open(path, "wt") as out:
+                out.write(json.dumps(["earlier", [["new"]] * 5]) + "\n")
+            self.assertEqual(anchors(None, 1, "custom"), [None])
+            self.assertEqual(anchors(path, 1, "fit"), ["earlier"])
+            with self.assertRaises(ValueError):
+                anchors(path, 1, "custom")
+            with self.assertRaises(ValueError):
+                anchors(path, 2, "fit")
 
     def test_rank_check_distinguishes_order_and_mass(self):
         def store(path, order, weights, recorded):
