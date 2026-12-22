@@ -49,9 +49,7 @@ SETTINGS = {R + k + "/model.json" for k in ("prototype-fusion", "full-directions
 
 def inventory(cp):
     # Membership is fixed by the signed-off source manifest digest in weights.py.
-    return sorted(
-        ({k for k in cp.files if k.endswith((".npy", ".npz"))} - OMIT) | SETTINGS
-    )
+    return sorted(({k for k in cp.files if k.endswith((".npy", ".npz"))} - OMIT) | SETTINGS)
 
 
 def canonical(data):
@@ -154,8 +152,9 @@ def main():
     )
     p = sub.add_parser("check")
     p.add_argument("source", type=Path)
+    p.add_argument("--manifest-sha256", help="Digest printed by train.py for a local fit")
     args = parser.parse_args()
-    cp = Weights(args.source)
+    cp = Weights(args.source, expected=getattr(args, "manifest_sha256", None))
     if args.action == "check":
         verify(cp)
     else:
