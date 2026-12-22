@@ -7,7 +7,7 @@ import numpy as np
 
 from training.store import by_class, sha
 
-SCHEDULE = "2f5d298130a680e4e6e4f761f85af6f9cdb279e0dc1234c6fc6d209db8e5771f"
+SCHEDULE = "40d477d2aee8563cac5fddfc6a37009aefbd471de3162165fa9530cd696f7f46"
 
 
 def training_roles(parts, labels):
@@ -183,4 +183,37 @@ def specialists(run, color, prefix, ranks, dictionary_rows):
         pool[index[:, :48].ravel()],
         extra[~structural],
         ranks,
+    )
+
+
+PREFIX_SHARDS = 2511
+
+
+def prefix_rows(run, dictionary_rows):
+    """Calibration positions outside the first SVM prefix, in cache order."""
+    order = np.random.default_rng([2012, 0]).permutation((len(run.rows) + 127) // 128)
+    candidates = (order[PREFIX_SHARDS:, None] * 128 + np.arange(128)).ravel()
+    candidates = candidates[candidates < len(run.rows)]
+    candidates = candidates[~np.isin(run.rows[candidates], dictionary_rows)]
+    groups = by_class(run.y[candidates])
+    selected = np.sort(np.concatenate([candidates[g[:50]] for g in groups]))
+    if len(selected) != 50000:
+        raise ValueError("Too few out-of-prefix training margins")
+    path = Path(__file__).with_suffix(".npz")
+    if sha(path) != SCHEDULE:
+        raise ValueError("Changed training schedule")
+    keep = np.ones(len(selected), bool)
+    with np.load(path, allow_pickle=False) as f:
+        keep[f[run.split + "_duplicates"]] = False
+    return selected, keep, order[:128]
+
+
+def paired_anchors(run):
+    """Positions of eight development photos per synset shared with the full fit."""
+    rows = run.parts["dev"]
+    return np.concatenate(
+        [
+            np.random.default_rng([202611225, c]).permutation(g)[:8]
+            for c, g in enumerate(by_class(run.labels[rows]))
+        ]
     )

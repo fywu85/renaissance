@@ -35,6 +35,8 @@ class TestSchedule(TestCase):
                     "ranks",
                     "arbiter",
                     "extension",
+                    "dev_duplicates",
+                    "full_duplicates",
                 },
             )
             for k, n, limit in (
@@ -49,6 +51,8 @@ class TestSchedule(TestCase):
                 ("arbiter", 9393, 50000),
                 ("transfer", 3607, 50000),
                 ("extension", 90000, 1281167),
+                ("dev_duplicates", 144, 50000),
+                ("full_duplicates", 139, 50000),
             ):
                 a = f[k]
                 self.assertIn(a.dtype.kind, "iu")

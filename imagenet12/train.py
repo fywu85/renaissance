@@ -105,10 +105,13 @@ def freeze(run):
     print("Local manifest SHA-256", digest, flush=True)
 
 
-# SHA-256 of concatenated absolute training indices in order, as little-endian int32.
+# SHA-256 of concatenated training indices in order, as little-endian int32.
 ORDERS = {
     "dev": "05306f3912bc6f9669a51271cc09d93f4a341cac497286b6f29cad595a67e6d5",
     "full": "cb8964488df7ba7e6ac43ab660027dcba2e1adc5bdac27ec085097464b81e490",
+    "dev-prefix": "577c2e77fc3de67a225bb686a6b51a83d62545065962bad82821992a6bc9b352",
+    "full-prefix": "a0e6f3feda4f594a6325cc9a2758bab32a481f6393e7f7242d7f21e2012ddcd0",
+    "anchors": "88ec4f6e60528abce7c1af4ed4a994a864791e769d502903d5c3441c5d8970ca",
     "projections": "8e26d53d8a956c10dbfaa13db42f914251e14b7d409b30537626d0643a375f84",
 }
 
@@ -127,6 +130,7 @@ class Plan(NamedTuple):
     remaining: np.ndarray
     held: dict
     orders: dict
+    margins: dict
 
 
 def populations(run):
@@ -134,6 +138,7 @@ def populations(run):
     prefix, groups, remaining, held = sampling.training_roles(run.parts, run.labels)
     batches, counts = sampling.projection_groups(groups, remaining, run.labels)
     check_order("projections", batches)
+    check_order("anchors", [sampling.paired_anchors(run)])
     expected = np.bincount(run.labels[run.parts["dev"]])
     np.testing.assert_array_equal(
         np.bincount(np.concatenate(batches), minlength=len(run.labels)),
@@ -146,12 +151,14 @@ def populations(run):
         or np.intersect1d(upstream, held["transfer"]).size
     ):
         raise ValueError("Bad calibration partition")
-    orders = {}
+    orders, margins = {}, {}
     for split in ("dev", "full"):
         run.phase(split)
         color = sampling.color_order(run)
         np.testing.assert_array_equal(np.bincount(run.labels[color[:90000]]), np.full(1000, 90))
         fit = [i for i, _ in dictionaries.jobs(run)]
+        margins[split] = sampling.prefix_rows(run, fit)
+        check_order(split + "-prefix", [margins[split][0]])
         rows = sampling.specialists(run, color, prefix, held["ranks"], fit)
         check_order(split, rows)
         orders[split] = rows
@@ -202,7 +209,7 @@ def populations(run):
         ):
             raise ValueError("Invalid training descriptors")
     print("Checked dense descriptors and patch pairs on three training photos", flush=True)
-    return Plan(prefix, groups, remaining, held, orders)
+    return Plan(prefix, groups, remaining, held, orders, margins)
 
 
 def stages():
@@ -215,7 +222,7 @@ def stages():
 
     visual = {
         "dictionary": lambda r, p: dictionaries.fit_global(r),
-        "global": lambda r, p: global_heads.train(r),
+        "global": lambda r, p: global_heads.train(r, p.margins[r.split]),
         "photos": lambda r, p: photo_heads.train(r, p.orders[r.split], p.held),
         "vocabulary": vocabulary,
         "textures": lambda r, p: texture_heads.train(r, p.orders[r.split]),

@@ -23,9 +23,10 @@ for a fresh fit.
   samples, specialist training groups, pair calibration rows, both sets of
   profile folds and the groups below were checked against retained records.
 * This version consolidates several development fits. It omits the original
-  searches and separate score-alignment studies. Class-score discriminants,
-  rank mixing, sigmoid calibration and patch fusion use the fixed fits
-  below. The earlier selection involved several fits and transfers.
+  searches and uses the fixed settings below. In particular, it learns
+  the rank prior on the remaining arbiter examples from template ranks.
+  The historical fit used combined profile ranks on a separate 8,000-row
+  training list that overlapped the transfer group.
 * Numerical differences include accumulation order, a streamed CPU or tensor
   implementation of the solvers, and a fresh optimizer history when resuming
   a patch readout. The trainer stores just the selected fields of several
@@ -50,8 +51,9 @@ selects 3,000 for the colour dictionary. `color_prefix` fixes the first
 development rows follow in their original order and `color_tail` appends
 the held split for the final fit. `extension` indexes the full permutation.
 It preserves the 90,000 extra photos for two enlarged SVMs, including the
-result of the original duplicate exclusion. Other vectors index the held
-split. They contain no pixels, names, class labels or predictions. Inference
+result of the original duplicate exclusion. The two `*_duplicates`
+vectors flag positions in the first-pass calibration samples described
+below. The other vectors index the held split. They contain no pixels, names, class labels or predictions. Inference
 has no dependency on this file.
 
 After excluding 443 exact content matches, the development fit uses the
@@ -61,7 +63,7 @@ full visual refit.
 
 | Group | Photos | Use |
 | --- | ---: | --- |
-| `ranks` | 5,000 | Pair temperatures, sigmoids, discriminant and whole/center rank fusion |
+| `ranks` | 5,000 | Pair temperatures, two-view sigmoid fits and whole/center rank fusion |
 | `profiles` | 5,000 | Class profiles and cross-fitted template coefficients |
 | `fusion` | 8,000 | Shortlist score coefficients |
 | `arbiter` | 9,393 | Winner changes and the rank distribution |
@@ -94,11 +96,19 @@ the order of all specialist samples and projection groups before fitting.
    SVMs with C = 1 and a regularized unit bias feature. The [dual solver](native/dual.c)
    updates the scores inside each block of 128. It shuffles blocks and
    their rows per pass, using seed 2012 or 730637 for opponent features.
-   Save the raw global classifiers after two and six passes. Other SVMs
-   use two passes. These are fixed compute budgets. Within-word variants
-   normalize the first and second gradients jointly. Covariance variants
-   whiten them with 25% shrinkage and preserve total energy. The transform
-   is folded into the weights.
+   The first global classifier has two passes and the second has six.
+   Other SVMs use two passes. These are fixed compute budgets.
+   [Margin calibration](training/alignment.py) fits smoothed sigmoids after
+   the first 2,511 blocks, using 50 more photos per class outside both
+   the prefix and the dictionary. After excluding exact content matches,
+   a class discriminant uses 49,856 of these in development and 49,861
+   in the full fit, shrinking the covariance halfway toward its diagonal.
+   Scores on the first 128 blocks align each later SVM to the early one.
+   The within-word SVMs normalize the first and second gradients jointly.
+   Covariance variants whiten them with 25% shrinkage and preserve total
+   energy. The transform is folded into the weights. Shared anchor images
+   (eight per class, seed 202611225) align the normalized and covariance
+   classifiers across the two phases using the original and reflected views.
 2. **Photo retrieval.** Project the global vector with 4,000 landmarks,
    retain 512 centered Nyström components and learn a 128-dimensional
    discriminant projection on 90,000 training photos. Concatenate it with

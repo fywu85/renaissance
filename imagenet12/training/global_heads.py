@@ -7,7 +7,8 @@ from features import encode, unit_rows
 from photos import GLOBAL, VOTE
 from rankings import opponent
 from sift import CFG, normalize_components
-from training.sampling import color_order
+from training import alignment
+from training.sampling import PREFIX_SHARDS, color_order
 from training.solvers import svm
 from training.store import slices
 
@@ -138,8 +139,9 @@ def project_photos(run, data):
     run.cp.save(key, dict(s=gallery[:, :128], n=gallery[:, 128:]))
 
 
-def train(run):
+def train(run, margins):
     cp = run.cp
+    key = run.split + "/early-margins.npz"
 
     def persist(name, w, b):
         cp.save(GLOBAL + name + ".npy", w)
@@ -163,8 +165,12 @@ def train(run):
         return w, b, restart
 
     def snapshot(epoch, w, b):
-        if epoch == 2:
-            persist("earlier_global", w, b)
+        if epoch == 0:
+            run.work.save(key, alignment.prefix_model(cache, run.y, margins, w, b))
+        elif epoch == 2:
+            persist(
+                "earlier_global", *alignment.fold(cache, margins[2], w, b, run.work.arrays(key))
+            )
 
     keys = ("earlier_global", "later_global", "normalized_global", "full_covariance")
     if not all(map(done, keys)) or not cp.exists(VOTE + "gallery.npz"):
@@ -172,8 +178,10 @@ def train(run):
         cache = run.features(run.split + "/global", run.rows, lambda blob: encode(blob, CFG, enc))
         project_photos(run, cache)
         if not done("later_global"):
-            w, b, restart = solve(cache, "global", epochs=6, snapshot=snapshot)
-            persist("later_global", w, b)
+            w, b, restart = solve(
+                cache, "global", epochs=6, snapshot=snapshot, prefix=PREFIX_SHARDS
+            )
+            persist("later_global", *alignment.fold(cache, margins[2], w, b, run.work.arrays(key)))
             restart.unlink()
             del w
         if not done("normalized_global"):
@@ -205,4 +213,8 @@ def train(run):
     prior = run.work.arrays("global-calibration.npz") if run.split == "full" else {}
     for k in (*keys, "opponent"):
         prior[k + "_bias"] = run.work.array(f"{run.split}/{k}-bias.npy")
+    prefix = run.work.arrays(key)
+    for name in ("discriminant_w", "discriminant_b"):
+        prior[name] = prefix[name]
+    alignment.transfer_views(run, prior)
     cp.save(GLOBAL + "small.npz", prior)
