@@ -49,6 +49,7 @@ def build(archive):
                 "-I",
                 src,
                 ROOT / "native/dense.c",
+                ROOT / "native/dual.c",
                 ROOT / "native/keypoint_sift.c",
                 ROOT / "native/batched_fisher.c",
                 ROOT / "native/component_normalization.c",

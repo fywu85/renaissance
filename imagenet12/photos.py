@@ -8,7 +8,7 @@ import torch
 from PIL import Image
 
 from features import encode, unit_rows
-from population import reference_rows
+from population import class_ids, reference_rows
 from sift import CFG, dsift
 
 VOTE = "artifacts/classical-studies/official-direct-photo-vote/"
@@ -149,7 +149,11 @@ class Photos:
         raw = cp.arrays(VOTE + "gallery.npz")
         self.s, self.n = (unit(raw[k]) for k in ("s", "n"))
         self.bank = tuple(l2(torch.as_tensor(raw[k], dtype=torch.double)) for k in ("s", "n"))
-        self.rows, labels = reference_rows(db.rows)
+        if hasattr(cp, "reference_indices"):
+            self.rows = cp.reference_indices
+            labels = class_ids(db.rows, self.rows)
+        else:
+            self.rows, labels = reference_rows(db.rows)
         if "labels" in raw and not np.array_equal(labels, raw["labels"]):
             raise ValueError("Gallery row order differs from training order")
         self.groups = np.split(np.argsort(labels, kind="stable"), np.bincount(labels).cumsum()[:-1])
@@ -158,8 +162,7 @@ class Photos:
         if (
             len(self.groups) != 1000
             or self.s.shape != self.n.shape
-            or self.s.shape != (1069167, 128)
-            or len(self.rows) != len(self.s)
+            or self.s.shape != (len(self.rows), 128)
         ):
             raise ValueError("Inconsistent photo gallery")
 

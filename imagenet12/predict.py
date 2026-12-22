@@ -46,7 +46,7 @@ def batches(items, size):
 
 def run(args):
     start = time.monotonic()
-    weights = Weights(args.weights)
+    weights = Weights(args.weights, expected=args.manifest_sha256)
     head = Calibration(weights, args.refit)
     output = args.output.open("x", encoding="utf8") if args.output else nullcontext(sys.stdout)
     with (
@@ -73,6 +73,7 @@ def run(args):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--manifest-sha256", help="Digest printed by train.py for a local fit")
     p.add_argument("--weights", required=True, type=Path)
     p.add_argument("--archives", required=True, type=Path)
     p.add_argument("--index", required=True, type=Path)

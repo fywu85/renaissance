@@ -47,7 +47,8 @@ def blocks(cp, folder, n, digits):
 
 class Detectors:
     def __init__(self, cp):
-        self.directions = blocks(cp, PANEL + "exemplar/directions/", 1069167, 7)
+        n = len(cp.reference_indices) if hasattr(cp, "reference_indices") else 1069167
+        self.directions = blocks(cp, PANEL + "exemplar/directions/", n, 7)
         self.basis = cp.arrays(PAIR + "opponent-basis.npz")
         self.stats = []
         self.weights = []

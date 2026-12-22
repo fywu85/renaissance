@@ -1,0 +1,98 @@
+"""Recreate the order of the training experiments without distributing a filename list."""
+
+from pathlib import Path
+
+import numpy as np
+
+from training.store import by_class, sha
+
+SCHEDULE = "f0cc34b62b38f98993e4775fe2d1f292578183903bf8eb0a3d8db3d488eae240"
+
+
+def training_roles(parts, labels):
+    """Positions in two seeded training permutations, independent of storage layout."""
+    path = Path(__file__).with_suffix(".npz")
+    if sha(path) != SCHEDULE:
+        raise ValueError("Changed training schedule")
+    dev, held = parts["dev"], parts["holdout"]
+    with np.load(path, allow_pickle=False) as f:
+        prefix = dev[f["prefix"]]
+        transfer = held[f["transfer"]]
+        available = np.delete(held, np.r_[f["transfer"], f["exclude"]])
+    groups = by_class(labels[prefix])
+    if len(np.unique(prefix)) != 180000 or any(len(g) != 180 for g in groups):
+        raise ValueError("Invalid metric training population")
+    prefix_by_class = prefix[np.stack(groups)]
+    remaining = dev[~np.isin(dev, prefix)]
+    clean = [available[g] for g in by_class(labels[available])]
+
+    def take(start, end):
+        return np.concatenate([rows[start:end] for rows in clean])
+
+    result = {
+        "profiles": take(0, 5),
+        "fusion": take(5, 13),
+        "patch": take(16, 24),
+        "ranks": np.concatenate([np.r_[v[13:16], v[24:29]] for v in clean]),
+        "transfer": transfer,
+    }
+    combined = np.concatenate(list(result.values()))
+    if (
+        len(np.unique(combined)) != 32607
+        or len(available) != 45950
+        or len(np.intersect1d(combined, dev))
+        or len(np.unique(labels[transfer])) != 1000
+    ):
+        raise ValueError("Overlapping or incomplete training folds")
+    return prefix, prefix_by_class, remaining, result
+
+
+def projection_groups(prefix, remaining, labels):
+    """Twenty balanced sets and twenty cyclically balanced sets of leftover rows."""
+    starts = (0, 32, 96, 128, 64)
+    batches = [prefix[:, s : s + 32].ravel() for s in starts]
+    groups = by_class(labels[remaining])
+    parts = [[] for _ in range(15)]
+    extra = [[] for _ in range(20)]
+    counts = np.empty((20, len(prefix)), dtype=np.int32)
+    for c, group in enumerate(groups):
+        rest = remaining[group]
+        permutation = np.random.default_rng([20131112, c]).permutation(len(rest))
+        for j, block in enumerate(parts):
+            block.append(rest[permutation[32 * j : 32 * (j + 1)]])
+        # Preserve the input order of every unused item before the second shuffle.
+        candidates = np.r_[prefix[c, 160:], np.delete(rest, permutation[:480])]
+        order = np.random.default_rng([20131118, 1, c]).permutation(len(candidates))
+        for j, block in enumerate(extra):
+            take = order[(j - c) % 20 :: 20]
+            block.append(candidates[take])
+            counts[j, c] = len(take)
+    batches.extend(np.concatenate(b) for b in parts + extra)
+    if (
+        len(np.unique(np.concatenate(batches))) != prefix.size + len(remaining)
+        or counts.min() < 1
+        or counts.max() > 32
+    ):
+        raise ValueError("Incorrect reference allocation")
+    return batches, counts
+
+
+def opponent_sample(parts):
+    path = Path(__file__).with_suffix(".npz")
+    if sha(path) != SCHEDULE:
+        raise ValueError("Changed training schedule")
+    with np.load(path) as f:
+        return parts["dev"][f["opponent"]]
+
+
+def specialists(run):
+    """Return the ordered 300 rows per class for the smaller training problems."""
+    import hashlib
+
+    def key(i):
+        c = run.labels[i]
+        w = run.words[c]
+        number = run.db.rows["train_ids"][i]
+        return hashlib.sha256(f"22706849 train/{w}/{w}_{number}.JPEG".encode()).digest()
+
+    return np.asarray([sorted(run.rows[g], key=key)[:300] for g in run.groups], dtype=np.int32).T

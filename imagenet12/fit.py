@@ -128,6 +128,7 @@ def fit(raw, y, kernel):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--manifest-sha256", help="Digest printed by train.py for a local fit")
     p.add_argument("--weights", required=True, type=Path)
     p.add_argument("--patch", required=True, type=Path)
     p.add_argument("--gallery", required=True, type=Path)
@@ -137,7 +138,7 @@ def main():
     a = p.parse_args()
     if a.output and a.output.exists():
         p.error("Use a new output file")
-    weights = Weights(a.weights)
+    weights = Weights(a.weights, expected=a.manifest_sha256)
     params = weights.json("results/classical-studies/prototype-fusion/model.json")["support"]
     reference = Calibration(weights)
     raw, labels, words = measurements(params, a.patch, a.gallery, a.proposals, a.multiview)
