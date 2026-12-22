@@ -159,8 +159,6 @@ def groups(path, own, common, earlier=False, select=None):
 
 
 def materialize(folder, step, weights, base, sparse):
-    if step == "transfer":
-        return base
     dense = "\n".join(name + "= " + " ".join(map(str, weights[name])) for name in DENSE)
     features = folder / (step + ".sparse")
     features.write_text("".join(f"{k} {v[0]}\n" for k, v in weights.items() if k not in DENSE))
