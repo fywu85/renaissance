@@ -6,7 +6,7 @@ import numpy as np
 import torch
 from scipy.linalg import cho_factor, cho_solve
 from scipy.optimize import minimize
-from scipy.special import expit, logsumexp
+from scipy.special import expit, logit, logsumexp
 
 from sift import library
 from training.store import save, slices
@@ -22,6 +22,7 @@ def svm(
     device="cpu",
     state=None,
     snapshot=None,
+    prefix=None,
     seed=2012,
     batch=128,
 ):
@@ -45,7 +46,7 @@ def svm(
     lib = library()
     for epoch in range(start, epochs):
         rng = np.random.default_rng([seed, epoch])
-        for k in rng.permutation(len(data.blocks)):
+        for position, k in enumerate(rng.permutation(len(data.blocks)), 1):
             sl = data.blocks[k]
             table = transform(data.read(sl))
             order = rng.permutation(len(table))
@@ -64,6 +65,8 @@ def svm(
                 delta = torch.as_tensor(change, device=device)
                 w.addmm_(x.T, delta)
                 b.add_(delta.sum(0))
+            if epoch == 0 and position == prefix and snapshot is not None:
+                snapshot(0, w.cpu().numpy(), b.cpu().numpy())
         if not torch.isfinite(w).all() or not torch.isfinite(b).all():
             raise ArithmeticError("Nonfinite SVM weights")
         weights, bias = w.cpu().numpy(), b.cpu().numpy()
@@ -142,34 +145,52 @@ def multiclass(x, y, offset=None, valid=None, penalty=1.0, iterations=250, stand
 
 
 def platt(scores, y):
-    """Independent sigmoid fits using smoothed binary targets."""
-    n, c = scores.shape
-    ix = np.arange(n)
-    count = np.bincount(y, minlength=c)
-    truth = np.broadcast_to(1 / (n - count + 2), (n, c)).copy()
-    truth[ix, y] = (count[y] + 1) / (count[y] + 2)
-    mean = scores.mean(0, dtype=np.float64)
-    sd = scores.std(0, dtype=np.float64).clip(min=1e-7)
-    x = (scores - mean) / sd
+    """Damped Newton fits with Platt's smoothed binary targets, one per class."""
+    n, classes = scores.shape
+    slopes, offsets = np.zeros(classes), np.empty(classes)
+    for j in range(classes):
+        s = np.asarray(scores[:, j], dtype=np.float64)
+        positive = int(np.count_nonzero(y == j))
+        if not 0 < positive < n or not np.isfinite(s).all():
+            raise ValueError("Expected both labels and finite margins")
+        t = np.where(y == j, (positive + 1) / (positive + 2), 1 / (n - positive + 2))
+        offsets[j] = logit(t.mean())
+        if s.max() == s.min():
+            continue
+        center, scale = s.mean(), s.std()
+        z = (s - center) / scale
+        beta = np.array([0.0, offsets[j]])
 
-    def objective(theta):
-        a, b = theta.reshape(2, c)
-        z = x * a + b
-        error = expit(z) - truth
-        value = (np.logaddexp(0, z) - z * truth).sum() + 0.5 * (a @ a)
-        return value, np.r_[(error * x).sum(0) + a, error.sum(0)]
+        def loss(v):
+            linear = np.where(v >= 0, (1 - t) * v, -t * v)
+            return float((np.logaddexp(0, -np.abs(v)) + linear).sum())
 
-    result = minimize(
-        objective,
-        np.r_[np.zeros(c), np.log((count + 1) / (n - count + 1))],
-        method="L-BFGS-B",
-        jac=True,
-        options=dict(maxiter=150, ftol=1e-12),
-    )
-    a, b = result.x.reshape(2, c)
-    if not np.isfinite(result.fun):
-        raise ArithmeticError("Invalid margin calibration")
-    return a / sd, b - mean * (a / sd)
+        for _ in range(100):
+            logits = beta[0] * z + beta[1]
+            p = expit(logits)
+            error, curvature = p - t, p * expit(-logits)
+            a = z * curvature
+            h = np.array([[a @ z, a.sum()], [a.sum(), curvature.sum()]])
+            g = np.array([error @ z, error.sum()])
+            step = np.linalg.solve(h, g)
+            if abs(g).max() / n <= 1e-8 and abs(step).max() <= 1e-7:
+                break
+            start = loss(logits)
+            for attempt in range(40):
+                rate = 2.0 ** (-attempt)
+                trial = beta - rate * step
+                if loss(trial[0] * z + trial[1]) <= start - 1e-4 * rate * (
+                    g @ step
+                ) + 4 * np.spacing(start):
+                    beta = trial
+                    break
+            else:
+                raise ArithmeticError(f"Sigmoid line search failed for class {j}")
+        else:
+            raise ArithmeticError(f"Unconverged sigmoid for class {j}")
+        slopes[j] = beta[0] / scale
+        offsets[j] = beta[1] - slopes[j] * center
+    return slopes, offsets
 
 
 def logistic(

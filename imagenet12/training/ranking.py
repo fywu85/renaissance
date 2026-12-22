@@ -105,17 +105,7 @@ def thumbnails(run):
     data.remove()
 
 
-def discriminant(x, y, shrinkage=0.1):
-    """Linear discriminant on the class scores with a shared regularized covariance."""
-    means = np.stack([x[g].mean(0) for g in by_class(y)])
-    centered = x - means[y]
-    cov = centered.T @ centered / (len(x) - len(means))
-    cov.flat[:: len(cov) + 1] += shrinkage * np.trace(cov) / len(cov)
-    w = np.linalg.solve(cov, means.T)
-    return w, -0.5 * (means * w.T).sum(1)
-
-
-def conditional(ids, x, offsets, y, ridge):
+def conditional(ids, x, offsets, y, ridge, iterations=250):
     """Fit the log likelihood conditional on the true class being nominated."""
     matches = ids == y[:, None]
     keep = matches.any(1)
@@ -128,6 +118,7 @@ def conditional(ids, x, offsets, y, ridge):
         offsets[keep],
         valid,
         penalty=keep.sum() * ridge,
+        iterations=iterations,
         standardize=False,
     )
 
@@ -141,7 +132,7 @@ def rank_weights(tables, y):
         select, b, z = rank_terms(table)
         k = len(select)
         ids[i, :k], offset[i, :k], x[i, :k] = select, b, z
-    return conditional(ids, x, offset, y, 0.001)
+    return conditional(ids, x, offset, y, 1e-4, iterations=200)
 
 
 def train(run, held):
@@ -159,8 +150,7 @@ def train(run, held):
 
     data = run.features("rank-margins", rows, measure, np.float32, step=32)
     score = data.get(np.arange(len(y)))
-    w, b = discriminant(score[:, 0, 0].astype(float), y)
-    cal = dict(discriminant_w=w, discriminant_b=b)
+    cal = {}
     for j, name in enumerate(("gradient", "cov"), 1):
         slope, intercept = platt(score[:, 0, j], y)
         cal[name + "_slope"] = slope

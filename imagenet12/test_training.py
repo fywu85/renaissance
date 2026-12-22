@@ -12,7 +12,7 @@ from PIL import Image
 
 from features import encode
 from sift import CFG
-from training import photo_heads
+from training import alignment, photo_heads
 from training.dictionaries import MIX, dense, fit_children, sample, two_channel
 from training.solvers import logistic, multiclass, ridge, svm
 from training.store import Parameters, Run
@@ -89,6 +89,51 @@ class TestTraining(TestCase):
             with self.assertRaises(ValueError):
                 Weights(model.path, expected=digest).file("weights.npy")
             cache.remove()
+
+    def test_prefix_and_alignment(self):
+        # The prefix callback must see a strictly earlier state than the epoch checkpoint.
+        with TemporaryDirectory() as tmp, redirect_stdout(StringIO()):
+            run = fixture(Path(tmp))
+            rows = np.arange(15)
+            rng = np.random.default_rng(470)
+            x = iter(rng.normal(size=(len(rows), 6)))
+            run.jobs = 1
+            data = run.features("calibration", rows, lambda _: next(x), step=3)
+            y = rows // 5
+            snapshots = {}
+
+            def capture(epoch, w, b):
+                snapshots[epoch] = (w.copy(), b.copy())
+
+            svm(data, y, 3, epochs=2, prefix=1, snapshot=capture)
+            self.assertEqual(set(snapshots), {0, 1, 2})
+            self.assertFalse(np.array_equal(snapshots[0][0], snapshots[1][0]))
+            early = snapshots[0]
+            selected = np.setdiff1d(
+                rows, np.arange(3) + 3 * np.random.default_rng([2012, 0]).permutation(5)[0]
+            )
+            params = alignment.prefix_model(
+                data, y, (selected, np.ones(len(selected), bool), [0, 1]), *early
+            )
+            before = snapshots[2][0].copy()
+            folded = alignment.fold(data, [0, 1], *snapshots[2], params)
+            np.testing.assert_array_equal(snapshots[2][0], before)
+            mean, sd = alignment.anchor_moments(data, [0, 1], *folded)
+            np.testing.assert_allclose(
+                mean, params["mean"] * params["slope"] + params["offset"], atol=1.0e-6
+            )
+            np.testing.assert_allclose(sd, params["sd"] * np.abs(params["slope"]), atol=1.0e-6)
+            # Both score and intercept equations must vanish at each Platt optimum.
+            z = data.get(selected) @ early[0] + early[1]
+            labels = y[selected]
+            score = z * params["slope"] + params["offset"]
+            pos = np.bincount(labels)
+            target = np.where(
+                labels[:, None] == np.arange(3), (pos + 1) / (pos + 2), 1 / (len(labels) - pos + 2)
+            )
+            gradient = 1 / (1 + np.exp(-score)) - target
+            np.testing.assert_allclose(gradient.sum(0), 0.0, atol=1.0e-6)
+            np.testing.assert_allclose((gradient * z).sum(0), 0.0, atol=1.0e-6)
 
     def test_interrupted_cache_removal(self):
         with TemporaryDirectory() as tmp, redirect_stdout(StringIO()):

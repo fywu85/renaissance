@@ -11,7 +11,7 @@ import torch
 
 import nominations
 import rankings
-from training import fusion, ranking
+from training import alignment, fusion, ranking
 from training.store import Parameters
 from views import log_prior
 
@@ -87,7 +87,7 @@ class TestFusion(unittest.TestCase):
         a = rankings.likelihood(f, model, 0)
         np.testing.assert_allclose(a.std(axis=1), 1)
         np.testing.assert_allclose(a.mean(axis=1), 0, atol=1e-12)
-        w, b = ranking.discriminant(a, y)
+        w, b = alignment.discriminant(a, y)
         self.assertTrue(np.isfinite(a @ w + b).all())
         top = np.tile(np.arange(5), (len(f), 1))
         five = np.stack([np.roll(top, i, axis=1) for i in range(5)], axis=1)

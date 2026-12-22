@@ -23,9 +23,13 @@ for a fresh fit.
   samples, specialist training groups, pair calibration rows, both sets of
   profile folds and the groups below were checked against retained records.
 * This version consolidates several development fits. It omits the original
-  searches and separate score-alignment studies. Class-score discriminants,
-  rank mixing, sigmoid calibration and patch fusion use the fixed fits
-  below. The earlier selection involved several fits and transfers.
+  searches and uses the fixed settings below. The historical eight-list
+  rank fit used the profile sample and fold-specific coefficients for
+  out-of-fold predictions. This trainer fits it once on the separate
+  `ranks` group, then uses that model when building the profiles. The
+  historical rank prior used combined profile ranks on 8,000 photos
+  that included the transfer group. The trainer uses template ranks on
+  the remaining arbiter examples. See the precise overlaps below.
 * Numerical differences include accumulation order, a streamed CPU or tensor
   implementation of the solvers, and a fresh optimizer history when resuming
   a patch readout. The trainer stores just the selected fields of several
@@ -50,9 +54,10 @@ selects 3,000 for the colour dictionary. `color_prefix` fixes the first
 development rows follow in their original order and `color_tail` appends
 the held split for the final fit. `extension` indexes the full permutation.
 It preserves the 90,000 extra photos for two enlarged SVMs, including the
-result of the original duplicate exclusion. Other vectors index the held
-split. They contain no pixels, names, class labels or predictions. Inference
-has no dependency on this file.
+result of the original duplicate exclusion. The two `*_duplicates`
+vectors flag positions in the first-pass calibration samples described
+below. The other vectors index the held split. The schedule contains no
+pixels, names, class labels or predictions. Inference does not read it.
 
 After excluding 443 exact content matches, the development fit uses the
 following roles among the remaining 45,950 held photographs. None contributes
@@ -61,7 +66,7 @@ full visual refit.
 
 | Group | Photos | Use |
 | --- | ---: | --- |
-| `ranks` | 5,000 | Pair temperatures, sigmoids, discriminant and whole/center rank fusion |
+| `ranks` | 5,000 | Pair temperatures, two-view sigmoid fits and whole/center rank fusion |
 | `profiles` | 5,000 | Class profiles and cross-fitted template coefficients |
 | `fusion` | 8,000 | Shortlist score coefficients |
 | `arbiter` | 9,393 | Winner changes and the rank distribution |
@@ -94,11 +99,19 @@ the order of all specialist samples and projection groups before fitting.
    SVMs with C = 1 and a regularized unit bias feature. The [dual solver](native/dual.c)
    updates the scores inside each block of 128. It shuffles blocks and
    their rows per pass, using seed 2012 or 730637 for opponent features.
-   Save the raw global classifiers after two and six passes. Other SVMs
-   use two passes. These are fixed compute budgets. Within-word variants
-   normalize the first and second gradients jointly. Covariance variants
-   whiten them with 25% shrinkage and preserve total energy. The transform
-   is folded into the weights.
+   The first global classifier has two passes and the second has six.
+   Other SVMs use two passes. These are fixed compute budgets.
+   [Margin calibration](training/alignment.py) fits smoothed sigmoids after
+   the first 2,511 blocks, using 50 more photos per class outside both
+   the prefix and the dictionary. After excluding exact content matches,
+   a class discriminant uses 49,856 of these in development and 49,861
+   in the full fit, shrinking the covariance halfway toward its diagonal.
+   Scores on the first 128 blocks align each later SVM to the early one.
+   The within-word SVMs normalize the first and second gradients jointly.
+   Covariance variants whiten them with 25% shrinkage and preserve total
+   energy. The transform is folded into the weights. Shared anchor images
+   (eight per class, seed 202611225) align the normalized and covariance
+   classifiers across the two phases using the original and reflected views.
 2. **Photo retrieval.** Project the global vector with 4,000 landmarks,
    retain 512 centered Nyström components and learn a 128-dimensional
    discriminant projection on 90,000 training photos. Concatenate it with
@@ -136,8 +149,10 @@ the order of all specialist samples and projection groups before fitting.
    48,000. Both ridge heads use 150,000 separate readout photos.
 4. **Rank and view calibration.** [Rank training](training/ranking.py)
    calibrates mirrored margins and learns a 60-term combination of eight
-   rankings. Fit Gaussian thumbnail models with a 32-dimensional whitened
-   PCA. [Fusion training](training/fusion.py) builds class templates for
+   rankings. Fit the conditional likelihood on nominated training labels,
+   with 1e-4 L2 on mean loss and up to 200 L-BFGS iterations. Gaussian
+   thumbnail models use a 32-dimensional whitened PCA.
+   [Fusion training](training/fusion.py) builds class templates for
    fifteen classifiers. A seeded permutation (22706849, class index) holds
    out one profile per class in each of five folds. Learn the 60 coefficients
    using queries scored against the other four folds. Use all five examples
@@ -186,6 +201,22 @@ used in the release. Its independent replay with the historical files
 recovered the 29 slopes within 6.61e-13. Keep the local measurement files
 and all temporary data private. Only `model/` and its manifest digest
 are needed in addition to the code and the licensed archives for prediction.
+
+## What has been checked
+
+* A clean source archive built the native library and passed the offline
+  tests. These include small fits, derivative and coefficient checks,
+  resume after interruption and loading a locally fitted image classifier.
+  The training preflight ran on the original archive index, checked
+  the ordered populations and extracted features from three training JPEGs.
+* All 350 exported parameter files passed SHA-256 verification. Replaying
+  the last fit with the original four measurement tables recovered the
+  29 coefficients within 6.61e-13 maximum absolute error. This checks
+  the final regression independently of the upstream training stages.
+* [The validation recount and JPEG checks](README.md#predict-and-evaluate)
+  concern the released model. The full fresh training schedule and a full
+  raw-image validation pass with the port have not been run. No runtime
+  or accuracy for a full retraining is established.
 
 ## Resource planning and restart
 
