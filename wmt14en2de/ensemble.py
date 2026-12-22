@@ -12,9 +12,10 @@ from threadpoolctl import threadpool_limits
 from balance import allocate
 from cautious import export, raw_score
 from evaluate import guard, segments
-from release import checksum, replay
-from bundles import verify
+from bundles import verify as verify_bundle
 from paired import estimate
+from release import replay
+from verify import verify
 
 STAGES = ("placement", "exchanges", "paths", "survival", "restoration")
 CONFIG = dict(
@@ -231,7 +232,7 @@ if __name__ == "__main__":
     p.add_argument("--workers", type=int, choices=range(1, 6), default=1)
     a = p.parse_args()
     guard(a.split, a.final_eval)
-    verify(a.root, "ensemble", a.split, a.final_eval)
+    verify_bundle(a.root, "ensemble", a.split, a.final_eval)
     if a.check_only:
         raise SystemExit()
     if a.split == "fit":
@@ -244,13 +245,7 @@ if __name__ == "__main__":
     else:
         if a.stage:
             p.error("--stage is for training")
-        draft, prior = generate(a.root, a.split, a.output, a.models or a.root / "ensemble", a.final_eval)
-        benchmark = json.loads(Path(__file__).with_name("reference.json").read_bytes())["inputs"][
-            a.split
-        ]
-        for kind, path in (("draft.de", draft), ("prior.de", prior)):
-            if checksum(path) != benchmark[kind]:
-                raise ValueError(f"Different {kind} from ensemble")
-            print(f"Verified {kind} SHA-256 {benchmark[kind]}")
+        generate(a.root, a.split, a.output, a.models or a.root / "ensemble", a.final_eval)
+        verify("decisions", a.output, a.split, a.final_eval)
         if a.finish:
             finish(a.root, a.split, a.output, a.cache, a.workers, a.selector, a.final_eval)
