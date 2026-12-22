@@ -6,7 +6,7 @@ The pinned dependencies and external data requirements differ across tasks.
 
 | Task | Method | What you can reproduce |
 | --- | --- | --- |
-| [Rubik’s cube](rubikcube/README.md) | Two-phase planning and contact-based feedback on the Shadow E3M5 | Generate and independently replay a full solve on a calibrated TNoodle scramble. Hand assets and motion parameters are included. |
+| [Rubik’s cube](rubikcube/README.md) | Two-phase planning and contact-based feedback on the Shadow E3M5 | Reproduce our 215.40 s simulated solve from the estimated opening of OpenAI’s 2019 demo. The original comparison used a cube with detents. |
 | [ImageNet 2012](imagenet12/README.md) | Fisher vectors + patch kernels | Run the small example, then use the documented gallery, fitted parameters and licensed images for the full classifier. |
 | [WMT14 English → German](wmt14en2de/README.md) | Phrase-based decoding and learned edit selection | Train the public recipe from parallel text. Reproducing the expanded result also requires upstream models and hypothesis lists. |
 
