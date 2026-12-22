@@ -6,11 +6,12 @@ The controller uses feedback to select and check calibrated motions on a
 MuJoCo hand. A second simulation checks the generated motor commands from
 a fresh initialization.
 
-The starting board and pose come from the video. The planner, controller and
-motion library are ours. The port reproduces the physical trajectory behind
-our comparison video. It includes neither video footage nor OpenAI policy
-weights. It uses the original comparison’s assisted cube, with sinusoidal
-detents that help finish turns.
+We inferred the board from visible stickers and fitted a simulated hand and
+cube to the opening frames. The stored coordinates specify the simulation
+precisely. The video cannot establish the physical pose to that precision.
+Our planner, controller and motion library reproduce the trajectory behind
+our comparison video, including the original assisted cube’s sinusoidal
+detents. The package includes neither the video nor OpenAI policy weights.
 
 **Only the exact reference trajectory has succeeded.** The controller
 receives exact facelets and angles and estimates translation from the hand.
@@ -29,9 +30,10 @@ the controller at command 182. To repeat this check, change only the second
 coordinate of [`POSE`](shadow/release.py) from `0.112442371325` to
 `0.11244237132500001` metres before settling. Run the solve command below
 with `--strokes 1` and a new output directory. Restore the original coordinate
-for the reference run. In separate trials adding 0.3 mm to x stopped the
-controller at command 85, and subtracting 0.5 mm from y triggered the
-transfer audit at physics step 1,478.
+for the reference run. In separate trials, adding just 10 µm to x triggered
+the transfer audit at physics step 2,213, adding 0.3 mm to x stopped the
+controller at command 85, and subtracting 0.5 mm from y triggered the audit
+at physics step 1,478. The controller did not correct these deviations.
 
 ## Run
 
@@ -58,9 +60,9 @@ interval measures simulated time.
 
 The first command after the tests writes `solve.json` and `motors.npz`. The
 second rebuilds the hand and puzzle, replays the commands without constructing
-the controller, and checks each recorded integration state by digest. It
-removes any previous `verify.json` before replay and writes a new one only
-after all checks pass. The replay never loads recorded poses.
+the controller, and checks each recorded integration state by digest. After
+validating the stroke count, it removes any previous `verify.json` and writes
+a new one only after all checks pass. The replay never loads recorded poses.
 
 ## Reference result
 
@@ -126,8 +128,9 @@ the move plan or timing.
   refine a loaded grip using the thumb and ring pads.
 * [Control](shadow/control.py) chooses short servo motions from the estimated
   pose and measured grip. [Turnovers](shadow/turnover.py) expose a covered face.
-  [Transfers](shadow/transfers.py) test shorter paths at the measured placement
-  and four nearby positions. [Linked turns](shadow/linked.py) can start a repeat
+  [Transfer forecasts](shadow/transfers.py) test shorter paths at the estimated
+  placement and four offsets. These local checks give no tolerance guarantee
+  for the initial pose. [Linked turns](shadow/linked.py) can start a repeat
   immediately after a verified hold or shift the loaded grip for 200 ms.
   [The library](shadow/motions.npz) contains 341 named arrays of servo targets
   in radians, one column per actuator and one row per 20 ms. Several grips
@@ -147,8 +150,8 @@ step of the reference replay gave a minimum of 0.023 N during transfers.
 
 During a turn the core may move up to 8 mm and rotate up to 8°. Inactive
 pieces must stay within 8° of their seated orientation relative to the core.
-Opposing sides must load stationary pieces. The weaker side carried at least
-1.069 N during strokes. Each turn ends with a full second of fixed commands
+Opposing sides must load stationary pieces. The smallest weaker-side load
+during strokes was 1.0697 N. Each turn ends with a full second of fixed commands
 on the expected board within 4°. In the extra second after the solve the
 largest layer error was 2.714°.
 
