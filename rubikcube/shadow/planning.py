@@ -244,3 +244,30 @@ def pinky_two_phase_plan(board):
     if apply_logical_moves(board, chosen) != SOLVED_STR:
         raise RuntimeError("the two-phase route failed material facelet replay")
     return chosen
+
+
+def prefer_forward_pivots(moves):
+    """Order commuting opposite layers for the wider forward wrist sweep.
+
+    After rolling from one working face to the next, the previous top
+    identifies which edge points away from the wrist. Its opposite is
+    already facing the wrist. For three mutually perpendicular faces, the
+    handedness of the normals determines the direction of the next pivot.
+    """
+    route = list(moves)
+
+    def normal(i):
+        return NORMALS[FACES.index(route[i][0])]
+
+    for i in range(2, len(route) - 1):
+        # Exchange only an isolated pair. Never split a run of one layer.
+        if normal(i) @ normal(i + 1) != -1 or normal(i - 1) @ normal(i):
+            continue
+        if i + 2 < len(route) and normal(i + 2) @ normal(i):
+            continue
+        # Revisiting the previous top would require about half a revolution.
+        # Take its opposite first and keep the same two-roll transfer.
+        previous, top, candidate = normal(i - 2), normal(i - 1), normal(i)
+        if previous @ candidate == 1 or np.cross(previous, top) @ candidate > 0:
+            route[i], route[i + 1] = route[i + 1], route[i]
+    return tuple(route)

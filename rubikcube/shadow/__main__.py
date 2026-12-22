@@ -12,8 +12,8 @@ import numpy as np
 from .audit import TurnAudit, terminal_hold
 from .cube import SOLVED_STR, extract_cube_state
 from .physics import ForwardModel, snapshot
-from .planning import apply_logical_moves, pinky_quarters, pinky_two_phase_plan
-from .release import BOARD, SEED, release
+from .planning import apply_logical_moves, pinky_quarters, pinky_two_phase_plan, prefer_forward_pivots
+from .release import BOARD, release
 from .scene import build_scene
 from .sensors import SEATED_ANGLE, OracleAngleSensor, observe
 
@@ -45,7 +45,7 @@ def run(output: Path, *, verify: bool, strokes: int | None):
     started = perf_counter()
     mode = "verify" if verify else "solve"
     report_path = output / f"{mode}.json"
-    plan = pinky_two_phase_plan(BOARD)
+    plan = prefer_forward_pivots(pinky_two_phase_plan(BOARD))
     moves = pinky_quarters(plan)
     if apply_logical_moves(BOARD, moves) != SOLVED_STR:
         raise RuntimeError("invalid puzzle plan")
@@ -74,7 +74,7 @@ def run(output: Path, *, verify: bool, strokes: int | None):
 
     model = ForwardModel(build_scene())
     scene = model.scene
-    data, attempt = release(model)
+    data = release(model)
     audit = TurnAudit(scene, data, BOARD, moves)
     if not verify:
         policy = ShadowPolicy(scene, model.physics, moves)
@@ -140,8 +140,7 @@ def run(output: Path, *, verify: bool, strokes: int | None):
     report = dict(
         mode=mode,
         mujoco=mujoco.__version__,
-        seed=SEED,
-        release_attempt=attempt,
+        initial_facelets=BOARD,
         plan=" ".join(plan),
         solved=full,
         facelets=state.facelet_str,
