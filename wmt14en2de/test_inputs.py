@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import archives
 import earlier
 import measure
 import verify
@@ -13,6 +14,23 @@ from ranks import moses, rank
 
 
 class InputsTest(unittest.TestCase):
+    def test_public_archive_catalog(self):
+        items = list(archives.catalog())
+        self.assertEqual(len({name for _, name, _, _ in items}), 16)
+        self.assertEqual(set(archives.GROUPS), {key for key, *_ in items})
+        for _, name, url, digest in items:
+            self.assertEqual(Path(name).name, name)
+            self.assertTrue(url.startswith("https://"))
+            self.assertEqual(len(bytes.fromhex(digest)), 32)
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / "sample"
+            with self.assertRaises(FileNotFoundError):
+                archives.obtain(path, "unused", "0" * 64, False)
+            path.write_bytes(b"data")
+            with self.assertRaises(ValueError):
+                archives.obtain(path, "unused", "0" * 64, True)
+            self.assertEqual(path.read_bytes(), b"data")
+
     def test_rank_order_and_multiplicity(self):
         forms, indices = rank([["Hut", "Tag", "Hut"], ["Tag"], ["Tag"], ["Hut"], ["Tag"]], "Alt")
         self.assertEqual(forms, ["Alt", "Hut", "Tag"])

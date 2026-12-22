@@ -50,7 +50,10 @@ Obtain the following archives from the providers under their terms. Place the or
 | `training-parallel-nc-v9.tgz` | [WMT14 News Commentary v9](https://www.statmt.org/wmt14/training-parallel-nc-v9.tgz) |
 | `dev.tgz` | [WMT14 development archive](https://www.statmt.org/wmt14/dev.tgz) |
 
+The [archive helper](archives.py) can check these inputs offline or download missing bytes from the providers with `--download`. The evidence directory is separate from the full training preparation in [DECODERS.md](DECODERS.md).
+
 ```bash
+python archives.py work/archives evidence earlier --download
 python corpus.py work/archives "$r/bitext" --jobs "$JOBS"
 python align.py "$r/bitext"
 python verify.py bitext "$r/bitext"
@@ -74,6 +77,7 @@ python verify.py models "$r/models"
 **From German training streams**, follow this optional reconstruction before the models check. [domain_text.py](domain_text.py) uses the official Europarl, parallel Common Crawl and v9 News Commentary archives. [training_exclusions.json](training_exclusions.json) lists zero-based training rows excluded for normalized English overlap with tuning or evaluation material. This is a training partition manifest. It contains no evaluation text and plays no role at inference. After dropping 506 Europarl and 59 News Commentary rows, the script applies the March 2014 Moses aggressive tokenizer, fits the truecasers on 4,520,055 pairs, truecases and cleans to lengths 1–80 with the default ratio 9. It checks all four outputs. Skip the Git commands if you already ran `decoder/period.sh`. The bilingual option retains the additional material needed to estimate the factored phrase model.
 
 ```bash
+python archives.py work/archives period --download
 git init -q work/tools/period
 git -C work/tools/period fetch --depth 1 https://github.com/moses-smt/mosesdecoder.git 4ea250e1fe419e12d1dc82dad9993db7548e9dca
 git -C work/tools/period checkout -q --detach FETCH_HEAD
@@ -81,7 +85,17 @@ python domain_text.py work/archives "$r/domains" --bilingual
 cp "$r/domains/truecase.de" "$r/models/"
 ```
 
-Run the [supplement preparation](DECODERS.md#german-training-streams) with `$r/domains` as the domain directory, or provide the remaining nine prepared files in that directory. [WMT14's data catalog](https://www.statmt.org/wmt14/translation-task.html) identifies the original monolingual releases.
+Obtain the remaining German text and apply the [overlap exclusions](DECODERS.md#german-training-streams) as follows, or supply the nine prepared files directly. The earlier German tuning stream is used here for duplicate rejection. This directory is distinct from the selector training inputs in section 3.
+
+```bash
+python archives.py work/archives news --download
+python earlier.py work/archives/dev.tgz "$r/exclusion-history"
+python exclusions.py work/reserved --exclude-overlap
+python domain_extra.py work/archives "$r/domains" "$r/exclusion-history/tune.de" \
+    work/archives/dev16.tgz work/reserved
+```
+
+[WMT14's data catalog](https://www.statmt.org/wmt14/translation-task.html) identifies the original monolingual releases.
 
 | German text | Prepared sentences | Preparation in the recorded run |
 | --- | ---: | --- |
