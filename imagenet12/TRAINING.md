@@ -20,12 +20,11 @@ for a fresh fit.
 * The archive index, both seeded training splits, full local reference order,
   40 projection-group identities and counts, the two global dictionary samples,
   opponent dictionary sample and training order, full 300-per-class specialist
-  order, pair calibration rows and 3,607 final training queries were checked
-  against retained inventories.
-* This version uses common, disjoint held-training roles for the development
-  score fits. It does not replay the original model searches, all intermediate
-  exclusion rules, historical controls, or separate score-alignment studies.
-  In particular the enlarged specialist fits use ranks 1–180 of the same
+  order, pair calibration rows, both sets of profile folds and the calibration
+  groups below were checked against retained records.
+* This version consolidates several development fits. It omits the original
+  searches, some intermediate exclusion rules and separate score-alignment
+  studies. In particular the enlarged specialist fits use ranks 1–180 of the same
   training order. The earlier extension also screened duplicate photos.
   Class-score discriminants, rank mixing, sigmoid calibration and patch
   fusion use the fixed fits below. The earlier selection of these models
@@ -45,30 +44,36 @@ training basenames. Fifty per class are held out, leaving 1,231,167 for
 development. The full fit uses all 1,281,167 in a separate fixed permutation.
 Photographs are addressed by their numeric row in the verified tar index.
 
-[training/sampling.npz](training/sampling.npz) preserves six integer vectors of
+[training/sampling.npz](training/sampling.npz) preserves integer vectors of
 positions in those permutations. This small file is part of the recipe.
 [The sampling code](training/sampling.py) checks its SHA-256. `prefix`
 selects 180,000 development rows for the patch pipeline and `opponent`
 selects 3,000 for the colour dictionary. `color_prefix` fixes the first
 360,000 development examples of the opponent classifiers. The remaining
 development rows follow in their original order and `color_tail` appends
-the held split for the final fit. The last two vectors, `exclude` and
-`transfer`, index the held split. These indices contain no pixels, names,
-annotations or predictions. Inference has no dependency on this file.
+the held split for the final fit. The remaining vectors index the held
+split. They contain no pixels, names, class labels or predictions. Inference
+has no dependency on this file.
 
-The schedule omits 443 recorded exact content matches from the held
-calibration pool. It assigns the following **disjoint** groups from the
-other rows. None supplies a training label to the development visual
-models. They may enter the subsequent full visual refit.
+After excluding 443 exact content matches, the development fit uses the
+following roles among the remaining 45,950 held photographs. None contributes
+to the underlying development visual fits. They may enter the subsequent
+full visual refit.
 
 | Group | Photos | Use |
 | --- | ---: | --- |
-| `ranks` | 8,000 | Sigmoids, discriminant and whole/center rank fusion |
-| `profiles` | 5,000 | Five class reference rankings for each specialist |
-| `fusion` | 8,000 | Template and shortlist score coefficients |
-| `arbiter` | 8,000 | Winner changes and the rank distribution |
+| `ranks` | 5,000 | Sigmoids, discriminant and whole/center rank fusion |
+| `profiles` | 5,000 | Class profiles and cross-fitted template coefficients |
+| `fusion` | 8,000 | Shortlist score coefficients |
+| `arbiter` | 9,393 | Winner changes and the rank distribution |
 | `patch` | 8,000 | Relative patch scales, spatial correction and gallery scores |
 | `transfer` | 3,607 | Background statistics and the last 29 slopes |
+
+The first four groups are disjoint. The independent patch branch takes
+positions 17–24 per class after withholding the excluded and transfer
+rows. It can reuse photos from those four groups. The original 13,000-row
+arbiter list included the 3,607 transfer photos. The fresh fit removes them
+from that list and reserves them for the final stage across both branches.
 
 The other held rows are unused in this calibration schedule. Stage names
 below also work with `--through`. Add `--resume` to proceed in the same
@@ -127,8 +132,11 @@ directory. The selected roles and projection groups can be checked with
 4. **Rank and view calibration.** [Rank training](training/ranking.py)
    calibrates mirrored margins and learns a 60-term combination of eight
    rankings. Fit Gaussian thumbnail models with a 32-dimensional whitened
-   PCA. [Fusion training](training/fusion.py) uses the mean decision profiles
-   of the fifteen classifiers, a conditional 91-term shortlist regression
+   PCA. [Fusion training](training/fusion.py) builds class templates for
+   fifteen classifiers. A seeded permutation (22706849, class index) holds
+   out one profile per class in each of five folds. Learn the 60 coefficients
+   using queries scored against the other four folds. Use all five examples
+   per class at inference. Next fit a conditional 91-term shortlist regression
    and a logistic decision between nominated winners. Both template and
    shortlist fits use a penalty of 0.001 on the mean-loss scale. The rank
    prior is a shifted power law fitted by maximum likelihood. The

@@ -21,7 +21,19 @@ class TestSchedule(TestCase):
         self.assertEqual(sha(path), sampling.SCHEDULE)
         with np.load(path, allow_pickle=False) as f:
             self.assertEqual(
-                set(f), {"prefix", "opponent", "exclude", "transfer", "color_prefix", "color_tail"}
+                set(f),
+                {
+                    "prefix",
+                    "opponent",
+                    "exclude",
+                    "transfer",
+                    "color_prefix",
+                    "color_tail",
+                    "profiles",
+                    "fusion",
+                    "ranks",
+                    "arbiter",
+                },
             )
             for k, n, limit in (
                 ("prefix", 180000, 1231167),
@@ -29,6 +41,10 @@ class TestSchedule(TestCase):
                 ("color_tail", 50000, 50000),
                 ("opponent", 3000, 1231167),
                 ("exclude", 443, 50000),
+                ("profiles", 5000, 50000),
+                ("fusion", 8000, 50000),
+                ("ranks", 5000, 50000),
+                ("arbiter", 9393, 50000),
                 ("transfer", 3607, 50000),
             ):
                 a = f[k]
@@ -37,7 +53,9 @@ class TestSchedule(TestCase):
                 self.assertEqual(len(np.unique(a)), n)
                 self.assertGreaterEqual(a.min(), 0)
                 self.assertLess(a.max(), limit)
-            self.assertEqual(len(np.intersect1d(f["transfer"], f["exclude"])), 0)
+            groups = ("profiles", "fusion", "ranks", "arbiter", "transfer", "exclude")
+            stack = np.concatenate([f[k] for k in groups])
+            self.assertEqual(len(np.unique(stack)), len(stack))
         steps = train.stages()
         self.assertEqual(steps["gallery"][0], "dev")
         self.assertEqual(steps["refit-patches"][0], "full")

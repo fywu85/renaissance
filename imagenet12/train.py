@@ -123,10 +123,10 @@ def populations(run):
         np.bincount(run.parts["dev"], minlength=len(run.labels)),
     )
     np.testing.assert_array_equal(counts.sum(0) + 640, expected)
-    held_rows = np.concatenate(list(held.values()))
+    upstream = np.concatenate([v for k, v in held.items() if k != "transfer"])
     if (
-        len(np.unique(held_rows)) != len(held_rows)
-        or not np.isin(held_rows, run.parts["holdout"]).all()
+        not np.isin(np.r_[upstream, held["transfer"]], run.parts["holdout"]).all()
+        or np.intersect1d(upstream, held["transfer"]).size
     ):
         raise ValueError("Bad calibration partition")
     orders = {}
