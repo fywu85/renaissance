@@ -1,15 +1,38 @@
-# Codex usage during development
+# Development usage for ImageNet and WMT14
 
-Across all three workspaces, 316,539 model responses used **47,063,730,480 tokens**.
-Applying Standard API prices gives **$27,974.10**. This estimate covers recorded
-development work. Running the released experiments requires no model API.
+Through the selected results, the two workspaces recorded **24,100,960,989 tokens**
+across 161,952 Codex responses. Applying Standard API prices gives **$14,833.19**.
+Running the released experiments requires no model API.
 
 | Workspace | Ordinary input | Cache reads | Cache writes | Output | Total tokens | API equivalent (USD) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [Rubik’s cube](rubikcube/README.md#codex-usage-during-development) | 111,596,460 | 14,127,131,130 | 9,660,726 | 43,053,892 | 14,291,442,208 | $8,362.39 |
-| [ImageNet 2012](imagenet12/README.md#codex-usage-during-development) | 37,253,692 | 12,754,945,984 | 69,182,048 | 38,059,097 | 12,899,440,821 | $7,614.19 |
-| [WMT14 English → German](wmt14en2de/README.md#codex-usage-during-development) | 19,574,239 | 19,636,149,731 | 156,615,690 | 60,507,791 | 19,872,847,451 | $11,997.52 |
-| Total | 168,424,391 | 46,518,226,845 | 235,458,464 | 141,620,780 | 47,063,730,480 | $27,974.10 |
+| [ImageNet 2012](imagenet12/README.md#codex-usage-during-development) | 37,170,737 | 12,267,005,048 | 65,637,288 | 36,952,529 | 12,406,765,602 | $7,338.64 |
+| [WMT14 English → German](wmt14en2de/README.md#codex-usage-during-development) | 17,897,168 | 11,529,045,888 | 105,011,274 | 42,241,057 | 11,694,195,387 | $7,494.55 |
+| Total | 55,067,905 | 23,796,050,936 | 170,648,562 | 79,193,586 | 24,100,960,989 | $14,833.19 |
+
+## What the counts cover
+
+Each count starts with the first recorded project response and ends at the
+earliest retained evidence of the selected scores. These inclusive cutoffs
+are upper bounds on when the scores became available.
+
+| Workspace | Start (UTC) | Cutoff (UTC) | Selected result |
+| --- | --- | --- | --- |
+| ImageNet | 2026-11-21 | 2026-12-20 00:29:05.782791 | 32,088 top-1 and 41,602 top-5 hits on 50,000 validation images |
+| WMT14 | 2026-12-04 | 2026-12-17 02:26:27.228 | 21.7962 validation BLEU and 24.3702 monitored test BLEU |
+
+Counts include failed experiments and workspace maintenance. They exclude
+subsequent research, porting and audits. Concurrent threads each consume
+tokens even when their active hours overlap.
+
+We summed `token_usage_record.payload.usage` once per unique `response_id`,
+including context compactions, and checked each increment against
+`thread_token_usage`. We used the response model when present and the enclosing
+`turn_context.model` otherwise. Summing the displayed `token_count` events
+would miss compactions and repeat some measurements.
+
+Private session logs are excluded from the release. The published aggregates
+support checking the arithmetic but cannot establish log completeness.
 
 ## Recalculate the estimate
 
@@ -28,26 +51,5 @@ USD = (8 × ordinary_input + 0.40 × cache_reads + 10 × cache_writes + 40 × ou
 ```
 
 Sum before rounding to cents. These are list-price equivalents at one service
-tier across all projects. Actual subscription charges, Fast mode premiums,
+tier across both projects. Actual subscription charges, Fast mode premiums,
 non-Codex advisers, tool fees and compute costs are outside the estimate.
-
-## What the counts cover
-
-We included project threads from the first recorded response in each workspace
-(November 21 for ImageNet, November 22 for the cube and December 4 for WMT14,
-all in 2026) until **2026-12-20 06:56:21 UTC**, exclusive. This is the timestamp
-of the initial Renaissance commit, `b9e490a`. The cutoff excludes later porting,
-audits and research. Counts include failed experiments and workspace maintenance.
-Concurrent threads each consume tokens even when their active hours overlap.
-
-We summed `token_usage_record.payload.usage` once per unique `response_id`,
-including context compactions, and checked each increment against
-`thread_token_usage`. We used the response model when present and the enclosing
-`turn_context.model` otherwise. Summing the displayed `token_count` events
-would miss compactions and repeat some measurements.
-
-We priced only the two development models. The cube workspace also recorded
-10,906,794 tokens in 135 automatic reviews without a comparable model price.
-Those tokens are separate from the table. Missing logs cannot be reconstructed.
-The private session logs are excluded from the release, so the published
-aggregates support checking the arithmetic but cannot establish log completeness.
