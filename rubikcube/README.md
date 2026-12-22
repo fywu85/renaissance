@@ -2,8 +2,9 @@
 
 This example reproduces our **215.40-second simulated solve** from the estimated
 opening of [OpenAI’s 2019 uncut demonstration](https://openai.com/index/solving-rubiks-cube/?video=776384926).
-It runs a classical feedback controller on a MuJoCo hand. A second simulation
-checks the generated motor commands from a fresh initialization.
+The controller uses feedback to select and check calibrated motions on a
+MuJoCo hand. A second simulation checks the generated motor commands from
+a fresh initialization.
 
 The starting board and pose come from the video. The planner, controller and
 motion library are ours. The port reproduces the physical trajectory behind
@@ -11,17 +12,26 @@ our comparison video. It includes neither video footage nor OpenAI policy
 weights. It uses the original comparison’s assisted cube, with sinusoidal
 detents that help finish turns.
 
-**Scope.** The grasp and transfer rules were calibrated on this one opening.
-The solver receives exact facelets and angles. It estimates cube translation
-from the hand. The result gives no success rate on other placements and makes
-no claim about real-time control or hardware performance.
+**Only the exact reference trajectory has succeeded.** The controller
+receives exact facelets and angles and estimates translation from the hand.
+It measures between motions, forecasts the next motion and can stop if
+the checks fail. It issues queued commands between measurements. We have
+no evidence of successful recovery from a perturbed opening, generalization
+to other starts or hardware performance.
 
-Two small changes to the initial position stopped the solve before the first
-turn. For each trial we changed one coordinate of [`POSE`](shadow/release.py)
-before settling and ran the solve command below with `--strokes 1` and a new
-output directory. Adding 0.0003 m to x made the controller reject its first
-turnover at command 85. Restoring x and subtracting 0.0005 m from y caused
-the transfer audit to stop at physics step 1,478.
+In 20 separate trials we changed the initial cube position, yaw or one hand
+joint. None reached the first turn. The controller stopped 17 trials and
+the physical audit stopped three. In the cube-only trials, commands issued
+before the stop matched the reference exactly.
+
+Even changing the initial y coordinate by **one floating-point step** stopped
+the controller at command 182. To repeat this check, change only the second
+coordinate of [`POSE`](shadow/release.py) from `0.112442371325` to
+`0.11244237132500001` metres before settling. Run the solve command below
+with `--strokes 1` and a new output directory. Restore the original coordinate
+for the reference run. In separate trials adding 0.3 mm to x stopped the
+controller at command 85, and subtracting 0.5 mm from y triggered the
+transfer audit at physics step 1,478.
 
 ## Run
 
@@ -41,9 +51,10 @@ python -m shadow verify out/opening
 
 Use a new directory for each solve. For a shorter run append `--strokes 3` to
 both commands. The tests exercise this first triple turn, its replay and rejection
-of a perturbed command. A prefix reports `solved: false`. Allow tens of minutes
-for the full experiment. Physics forecasting can take seconds between commands.
-The 20 ms control interval measures simulated time.
+of a perturbed command. A prefix reports `solved: false`. On an AMD EPYC 7763
+with glibc 2.35 the tests, solve and replay together took about 14 minutes.
+Physics forecasting can take seconds between commands. The 20 ms control
+interval measures simulated time.
 
 The first command after the tests writes `solve.json` and `motors.npz`. The
 second rebuilds the hand and puzzle, replays the commands without constructing
@@ -56,9 +67,9 @@ after all checks pass. The replay never loads recorded poses.
 For a complete reproduction, check **both** `solved` and `matches_demo` in
 `verify.json`. The former requires a physically audited solution. The latter
 compares the trajectory to the original recording independently of the local
-solve. Different processors, math libraries or simulator versions can change
-the contacts. A different successful trajectory can pass replay and still
-report `matches_demo: false`.
+solve. Different processors, math libraries or simulator builds can change
+contacts enough to stop the run. Treat a failure or a digest mismatch
+as a failed reproduction.
 
 | Check | Original comparison |
 | --- | ---: |

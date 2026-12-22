@@ -17,7 +17,8 @@ from shadow.planning import apply_logical_moves
 from shadow.release import BOARD
 from shadow.scene import FACES, NORMALS
 
-VIDEO_SHA256 = "9b4d59e4d5945477700dd88d5c1dcc463f94260dba3df07fb85c3d146831a659"
+# SHA-256 of the 1920 × 1080 uncut MP4 used for the readings below.
+# 9b4d59e4d5945477700dd88d5c1dcc463f94260dba3df07fb85c3d146831a659
 # In this frame red is up, green is right, white is front.
 CENTERS = "RGWOBY"
 TO_FACE = str.maketrans(CENTERS, FACES)
