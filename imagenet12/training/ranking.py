@@ -105,7 +105,7 @@ def thumbnails(run):
     data.remove()
 
 
-def conditional(ids, x, offsets, y, ridge):
+def conditional(ids, x, offsets, y, ridge, iterations=250):
     """Fit the log likelihood conditional on the true class being nominated."""
     matches = ids == y[:, None]
     keep = matches.any(1)
@@ -118,6 +118,7 @@ def conditional(ids, x, offsets, y, ridge):
         offsets[keep],
         valid,
         penalty=keep.sum() * ridge,
+        iterations=iterations,
         standardize=False,
     )
 
@@ -131,7 +132,7 @@ def rank_weights(tables, y):
         select, b, z = rank_terms(table)
         k = len(select)
         ids[i, :k], offset[i, :k], x[i, :k] = select, b, z
-    return conditional(ids, x, offset, y, 0.001)
+    return conditional(ids, x, offset, y, 1e-4, iterations=200)
 
 
 def train(run, held):
