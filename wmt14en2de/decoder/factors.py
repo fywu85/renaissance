@@ -14,6 +14,25 @@ PROGRAM = "a7389d72da412ff3a15e92f8a6069d2072cfb22c84c7bdd48e8be732d108ce19"
 GRAMMAR = "93cafd613917a85aa4aba45fe4c33f32ce6deea3fcf81e2a9aa9e7adb17c93a7"
 
 
+def install_mxpost(archive, period):
+    """Use the author's release locally. Read only the files needed by TestTagger."""
+    check(archive, "60792736f350ccc35f8ef14c747b347e61913b8aca0e81340cf0764520941c08")
+    names = (
+        "model.info",
+        "model.param",
+        "tag.voc",
+        "tagdict",
+        "tagfeatures.contexts",
+        "tagfeatures.fmap",
+        "word.voc",
+    )
+    dest = period / "mxpost"
+    (dest / "tagger.project").mkdir(parents=True)
+    with tarfile.open(archive) as src:
+        for key in ["mxpost.jar", *("tagger.project/" + name for name in names)]:
+            (dest / key).write_bytes(src.extractfile(key).read())
+
+
 def install_lopar(program, grammar, period):
     check(program, PROGRAM)
     check(grammar, GRAMMAR)
@@ -139,8 +158,13 @@ if __name__ == "__main__":
     import argparse
 
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("program", type=Path)
-    p.add_argument("grammar", type=Path)
+    p.add_argument("--mxpost", type=Path, metavar="JMX")
+    p.add_argument("--lopar", type=Path, nargs=2, metavar=("PROGRAM", "GRAMMAR"))
     p.add_argument("--period", type=Path, default=Path("work/tools/period"))
     a = p.parse_args()
-    install_lopar(a.program, a.grammar, a.period)
+    if not (a.mxpost or a.lopar):
+        p.error("Supply --mxpost, --lopar or both")
+    if a.mxpost:
+        install_mxpost(a.mxpost, a.period)
+    if a.lopar:
+        install_lopar(*a.lopar, a.period)
