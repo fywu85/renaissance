@@ -105,6 +105,22 @@ def freeze(run):
     print("Local manifest SHA-256", digest, flush=True)
 
 
+# SHA-256 of concatenated absolute training indices in order, as little-endian int32.
+ORDERS = {
+    "dev": "05306f3912bc6f9669a51271cc09d93f4a341cac497286b6f29cad595a67e6d5",
+    "full": "cb8964488df7ba7e6ac43ab660027dcba2e1adc5bdac27ec085097464b81e490",
+    "projections": "8e26d53d8a956c10dbfaa13db42f914251e14b7d409b30537626d0643a375f84",
+}
+
+
+def check_order(name, groups):
+    h = hashlib.sha256()
+    for part in groups:
+        h.update(np.asarray(part, dtype="<i4").tobytes())
+    if h.hexdigest() != ORDERS[name]:
+        raise ValueError(f"Changed training order for {name}")
+
+
 class Plan(NamedTuple):
     prefix: np.ndarray
     groups: np.ndarray
@@ -117,6 +133,7 @@ def populations(run):
     """Verify the schedules without opening a validation image."""
     prefix, groups, remaining, held = sampling.training_roles(run.parts, run.labels)
     batches, counts = sampling.projection_groups(groups, remaining, run.labels)
+    check_order("projections", batches)
     expected = np.bincount(run.labels[run.parts["dev"]])
     np.testing.assert_array_equal(
         np.bincount(np.concatenate(batches), minlength=len(run.labels)),
@@ -134,25 +151,39 @@ def populations(run):
         run.phase(split)
         color = sampling.color_order(run)
         np.testing.assert_array_equal(np.bincount(run.labels[color[:90000]]), np.full(1000, 90))
-        orders[split] = sampling.specialists(run)
-        np.testing.assert_array_equal(
-            run.labels[orders[split]], np.tile(np.arange(1000), (300, 1))
-        )
-        if len(np.unique(orders[split])) != 300000 or not np.isin(orders[split], run.rows).all():
-            raise ValueError("Bad specialist population")
         fit = [i for i, _ in dictionaries.jobs(run)]
-        visitors = sampling.pair_visitors(run, orders[split], fit)
-        if len(fit) != 5000 or len(np.unique(visitors)) != 5000:
-            raise ValueError("Bad dictionary sample or pair calibration")
-        if np.intersect1d(visitors, run.roles["gallery"]).size:
-            raise ValueError("Pair calibration overlaps the gallery")
+        rows = sampling.specialists(run, color, prefix, held["ranks"], fit)
+        check_order(split, rows)
+        orders[split] = rows
+        for subset, count in zip(rows, (300, 180, 2, 30, 8, 48, 150, 5), strict=True):
+            if len(np.unique(subset)) != count * 1000:
+                raise ValueError("Repeated or missing specialist photos")
+            np.testing.assert_array_equal(np.bincount(run.labels[subset]), np.full(1000, count))
+        for subset in (
+            rows.visual,
+            rows.fisher,
+            rows.tree,
+            rows.wavelet,
+            rows.spatial,
+            rows.sketch,
+            rows.readout,
+        ):
+            if not np.isin(subset, run.rows).all():
+                raise ValueError("Incorrect specialist training population")
+        if (
+            len(fit) != 5000
+            or np.intersect1d(rows.tree, rows.wavelet).size
+            or np.intersect1d(rows.readout, np.r_[rows.spatial, rows.sketch]).size
+            or np.intersect1d(rows.visitors, run.rows[run.roles["gallery"]]).size
+        ):
+            raise ValueError("Overlapping or incomplete training roles")
         print(
             split,
             len(run.rows),
             "images,",
             len(run.roles["gallery"]),
             "photo references,",
-            orders[split].size,
+            len(rows.visual),
             "specialist rows",
             flush=True,
         )

@@ -19,16 +19,13 @@ for a fresh fit.
 
 * The archive index, both seeded training splits, full local reference order,
   40 projection-group identities and counts, the two global dictionary samples,
-  opponent dictionary sample and training order, full 300-per-class specialist
-  order, pair calibration rows, both sets of profile folds and the calibration
-  groups below were checked against retained records.
+  opponent dictionary sample and training order, both 180,000-image SVM
+  samples, specialist training groups, pair calibration rows, both sets of
+  profile folds and the groups below were checked against retained records.
 * This version consolidates several development fits. It omits the original
-  searches, some intermediate exclusion rules and separate score-alignment
-  studies. In particular the enlarged specialist fits use ranks 1–180 of the same
-  training order. The earlier extension also screened duplicate photos.
-  Class-score discriminants, rank mixing, sigmoid calibration and patch
-  fusion use the fixed fits below. The earlier selection of these models
-  involved several different fits and transfers.
+  searches and separate score-alignment studies. Class-score discriminants,
+  rank mixing, sigmoid calibration and patch fusion use the fixed fits
+  below. The earlier selection involved several fits and transfers.
 * Numerical differences include accumulation order, a streamed CPU or tensor
   implementation of the solvers, and a fresh optimizer history when resuming
   a patch readout. The trainer stores just the selected fields of several
@@ -51,7 +48,9 @@ selects 180,000 development rows for the patch pipeline and `opponent`
 selects 3,000 for the colour dictionary. `color_prefix` fixes the first
 360,000 development examples of the opponent classifiers. The remaining
 development rows follow in their original order and `color_tail` appends
-the held split for the final fit. The remaining vectors index the held
+the held split for the final fit. `extension` indexes the full permutation.
+It preserves the 90,000 extra photos for two enlarged SVMs, including the
+result of the original duplicate exclusion. Other vectors index the held
 split. They contain no pixels, names, class labels or predictions. Inference
 has no dependency on this file.
 
@@ -62,7 +61,7 @@ full visual refit.
 
 | Group | Photos | Use |
 | --- | ---: | --- |
-| `ranks` | 5,000 | Sigmoids, discriminant and whole/center rank fusion |
+| `ranks` | 5,000 | Pair temperatures, sigmoids, discriminant and whole/center rank fusion |
 | `profiles` | 5,000 | Class profiles and cross-fitted template coefficients |
 | `fusion` | 8,000 | Shortlist score coefficients |
 | `arbiter` | 9,393 | Winner changes and the rank distribution |
@@ -77,8 +76,8 @@ from that list and reserves them for the final stage across both branches.
 
 The other held rows are unused in this calibration schedule. Stage names
 below also work with `--through`. Add `--resume` to proceed in the same
-directory. The selected roles and projection groups can be checked with
-`--audit-only` before starting.
+directory. The `--audit-only` command checks the training populations and
+the order of all specialist samples and projection groups before fitting.
 
 ## Visual fits
 
@@ -115,13 +114,19 @@ directory. The selected roles and projection groups can be checked with
    192-dimensional opponent projection learned on 90,000 examples, with
    covariances estimated on 210,000 others. Fit two nonnegative temperature
    weights using 5,000 separate visitors.
-3. **Specialists.** Seed 22706849 and the within-synset filename hash give
-   an ordered sample of 300 per class. The first five train the local
+3. **Specialists.** Development uses the original global sample for local
    RootSIFT mixtures, two Gaussian children per parent, a conditional RGB
-   model and 64 directional words. [Texture fitting](training/texture_heads.py)
-   uses 90,000 photos for the SVMs and extends the conditional colour and
-   split-Gaussian SVMs to 180,000. The scattering vocabulary uses 24 sites
-   from three photos per synset and 256 Gaussians. Fit the four-state
+   model and 64 directional words. The first 90,000 `prefix` rows train
+   those SVMs. The first 90,000 `color_prefix` rows supply the separate
+   texture sample. Seed 22423171 partitions the next 210,000 into examples
+   for structure and readout. In the full refit, a within-synset filename
+   hash with seed 22706849 selects 300 per class. The first five supply
+   the local dictionaries and the first 90 supply the SVMs. In both phases
+   [texture fitting](training/texture_heads.py) extends the conditional
+   colour and split-Gaussian SVMs to 180,000 using all of `prefix` in
+   development and the separate `extension` during refit.
+   The scattering vocabulary uses 24 sites from each of three photos per
+   synset and 256 Gaussians. Fit the four-state
    wavelet tree by eight EM iterations on 2,000 images and a ridge
    classifier on 30,000 others. The two-level convolutional recursive
    feature machine alternates analytic gradient outer products on 4,000

@@ -254,7 +254,7 @@ def wavelets(run, order):
     folder = PANEL + "wavelet/"
     if run.cp.exists(folder + "tree-head.npz"):
         return
-    rows = order[:2].ravel()
+    rows = order.tree
     key = folder + "tree.npz"
     if not run.cp.exists(key):
         data = [np.stack(v) for v in zip(*run.apply(hmt.observations, rows, step=16), strict=True)]
@@ -262,7 +262,7 @@ def wavelets(run, order):
         run.cp.save(key, params)
         del data
     tree = hmt.Tree(run.cp.arrays(key), run.device)
-    fit = order[2:32].ravel()
+    fit = order.wavelet
     table = np.empty((len(fit), 12876))
     for sl in slices(len(fit), 16):
         batch = [np.stack(v) for v in zip(*run.apply(hmt.observations, fit[sl]), strict=True)]
@@ -275,7 +275,7 @@ def recursive_metric(run, order):
     target = PANEL + "convrfm/deep.npz"
     if run.cp.exists(target):
         return
-    rows = order[:90].ravel()
+    rows = order.visual[:90000]
     rng = np.random.default_rng([SEED, 77])
     labels = run.labels[rows]
     visits = np.sort(np.concatenate([rng.choice(g, 4, replace=False) for g in by_class(labels)]))
@@ -345,11 +345,11 @@ def specialist_svms(run, order):
         restart.unlink()
         data.remove()
 
-    rows = order[:90].ravel()
-    fit(PANEL, "pairs", rows, lambda blob: ordered_pairs(grid(blob)))
+    rows = order.visual[:90000]
+    fit(PANEL, "pairs", order.fisher[:90000], lambda blob: ordered_pairs(grid(blob)))
     fit(PANEL, "scatter", rows, texture.scatter)
     for base, count in ((PANEL, 90), (TRANSFER, 180)):
-        ids = order[:count].ravel()
+        ids = order.fisher[: count * 1000]
         fit(base, "binding", ids, lambda blob: gradients(blob, route, color, dictionary)[0])
         fit(base, "gaussians", ids, lambda blob: gradients(blob, route, color, dictionary)[1])
 
