@@ -11,6 +11,7 @@ library for public downloads.
 | --- | ---: | --- |
 | `rubikcube` | 213 kB | Replay 10,770 recorded commands on a fresh simulation and render the full solve. The solver can also generate these commands from scratch. |
 | `imagenet12-rankings` | 3.95 MB | Recount 50,000 original validation predictions against the official ImageNet devkit. |
+| `imagenet12-refit` | 184 MB | Fit the 29 final coefficients from training measurements, using the frozen class kernel. |
 | `wmt14en2de` | 1.20 GB | Recompute the German outputs with the fitted edit selector or fit its five regressors again. Includes machine translations and numerical examples. |
 
 ## Smallest checks
@@ -35,6 +36,29 @@ The TSV contains the five predicted synsets per image in validation order.
 The scorer obtains labels independently from the devkit. This checks the
 reported counts. Testing the raw-image classifier requires the fitted model
 and licensed photographs.
+
+### Refit the ImageNet classification head
+
+This experiment needs only NumPy, SciPy and threadpoolctl from
+[the ImageNet requirements](../imagenet12/requirements.txt).
+
+```bash
+python checkpoints.py imagenet12-refit imagenet12/work/held --gh
+(cd imagenet12 && python refit.py work/held --output work/refit.npz)
+```
+
+`queries.npz` holds 3,607 training examples in a shuffled order. Each row
+contains an integer target and ten numerical responses for each of the
+1,000 candidate classes. These are the outputs of `fit.measurements`,
+before forming the design matrix or fitting the slopes. The export
+applies the same NumPy `default_rng(2012).permutation(3607)` to both
+arrays and omits the source identifiers. It contains no validation rows.
+The second file, `calibration.npz`, also belongs to the full classifier.
+Training uses its fixed class kernel. After fitting, the program compares
+the estimated parameters to the deployed values with absolute tolerance
+`1e-7`. The output works with `predict.py --refit`.
+
+### Recompute the WMT14 decisions
 
 ```bash
 python checkpoints.py wmt14en2de wmt14en2de/work/checkpoint --gh

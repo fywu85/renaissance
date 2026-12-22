@@ -1,0 +1,23 @@
+{
+  "tag": "checkpoints-v1",
+  "entries": [
+    {
+      "tar": [
+        "imagenet12-refit.tar",
+        183941120,
+        "6d28bff3172fbb956963eea8877e28942fe0719ec1827f1e0c984b370dc74a96",
+        923281986
+      ],
+      "files": {
+        "calibration.npz": [
+          8135084,
+          "43cf21bc0435abf1241ea26b6e70429053f3dad14eac3ad23621d46bd52ffd3d"
+        ],
+        "queries.npz": [
+          175794233,
+          "0a2b71672e86b59040e113bd10d228225f4462170ac78eae5ce86b6f1cdbe61a"
+        ]
+      }
+    }
+  ]
+}
