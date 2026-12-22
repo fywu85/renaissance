@@ -31,6 +31,7 @@ def records(data):
 def extract(archive, dest, cache):
     check(archive, DIGEST)
     english, german = [], []
+    positions = []
     position = 0
     with tarfile.open(archive, "r:gz") as tar:
         for year, expected in ROWS.items():
@@ -41,12 +42,14 @@ def extract(archive, dest, cache):
                 raise ValueError("Inconsistent training segment IDs")
             for key, (lang, text) in en.items():
                 if lang in ("en", "de") and position not in UNPAIRED:
+                    positions.append(position)
                     english.append(text)
                     german.append(de[key][1])
                 position += 1
     if len(english) != 4851:
         raise ValueError("Wrong earlier news population")
     dest.mkdir(parents=True)
+    (dest / "indices.txt").write_text("".join(f"{i}\n" for i in positions))
     (dest / "input.en").write_text("\n".join(english) + "\n", encoding="utf-8")
     answers = ("\n".join(german) + "\n").encode()
     (dest / "answers.de").write_bytes(answers)

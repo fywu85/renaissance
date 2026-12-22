@@ -1,0 +1,2406 @@
+{
+ "1": {
+  "production": {
+   "LexicalReordering0": [
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3
+   ],
+   "Distortion0": [
+    0.3
+   ],
+   "LM0": [
+    0.5
+   ],
+   "OpSequenceModel0": [
+    0.08,
+    -0.02,
+    0.02,
+    -0.001,
+    0.03
+   ],
+   "ClassLM": [
+    0.5
+   ],
+   "ClassOSM": [
+    0.08
+   ],
+   "POSLM": [
+    0.5
+   ],
+   "InflectionLM": [
+    0.5
+   ],
+   "GrammaticalOSM": [
+    0.08
+   ],
+   "WordPenalty0": [
+    -1
+   ],
+   "PhrasePenalty0": [
+    0.2
+   ],
+   "TranslationModel0": [
+    0.2,
+    0.2,
+    0.2,
+    0.2
+   ],
+   "PhraseLength_1,4": [
+    0
+   ],
+   "PhraseLength_2,3": [
+    0
+   ],
+   "PhraseLength_4,2": [
+    0
+   ],
+   "PhraseLength_s4": [
+    0
+   ],
+   "PhraseLength_1,1": [
+    0
+   ],
+   "PhraseLength_1,3": [
+    0
+   ],
+   "PhraseLength_t1": [
+    0
+   ],
+   "PhraseLength_t2": [
+    0
+   ],
+   "PhraseLength_3,5": [
+    0
+   ],
+   "TranslationModel0_cb_2": [
+    0
+   ],
+   "TranslationModel0_cb_1": [
+    0
+   ],
+   "PhraseLength_4,4": [
+    0
+   ],
+   "PhraseLength_3,1": [
+    0
+   ],
+   "TranslationModel0_cb_4_5": [
+    0
+   ],
+   "PhraseLength_3,2": [
+    0
+   ],
+   "PhraseLength_s3": [
+    0
+   ],
+   "PhraseLength_t5": [
+    0
+   ],
+   "PhraseLength_5,2": [
+    0
+   ],
+   "PhraseLength_4,3": [
+    0
+   ],
+   "PhraseLength_5,1": [
+    0
+   ],
+   "PhraseLength_3,4": [
+    0
+   ],
+   "PhraseLength_s5": [
+    0
+   ],
+   "PhraseLength_3,3": [
+    0
+   ],
+   "PhraseLength_s2": [
+    0
+   ],
+   "TranslationModel0_dom_commoncrawl": [
+    0
+   ],
+   "PhraseLength_2,5": [
+    0
+   ],
+   "PhraseLength_2,4": [
+    0
+   ],
+   "PhraseLength_2,1": [
+    0
+   ],
+   "TranslationModel0_dom_europarl": [
+    0
+   ],
+   "PhraseLength_t3": [
+    0
+   ],
+   "TranslationModel0_dom_news-commentary": [
+    0
+   ],
+   "PhraseLength_2,2": [
+    0
+   ],
+   "PhraseLength_5,3": [
+    0
+   ],
+   "PhraseLength_5,5": [
+    0
+   ],
+   "PhraseLength_4,5": [
+    0
+   ],
+   "TranslationModel0_cb_max": [
+    0
+   ],
+   "PhraseLength_s1": [
+    0
+   ],
+   "PhraseLength_1,2": [
+    0
+   ],
+   "PhraseLength_5,4": [
+    0
+   ],
+   "PhraseLength_1,5": [
+    0
+   ],
+   "PhraseLength_4,1": [
+    0
+   ],
+   "PhraseLength_t4": [
+    0
+   ],
+   "TranslationModel0_cb_6_9": [
+    0
+   ],
+   "TranslationModel0_cb_3": [
+    0
+   ]
+  },
+  "fit": {
+   "PhraseLength_1,1": [
+    0
+   ],
+   "PhraseLength_1,2": [
+    0
+   ],
+   "PhraseLength_1,3": [
+    0
+   ],
+   "PhraseLength_1,4": [
+    0
+   ],
+   "PhraseLength_1,5": [
+    0
+   ],
+   "PhraseLength_2,1": [
+    0
+   ],
+   "PhraseLength_2,2": [
+    0
+   ],
+   "PhraseLength_2,3": [
+    0
+   ],
+   "PhraseLength_2,4": [
+    0
+   ],
+   "PhraseLength_2,5": [
+    0
+   ],
+   "PhraseLength_3,1": [
+    0
+   ],
+   "PhraseLength_3,2": [
+    0
+   ],
+   "PhraseLength_3,3": [
+    0
+   ],
+   "PhraseLength_3,4": [
+    0
+   ],
+   "PhraseLength_3,5": [
+    0
+   ],
+   "PhraseLength_4,1": [
+    0
+   ],
+   "PhraseLength_4,2": [
+    0
+   ],
+   "PhraseLength_4,3": [
+    0
+   ],
+   "PhraseLength_4,4": [
+    0
+   ],
+   "PhraseLength_4,5": [
+    0
+   ],
+   "PhraseLength_5,1": [
+    0
+   ],
+   "PhraseLength_5,2": [
+    0
+   ],
+   "PhraseLength_5,3": [
+    0
+   ],
+   "PhraseLength_5,4": [
+    0
+   ],
+   "PhraseLength_5,5": [
+    0
+   ],
+   "PhraseLength_s1": [
+    0
+   ],
+   "PhraseLength_s2": [
+    0
+   ],
+   "PhraseLength_s3": [
+    0
+   ],
+   "PhraseLength_s4": [
+    0
+   ],
+   "PhraseLength_s5": [
+    0
+   ],
+   "PhraseLength_t1": [
+    0
+   ],
+   "PhraseLength_t2": [
+    0
+   ],
+   "PhraseLength_t3": [
+    0
+   ],
+   "PhraseLength_t4": [
+    0
+   ],
+   "PhraseLength_t5": [
+    0
+   ],
+   "TranslationModel0_cb_1": [
+    0
+   ],
+   "TranslationModel0_cb_2": [
+    0
+   ],
+   "TranslationModel0_cb_3": [
+    0
+   ],
+   "TranslationModel0_cb_4_5": [
+    0
+   ],
+   "TranslationModel0_cb_6_9": [
+    0
+   ],
+   "TranslationModel0_cb_max": [
+    0
+   ],
+   "TranslationModel0_dom_commoncrawl": [
+    0
+   ],
+   "TranslationModel0_dom_europarl": [
+    0
+   ],
+   "TranslationModel0_dom_news-commentary": [
+    0
+   ],
+   "LexicalReordering0": [
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3
+   ],
+   "Distortion0": [
+    0.3
+   ],
+   "LM0": [
+    0.5
+   ],
+   "OpSequenceModel0": [
+    0.08,
+    -0.02,
+    0.02,
+    -0.001,
+    0.03
+   ],
+   "ClassLM": [
+    0.5
+   ],
+   "ClassOSM": [
+    0.08
+   ],
+   "POSLM": [
+    0.5
+   ],
+   "InflectionLM": [
+    0.5
+   ],
+   "GrammaticalOSM": [
+    0.08
+   ],
+   "WordPenalty0": [
+    -1
+   ],
+   "PhrasePenalty0": [
+    0.2
+   ],
+   "TranslationModel0": [
+    0.2,
+    0.2,
+    0.2,
+    0.2
+   ]
+  }
+ },
+ "2": {
+  "production": {
+   "LexicalReordering0": [
+    0.0363925574957245,
+    0.0163495688705772,
+    0.0333385217700876,
+    0.00375054638364081,
+    0.027949305042345,
+    0.006669884483488,
+    0.0314181533690959,
+    -0.0166174715023947
+   ],
+   "Distortion0": [
+    0.00626542975890387
+   ],
+   "LM0": [
+    0.0922475197601033
+   ],
+   "OpSequenceModel0": [
+    0.0971695465023584,
+    0.0186477509949475,
+    0.0231849532240331,
+    0.0121703239989462,
+    0.00347701250453966
+   ],
+   "ClassLM": [
+    0.0157973447895609
+   ],
+   "ClassOSM": [
+    -0.00625484572786465
+   ],
+   "POSLM": [
+    0.00527044037941363
+   ],
+   "InflectionLM": [
+    -0.0189781175022571
+   ],
+   "GrammaticalOSM": [
+    0.0759960567156973
+   ],
+   "WordPenalty0": [
+    -0.309571600171655
+   ],
+   "PhrasePenalty0": [
+    0.0101631122663506
+   ],
+   "TranslationModel0": [
+    0.0604339126158968,
+    0.0500801068672328,
+    0.0190015471094294,
+    0.00280437019345623
+   ],
+   "PhraseLength_1,4": [
+    0
+   ],
+   "PhraseLength_2,3": [
+    0.0305661841013407
+   ],
+   "PhraseLength_4,2": [
+    -0.0389555213196828
+   ],
+   "PhraseLength_s4": [
+    0.00253040662078724
+   ],
+   "PhraseLength_1,1": [
+    -0.0102128662584153
+   ],
+   "PhraseLength_1,3": [
+    0.000971636664851144
+   ],
+   "PhraseLength_t1": [
+    -0.0698835526360396
+   ],
+   "PhraseLength_t2": [
+    -0.0408494748739785
+   ],
+   "PhraseLength_3,5": [
+    0.00629279445453945
+   ],
+   "TranslationModel0_cb_2": [
+    0.00805612116421429
+   ],
+   "TranslationModel0_cb_1": [
+    0.0453177452086035
+   ],
+   "PhraseLength_4,4": [
+    0.0237863885262916
+   ],
+   "PhraseLength_3,1": [
+    -0.0498973740236497
+   ],
+   "TranslationModel0_cb_4_5": [
+    -0.00677201585992627
+   ],
+   "PhraseLength_3,2": [
+    -0.0430640250607782
+   ],
+   "PhraseLength_s3": [
+    -0.0534371444045437
+   ],
+   "PhraseLength_t5": [
+    0.0142542473411252
+   ],
+   "PhraseLength_5,2": [
+    0.00725503666107074
+   ],
+   "PhraseLength_4,3": [
+    -0.00826716855237237
+   ],
+   "PhraseLength_5,1": [
+    -0.000823473799572656
+   ],
+   "PhraseLength_3,4": [
+    0.0103939707895308
+   ],
+   "PhraseLength_s5": [
+    0.0202471156853182
+   ],
+   "PhraseLength_3,3": [
+    0.0228378965139309
+   ],
+   "PhraseLength_s2": [
+    0.01717738483673
+   ],
+   "TranslationModel0_dom_commoncrawl": [
+    0.0338007363563687
+   ],
+   "PhraseLength_2,5": [
+    0
+   ],
+   "PhraseLength_2,4": [
+    -0.000342432302694314
+   ],
+   "PhraseLength_2,1": [
+    -0.0231216299614053
+   ],
+   "TranslationModel0_dom_europarl": [
+    0.0367298443310213
+   ],
+   "PhraseLength_t3": [
+    0.0457302510337217
+   ],
+   "TranslationModel0_dom_news-commentary": [
+    0.0667997097460657
+   ],
+   "PhraseLength_2,2": [
+    0.0100752286240036
+   ],
+   "PhraseLength_5,3": [
+    -0.000378356494201102
+   ],
+   "PhraseLength_5,5": [
+    -0.00383358127330661
+   ],
+   "PhraseLength_4,5": [
+    0.0117950432060727
+   ],
+   "TranslationModel0_cb_max": [
+    -0.0238422939210116
+   ],
+   "PhraseLength_s1": [
+    0.0145986806589185
+   ],
+   "PhraseLength_1,2": [
+    0.0238398966832121
+   ],
+   "PhraseLength_5,4": [
+    0.0180274544066064
+   ],
+   "PhraseLength_1,5": [
+    0
+   ],
+   "PhraseLength_4,1": [
+    0.0141716557142978
+   ],
+   "PhraseLength_t4": [
+    0.051865370564318
+   ],
+   "TranslationModel0_cb_6_9": [
+    -0.0024079303846847
+   ],
+   "TranslationModel0_cb_3": [
+    -0.0192348028704091
+   ]
+  },
+  "fit": {
+   "PhraseLength_1,1": [
+    -0.0102128662584153
+   ],
+   "PhraseLength_1,2": [
+    0.0238398966832121
+   ],
+   "PhraseLength_1,3": [
+    0.000971636664851144
+   ],
+   "PhraseLength_1,4": [
+    0
+   ],
+   "PhraseLength_1,5": [
+    0
+   ],
+   "PhraseLength_2,1": [
+    -0.0231216299614053
+   ],
+   "PhraseLength_2,2": [
+    0.0100752286240036
+   ],
+   "PhraseLength_2,3": [
+    0.0305661841013407
+   ],
+   "PhraseLength_2,4": [
+    -0.000342432302694314
+   ],
+   "PhraseLength_2,5": [
+    0
+   ],
+   "PhraseLength_3,1": [
+    -0.0498973740236497
+   ],
+   "PhraseLength_3,2": [
+    -0.0430640250607782
+   ],
+   "PhraseLength_3,3": [
+    0.0228378965139309
+   ],
+   "PhraseLength_3,4": [
+    0.0103939707895308
+   ],
+   "PhraseLength_3,5": [
+    0.00629279445453945
+   ],
+   "PhraseLength_4,1": [
+    0.0141716557142978
+   ],
+   "PhraseLength_4,2": [
+    -0.0389555213196828
+   ],
+   "PhraseLength_4,3": [
+    -0.00826716855237237
+   ],
+   "PhraseLength_4,4": [
+    0.0237863885262916
+   ],
+   "PhraseLength_4,5": [
+    0.0117950432060727
+   ],
+   "PhraseLength_5,1": [
+    -0.000823473799572656
+   ],
+   "PhraseLength_5,2": [
+    0.00725503666107074
+   ],
+   "PhraseLength_5,3": [
+    -0.000378356494201102
+   ],
+   "PhraseLength_5,4": [
+    0.0180274544066064
+   ],
+   "PhraseLength_5,5": [
+    -0.00383358127330661
+   ],
+   "PhraseLength_s1": [
+    0.0145986806589185
+   ],
+   "PhraseLength_s2": [
+    0.01717738483673
+   ],
+   "PhraseLength_s3": [
+    -0.0534371444045437
+   ],
+   "PhraseLength_s4": [
+    0.00253040662078724
+   ],
+   "PhraseLength_s5": [
+    0.0202471156853182
+   ],
+   "PhraseLength_t1": [
+    -0.0698835526360396
+   ],
+   "PhraseLength_t2": [
+    -0.0408494748739785
+   ],
+   "PhraseLength_t3": [
+    0.0457302510337217
+   ],
+   "PhraseLength_t4": [
+    0.051865370564318
+   ],
+   "PhraseLength_t5": [
+    0.0142542473411252
+   ],
+   "TranslationModel0_cb_1": [
+    0.0453177452086035
+   ],
+   "TranslationModel0_cb_2": [
+    0.00805612116421429
+   ],
+   "TranslationModel0_cb_3": [
+    -0.0192348028704091
+   ],
+   "TranslationModel0_cb_4_5": [
+    -0.00677201585992627
+   ],
+   "TranslationModel0_cb_6_9": [
+    -0.0024079303846847
+   ],
+   "TranslationModel0_cb_max": [
+    -0.0238422939210116
+   ],
+   "TranslationModel0_dom_commoncrawl": [
+    0.0338007363563687
+   ],
+   "TranslationModel0_dom_europarl": [
+    0.0367298443310213
+   ],
+   "TranslationModel0_dom_news-commentary": [
+    0.0667997097460657
+   ],
+   "LexicalReordering0": [
+    0.036393,
+    0.01635,
+    0.033339,
+    0.003751,
+    0.027949,
+    0.00667,
+    0.031418,
+    -0.016617
+   ],
+   "Distortion0": [
+    0.006265
+   ],
+   "LM0": [
+    0.092248
+   ],
+   "OpSequenceModel0": [
+    0.09717,
+    0.018648,
+    0.023185,
+    0.01217,
+    0.003477
+   ],
+   "ClassLM": [
+    0.015797
+   ],
+   "ClassOSM": [
+    -0.006255
+   ],
+   "POSLM": [
+    0.00527
+   ],
+   "InflectionLM": [
+    -0.018978
+   ],
+   "GrammaticalOSM": [
+    0.075996
+   ],
+   "WordPenalty0": [
+    -0.309572
+   ],
+   "PhrasePenalty0": [
+    0.010163
+   ],
+   "TranslationModel0": [
+    0.060434,
+    0.05008,
+    0.019002,
+    0.002804
+   ]
+  }
+ },
+ "3": {
+  "production": {
+   "LexicalReordering0": [
+    0.0582672180886873,
+    0.0461107411332564,
+    -0.0176134585665323,
+    0.0603740469305539,
+    0.0158367028173347,
+    -0.00783292453853724,
+    0.0347638101625944,
+    0.0038132597397051
+   ],
+   "Distortion0": [
+    0.00230130136169848
+   ],
+   "LM0": [
+    0.122545104463807
+   ],
+   "OpSequenceModel0": [
+    0.0983796058864402,
+    0.0129828101627823,
+    0.0479093721242361,
+    0.00502320366850203,
+    -0.0148915627412819
+   ],
+   "ClassLM": [
+    0.0434098779478825
+   ],
+   "ClassOSM": [
+    0.0202387468425195
+   ],
+   "POSLM": [
+    0.0145733184830581
+   ],
+   "InflectionLM": [
+    0.0107427854042865
+   ],
+   "GrammaticalOSM": [
+    0.0932873736772033
+   ],
+   "WordPenalty0": [
+    -0.0801016260862135
+   ],
+   "PhrasePenalty0": [
+    0.00472388554539051
+   ],
+   "TranslationModel0": [
+    0.0935553858987421,
+    0.0523874771752917,
+    0.0318218007933667,
+    0.00651259976009568
+   ],
+   "PhraseLength_1,4": [
+    -0.00156343163211425
+   ],
+   "PhraseLength_2,3": [
+    0.00676771369092438
+   ],
+   "PhraseLength_4,2": [
+    0.0119527293330834
+   ],
+   "PhraseLength_s4": [
+    -0.0284444903165564
+   ],
+   "PhraseLength_1,1": [
+    -0.0135440154397336
+   ],
+   "PhraseLength_1,3": [
+    -0.0086340445042493
+   ],
+   "PhraseLength_t1": [
+    -0.0298643717509311
+   ],
+   "PhraseLength_t2": [
+    0.021832787609246
+   ],
+   "PhraseLength_3,5": [
+    -0.00117734819815319
+   ],
+   "TranslationModel0_cb_2": [
+    0.00512003807212451
+   ],
+   "TranslationModel0_cb_1": [
+    0.0207778500233294
+   ],
+   "PhraseLength_4,4": [
+    -0.0197373338931062
+   ],
+   "PhraseLength_3,1": [
+    -0.0166710083350245
+   ],
+   "TranslationModel0_cb_4_5": [
+    -0.0260029540715396
+   ],
+   "PhraseLength_3,2": [
+    0.00995848506892247
+   ],
+   "PhraseLength_s3": [
+    0.0160013666743648
+   ],
+   "PhraseLength_t5": [
+    0.00819284518332681
+   ],
+   "PhraseLength_5,2": [
+    -0.00245667391233008
+   ],
+   "PhraseLength_4,3": [
+    -0.0187799436816553
+   ],
+   "PhraseLength_5,1": [
+    -0.00554989467508587
+   ],
+   "PhraseLength_3,4": [
+    0.00847281587037319
+   ],
+   "PhraseLength_s5": [
+    0.00882787535032227
+   ],
+   "PhraseLength_3,3": [
+    0.0154184157866937
+   ],
+   "PhraseLength_s2": [
+    0.0135887705640317
+   ],
+   "TranslationModel0_dom_commoncrawl": [
+    0.0303653958071572
+   ],
+   "PhraseLength_2,5": [
+    -0.000642824234623045
+   ],
+   "PhraseLength_2,4": [
+    0.0136388405618887
+   ],
+   "PhraseLength_2,1": [
+    0.00861080813631178
+   ],
+   "TranslationModel0_dom_europarl": [
+    0.00531552171424324
+   ],
+   "PhraseLength_t3": [
+    -0.00679247322384525
+   ],
+   "TranslationModel0_dom_news-commentary": [
+    0.0680446409711845
+   ],
+   "PhraseLength_2,2": [
+    -0.0147858486098841
+   ],
+   "PhraseLength_5,3": [
+    -0.00156465340487749
+   ],
+   "PhraseLength_5,5": [
+    0.00814809005902873
+   ],
+   "PhraseLength_4,5": [
+    0.000830192972234731
+   ],
+   "TranslationModel0_cb_max": [
+    0.0311809048207971
+   ],
+   "PhraseLength_s1": [
+    -0.00554266774335634
+   ],
+   "PhraseLength_1,2": [
+    0.0171640276731466
+   ],
+   "PhraseLength_5,4": [
+    0.0102509975612573
+   ],
+   "PhraseLength_1,5": [
+    0.00103474754794581
+   ],
+   "PhraseLength_4,1": [
+    -0.00271018689953798
+   ],
+   "PhraseLength_t4": [
+    0.0110619370799471
+   ],
+   "TranslationModel0_cb_6_9": [
+    -0.0061665820467499
+   ],
+   "TranslationModel0_cb_3": [
+    -0.0204784994924523
+   ]
+  },
+  "fit": {
+   "PhraseLength_1,1": [
+    -0.0135440154397336
+   ],
+   "PhraseLength_1,2": [
+    0.0171640276731466
+   ],
+   "PhraseLength_1,3": [
+    -0.0086340445042493
+   ],
+   "PhraseLength_1,4": [
+    -0.00156343163211425
+   ],
+   "PhraseLength_1,5": [
+    0.00103474754794581
+   ],
+   "PhraseLength_2,1": [
+    0.00861080813631178
+   ],
+   "PhraseLength_2,2": [
+    -0.0147858486098841
+   ],
+   "PhraseLength_2,3": [
+    0.00676771369092438
+   ],
+   "PhraseLength_2,4": [
+    0.0136388405618887
+   ],
+   "PhraseLength_2,5": [
+    -0.000642824234623045
+   ],
+   "PhraseLength_3,1": [
+    -0.0166710083350245
+   ],
+   "PhraseLength_3,2": [
+    0.00995848506892247
+   ],
+   "PhraseLength_3,3": [
+    0.0154184157866937
+   ],
+   "PhraseLength_3,4": [
+    0.00847281587037319
+   ],
+   "PhraseLength_3,5": [
+    -0.00117734819815319
+   ],
+   "PhraseLength_4,1": [
+    -0.00271018689953798
+   ],
+   "PhraseLength_4,2": [
+    0.0119527293330834
+   ],
+   "PhraseLength_4,3": [
+    -0.0187799436816553
+   ],
+   "PhraseLength_4,4": [
+    -0.0197373338931062
+   ],
+   "PhraseLength_4,5": [
+    0.000830192972234731
+   ],
+   "PhraseLength_5,1": [
+    -0.00554989467508587
+   ],
+   "PhraseLength_5,2": [
+    -0.00245667391233008
+   ],
+   "PhraseLength_5,3": [
+    -0.00156465340487749
+   ],
+   "PhraseLength_5,4": [
+    0.0102509975612573
+   ],
+   "PhraseLength_5,5": [
+    0.00814809005902873
+   ],
+   "PhraseLength_s1": [
+    -0.00554266774335634
+   ],
+   "PhraseLength_s2": [
+    0.0135887705640317
+   ],
+   "PhraseLength_s3": [
+    0.0160013666743648
+   ],
+   "PhraseLength_s4": [
+    -0.0284444903165564
+   ],
+   "PhraseLength_s5": [
+    0.00882787535032227
+   ],
+   "PhraseLength_t1": [
+    -0.0298643717509311
+   ],
+   "PhraseLength_t2": [
+    0.021832787609246
+   ],
+   "PhraseLength_t3": [
+    -0.00679247322384525
+   ],
+   "PhraseLength_t4": [
+    0.0110619370799471
+   ],
+   "PhraseLength_t5": [
+    0.00819284518332681
+   ],
+   "TranslationModel0_cb_1": [
+    0.0207778500233294
+   ],
+   "TranslationModel0_cb_2": [
+    0.00512003807212451
+   ],
+   "TranslationModel0_cb_3": [
+    -0.0204784994924523
+   ],
+   "TranslationModel0_cb_4_5": [
+    -0.0260029540715396
+   ],
+   "TranslationModel0_cb_6_9": [
+    -0.0061665820467499
+   ],
+   "TranslationModel0_cb_max": [
+    0.0311809048207971
+   ],
+   "TranslationModel0_dom_commoncrawl": [
+    0.0303653958071572
+   ],
+   "TranslationModel0_dom_europarl": [
+    0.00531552171424324
+   ],
+   "TranslationModel0_dom_news-commentary": [
+    0.0680446409711845
+   ],
+   "LexicalReordering0": [
+    0.058267,
+    0.046111,
+    -0.017613,
+    0.060374,
+    0.015837,
+    -0.007833,
+    0.034764,
+    0.003813
+   ],
+   "Distortion0": [
+    0.002301
+   ],
+   "LM0": [
+    0.122545
+   ],
+   "OpSequenceModel0": [
+    0.09838,
+    0.012983,
+    0.047909,
+    0.005023,
+    -0.014892
+   ],
+   "ClassLM": [
+    0.04341
+   ],
+   "ClassOSM": [
+    0.020239
+   ],
+   "POSLM": [
+    0.014573
+   ],
+   "InflectionLM": [
+    0.010743
+   ],
+   "GrammaticalOSM": [
+    0.093287
+   ],
+   "WordPenalty0": [
+    -0.080102
+   ],
+   "PhrasePenalty0": [
+    0.004724
+   ],
+   "TranslationModel0": [
+    0.093555,
+    0.052387,
+    0.031822,
+    0.006513
+   ]
+  }
+ },
+ "4": {
+  "production": {
+   "LexicalReordering0": [
+    0.0292555767557656,
+    0.0102649274916285,
+    0.0183384787664051,
+    0.0251983122688745,
+    -0.0204434267652189,
+    0.00239125015278084,
+    0.0220724500442608,
+    0.0301595864680636
+   ],
+   "Distortion0": [
+    0.00949421337243449
+   ],
+   "LM0": [
+    0.100413976162397
+   ],
+   "OpSequenceModel0": [
+    0.0673603917923642,
+    -0.00621438612552342,
+    0.0654981984606081,
+    0.0360150912947712,
+    -0.00658457449111567
+   ],
+   "ClassLM": [
+    0.0288035718996165
+   ],
+   "ClassOSM": [
+    0.0123367877348385
+   ],
+   "POSLM": [
+    0.0156910971587216
+   ],
+   "InflectionLM": [
+    0.00788021987994312
+   ],
+   "GrammaticalOSM": [
+    0.0720265709957318
+   ],
+   "WordPenalty0": [
+    -0.237293381586264
+   ],
+   "PhrasePenalty0": [
+    0.00780554323253509
+   ],
+   "TranslationModel0": [
+    0.0529084602515695,
+    0.0619021622848287,
+    0.0422492578417807,
+    -0.0113981067219581
+   ],
+   "PhraseLength_1,4": [
+    0.00146997146576965
+   ],
+   "PhraseLength_2,3": [
+    0.0628667356471824
+   ],
+   "PhraseLength_4,2": [
+    0.00826921631484164
+   ],
+   "PhraseLength_s4": [
+    -0.0127591775217402
+   ],
+   "PhraseLength_1,1": [
+    -0.0379545171710936
+   ],
+   "PhraseLength_1,3": [
+    0.010937350696191
+   ],
+   "PhraseLength_t1": [
+    -0.0624152864208504
+   ],
+   "PhraseLength_t2": [
+    -0.0045865296690973
+   ],
+   "PhraseLength_3,5": [
+    0.0109992200763166
+   ],
+   "TranslationModel0_cb_2": [
+    -0.00427304332633235
+   ],
+   "TranslationModel0_cb_1": [
+    -0.00972510534289882
+   ],
+   "PhraseLength_4,4": [
+    -0.0174595279588548
+   ],
+   "PhraseLength_3,1": [
+    0.000488434725102218
+   ],
+   "TranslationModel0_cb_4_5": [
+    -0.00530231978087849
+   ],
+   "PhraseLength_3,2": [
+    0.00287791241876675
+   ],
+   "PhraseLength_s3": [
+    -0.0132074040951334
+   ],
+   "PhraseLength_t5": [
+    0.0297317515089552
+   ],
+   "PhraseLength_5,2": [
+    0.00239396996073517
+   ],
+   "PhraseLength_4,3": [
+    -0.0112210552807634
+   ],
+   "PhraseLength_5,1": [
+    0.000334778077353311
+   ],
+   "PhraseLength_3,4": [
+    0.00558505201327116
+   ],
+   "PhraseLength_s5": [
+    0.0103233519668886
+   ],
+   "PhraseLength_3,3": [
+    -0.0331580427756338
+   ],
+   "PhraseLength_s2": [
+    0.0156016407581808
+   ],
+   "TranslationModel0_dom_commoncrawl": [
+    0.0292544654961315
+   ],
+   "PhraseLength_2,5": [
+    -0.00233267010117199
+   ],
+   "PhraseLength_2,4": [
+    0.0309958093426848
+   ],
+   "PhraseLength_2,1": [
+    -0.0230047690957362
+   ],
+   "TranslationModel0_dom_europarl": [
+    0.0479847466280111
+   ],
+   "PhraseLength_t3": [
+    0.0200929076951493
+   ],
+   "TranslationModel0_dom_news-commentary": [
+    0.027136765793017
+   ],
+   "PhraseLength_2,2": [
+    -0.0529237400715376
+   ],
+   "PhraseLength_5,3": [
+    -0.00933199724735432
+   ],
+   "PhraseLength_5,5": [
+    0.0125432875563355
+   ],
+   "PhraseLength_4,5": [
+    0.00993135513097813
+   ],
+   "TranslationModel0_cb_max": [
+    0.0287985712312633
+   ],
+   "PhraseLength_s1": [
+    0.00783910327348334
+   ],
+   "PhraseLength_1,2": [
+    0.034795761661312
+   ],
+   "PhraseLength_5,4": [
+    0.00438333584501162
+   ],
+   "PhraseLength_1,5": [
+    -0.00140955783576463
+   ],
+   "PhraseLength_4,1": [
+    -0.0022791212775563
+   ],
+   "PhraseLength_t4": [
+    0.0249745879230498
+   ],
+   "TranslationModel0_cb_6_9": [
+    0.0102145318672244
+   ],
+   "TranslationModel0_cb_3": [
+    -0.0119150369222264
+   ]
+  },
+  "fit": {
+   "PhraseLength_1,1": [
+    -0.0379545171710936
+   ],
+   "PhraseLength_1,2": [
+    0.034795761661312
+   ],
+   "PhraseLength_1,3": [
+    0.010937350696191
+   ],
+   "PhraseLength_1,4": [
+    0.00146997146576965
+   ],
+   "PhraseLength_1,5": [
+    -0.00140955783576463
+   ],
+   "PhraseLength_2,1": [
+    -0.0230047690957362
+   ],
+   "PhraseLength_2,2": [
+    -0.0529237400715376
+   ],
+   "PhraseLength_2,3": [
+    0.0628667356471824
+   ],
+   "PhraseLength_2,4": [
+    0.0309958093426848
+   ],
+   "PhraseLength_2,5": [
+    -0.00233267010117199
+   ],
+   "PhraseLength_3,1": [
+    0.000488434725102218
+   ],
+   "PhraseLength_3,2": [
+    0.00287791241876675
+   ],
+   "PhraseLength_3,3": [
+    -0.0331580427756338
+   ],
+   "PhraseLength_3,4": [
+    0.00558505201327116
+   ],
+   "PhraseLength_3,5": [
+    0.0109992200763166
+   ],
+   "PhraseLength_4,1": [
+    -0.0022791212775563
+   ],
+   "PhraseLength_4,2": [
+    0.00826921631484164
+   ],
+   "PhraseLength_4,3": [
+    -0.0112210552807634
+   ],
+   "PhraseLength_4,4": [
+    -0.0174595279588548
+   ],
+   "PhraseLength_4,5": [
+    0.00993135513097813
+   ],
+   "PhraseLength_5,1": [
+    0.000334778077353311
+   ],
+   "PhraseLength_5,2": [
+    0.00239396996073517
+   ],
+   "PhraseLength_5,3": [
+    -0.00933199724735432
+   ],
+   "PhraseLength_5,4": [
+    0.00438333584501162
+   ],
+   "PhraseLength_5,5": [
+    0.0125432875563355
+   ],
+   "PhraseLength_s1": [
+    0.00783910327348334
+   ],
+   "PhraseLength_s2": [
+    0.0156016407581808
+   ],
+   "PhraseLength_s3": [
+    -0.0132074040951334
+   ],
+   "PhraseLength_s4": [
+    -0.0127591775217402
+   ],
+   "PhraseLength_s5": [
+    0.0103233519668886
+   ],
+   "PhraseLength_t1": [
+    -0.0624152864208504
+   ],
+   "PhraseLength_t2": [
+    -0.0045865296690973
+   ],
+   "PhraseLength_t3": [
+    0.0200929076951493
+   ],
+   "PhraseLength_t4": [
+    0.0249745879230498
+   ],
+   "PhraseLength_t5": [
+    0.0297317515089552
+   ],
+   "TranslationModel0_cb_1": [
+    -0.00972510534289882
+   ],
+   "TranslationModel0_cb_2": [
+    -0.00427304332633235
+   ],
+   "TranslationModel0_cb_3": [
+    -0.0119150369222264
+   ],
+   "TranslationModel0_cb_4_5": [
+    -0.00530231978087849
+   ],
+   "TranslationModel0_cb_6_9": [
+    0.0102145318672244
+   ],
+   "TranslationModel0_cb_max": [
+    0.0287985712312633
+   ],
+   "TranslationModel0_dom_commoncrawl": [
+    0.0292544654961315
+   ],
+   "TranslationModel0_dom_europarl": [
+    0.0479847466280111
+   ],
+   "TranslationModel0_dom_news-commentary": [
+    0.027136765793017
+   ],
+   "LexicalReordering0": [
+    0.029256,
+    0.010265,
+    0.018338,
+    0.025198,
+    -0.020443,
+    0.002391,
+    0.022072,
+    0.03016
+   ],
+   "Distortion0": [
+    0.009494
+   ],
+   "LM0": [
+    0.100414
+   ],
+   "OpSequenceModel0": [
+    0.06736,
+    -0.006214,
+    0.065498,
+    0.036015,
+    -0.006585
+   ],
+   "ClassLM": [
+    0.028804
+   ],
+   "ClassOSM": [
+    0.012337
+   ],
+   "POSLM": [
+    0.015691
+   ],
+   "InflectionLM": [
+    0.00788
+   ],
+   "GrammaticalOSM": [
+    0.072027
+   ],
+   "WordPenalty0": [
+    -0.237293
+   ],
+   "PhrasePenalty0": [
+    0.007806
+   ],
+   "TranslationModel0": [
+    0.052908,
+    0.061902,
+    0.042249,
+    -0.011398
+   ]
+  }
+ },
+ "5": {
+  "production": {
+   "LexicalReordering0": [
+    0.0575955568434084,
+    0.0195176455835505,
+    0.0170233290447466,
+    0.0334824922925516,
+    -0.0221224969644206,
+    0.0154969665078511,
+    0.0254626952018589,
+    0.0239703945534192
+   ],
+   "Distortion0": [
+    -0.00838589931402109
+   ],
+   "LM0": [
+    0.0932628268298408
+   ],
+   "OpSequenceModel0": [
+    0.0586052567288114,
+    -0.0201631011668135,
+    0.0375738182480111,
+    0.0468875083540509,
+    0.0243548236783477
+   ],
+   "ClassLM": [
+    0.023026065969093
+   ],
+   "ClassOSM": [
+    0.0189858901895637
+   ],
+   "POSLM": [
+    0.0171513879829612
+   ],
+   "InflectionLM": [
+    0.0071509092815389
+   ],
+   "GrammaticalOSM": [
+    0.0641764971914539
+   ],
+   "WordPenalty0": [
+    -0.192805197903815
+   ],
+   "PhrasePenalty0": [
+    0.00542157458912474
+   ],
+   "TranslationModel0": [
+    0.0419098851797824,
+    0.0622986205531545,
+    0.048860116035665,
+    -0.0143090438121442
+   ],
+   "PhraseLength_1,4": [
+    -0.00447102999687158
+   ],
+   "PhraseLength_2,3": [
+    0.0824049977804723
+   ],
+   "PhraseLength_4,2": [
+    0.0125643870042496
+   ],
+   "PhraseLength_s4": [
+    0.00295714535042722
+   ],
+   "PhraseLength_1,1": [
+    -0.04416003417474
+   ],
+   "PhraseLength_1,3": [
+    0.0140682939257927
+   ],
+   "PhraseLength_t1": [
+    -0.0686192225618242
+   ],
+   "PhraseLength_t2": [
+    0.0104994566956762
+   ],
+   "PhraseLength_3,5": [
+    0.00823036149205568
+   ],
+   "TranslationModel0_cb_2": [
+    -0.0157005579704326
+   ],
+   "TranslationModel0_cb_1": [
+    0.000966270404189378
+   ],
+   "PhraseLength_4,4": [
+    0.00313949687448341
+   ],
+   "PhraseLength_3,1": [
+    0.00845083480642399
+   ],
+   "TranslationModel0_cb_4_5": [
+    0.009904623730475
+   ],
+   "PhraseLength_3,2": [
+    0.0180480299234493
+   ],
+   "PhraseLength_s3": [
+    -0.00657231592376312
+   ],
+   "PhraseLength_t5": [
+    0.0138466737464933
+   ],
+   "PhraseLength_5,2": [
+    0.00320317081546202
+   ],
+   "PhraseLength_4,3": [
+    -0.0120816256801224
+   ],
+   "PhraseLength_5,1": [
+    -0.0003793324571744
+   ],
+   "PhraseLength_3,4": [
+    -0.00678258214024401
+   ],
+   "PhraseLength_s5": [
+    -0.0018442069776501
+   ],
+   "PhraseLength_3,3": [
+    -0.0345187994443577
+   ],
+   "PhraseLength_s2": [
+    0.00622855462929392
+   ],
+   "TranslationModel0_dom_commoncrawl": [
+    0.0477949078875934
+   ],
+   "PhraseLength_2,5": [
+    -0.00152293570448117
+   ],
+   "PhraseLength_2,4": [
+    0.0190587619872903
+   ],
+   "PhraseLength_2,1": [
+    -0.0325897726301281
+   ],
+   "TranslationModel0_dom_europarl": [
+    0.0353009613274163
+   ],
+   "PhraseLength_t3": [
+    0.0275917352600848
+   ],
+   "TranslationModel0_dom_news-commentary": [
+    0.0459544190460501
+   ],
+   "PhraseLength_2,2": [
+    -0.0611221665067593
+   ],
+   "PhraseLength_5,3": [
+    -0.0222807413876235
+   ],
+   "PhraseLength_5,5": [
+    0.00645473933101946
+   ],
+   "PhraseLength_4,5": [
+    -0.000724256672683808
+   ],
+   "TranslationModel0_cb_max": [
+    0.0158421957894322
+   ],
+   "PhraseLength_s1": [
+    0.00465209703220486
+   ],
+   "PhraseLength_1,2": [
+    0.0378061730830663
+   ],
+   "PhraseLength_5,4": [
+    0.0111579865391546
+   ],
+   "PhraseLength_1,5": [
+    0.00140875383193378
+   ],
+   "PhraseLength_4,1": [
+    0.0000591252452886043
+   ],
+   "PhraseLength_t4": [
+    0.0221025644519168
+   ],
+   "TranslationModel0_cb_6_9": [
+    0.0127919708811911
+   ],
+   "TranslationModel0_cb_3": [
+    -0.0183831667936361
+   ]
+  },
+  "fit": {
+   "PhraseLength_1,1": [
+    -0.04416003417474
+   ],
+   "PhraseLength_1,2": [
+    0.0378061730830663
+   ],
+   "PhraseLength_1,3": [
+    0.0140682939257927
+   ],
+   "PhraseLength_1,4": [
+    -0.00447102999687158
+   ],
+   "PhraseLength_1,5": [
+    0.00140875383193378
+   ],
+   "PhraseLength_2,1": [
+    -0.0325897726301281
+   ],
+   "PhraseLength_2,2": [
+    -0.0611221665067593
+   ],
+   "PhraseLength_2,3": [
+    0.0824049977804723
+   ],
+   "PhraseLength_2,4": [
+    0.0190587619872903
+   ],
+   "PhraseLength_2,5": [
+    -0.00152293570448117
+   ],
+   "PhraseLength_3,1": [
+    0.00845083480642399
+   ],
+   "PhraseLength_3,2": [
+    0.0180480299234493
+   ],
+   "PhraseLength_3,3": [
+    -0.0345187994443577
+   ],
+   "PhraseLength_3,4": [
+    -0.00678258214024401
+   ],
+   "PhraseLength_3,5": [
+    0.00823036149205568
+   ],
+   "PhraseLength_4,1": [
+    0.0000591252452886043
+   ],
+   "PhraseLength_4,2": [
+    0.0125643870042496
+   ],
+   "PhraseLength_4,3": [
+    -0.0120816256801224
+   ],
+   "PhraseLength_4,4": [
+    0.00313949687448341
+   ],
+   "PhraseLength_4,5": [
+    -0.000724256672683808
+   ],
+   "PhraseLength_5,1": [
+    -0.0003793324571744
+   ],
+   "PhraseLength_5,2": [
+    0.00320317081546202
+   ],
+   "PhraseLength_5,3": [
+    -0.0222807413876235
+   ],
+   "PhraseLength_5,4": [
+    0.0111579865391546
+   ],
+   "PhraseLength_5,5": [
+    0.00645473933101946
+   ],
+   "PhraseLength_s1": [
+    0.00465209703220486
+   ],
+   "PhraseLength_s2": [
+    0.00622855462929392
+   ],
+   "PhraseLength_s3": [
+    -0.00657231592376312
+   ],
+   "PhraseLength_s4": [
+    0.00295714535042722
+   ],
+   "PhraseLength_s5": [
+    -0.0018442069776501
+   ],
+   "PhraseLength_t1": [
+    -0.0686192225618242
+   ],
+   "PhraseLength_t2": [
+    0.0104994566956762
+   ],
+   "PhraseLength_t3": [
+    0.0275917352600848
+   ],
+   "PhraseLength_t4": [
+    0.0221025644519168
+   ],
+   "PhraseLength_t5": [
+    0.0138466737464933
+   ],
+   "TranslationModel0_cb_1": [
+    0.000966270404189378
+   ],
+   "TranslationModel0_cb_2": [
+    -0.0157005579704326
+   ],
+   "TranslationModel0_cb_3": [
+    -0.0183831667936361
+   ],
+   "TranslationModel0_cb_4_5": [
+    0.009904623730475
+   ],
+   "TranslationModel0_cb_6_9": [
+    0.0127919708811911
+   ],
+   "TranslationModel0_cb_max": [
+    0.0158421957894322
+   ],
+   "TranslationModel0_dom_commoncrawl": [
+    0.0477949078875934
+   ],
+   "TranslationModel0_dom_europarl": [
+    0.0353009613274163
+   ],
+   "TranslationModel0_dom_news-commentary": [
+    0.0459544190460501
+   ],
+   "LexicalReordering0": [
+    0.057596,
+    0.019518,
+    0.017023,
+    0.033482,
+    -0.022122,
+    0.015497,
+    0.025463,
+    0.02397
+   ],
+   "Distortion0": [
+    -0.008386
+   ],
+   "LM0": [
+    0.093263
+   ],
+   "OpSequenceModel0": [
+    0.058605,
+    -0.020163,
+    0.037574,
+    0.046888,
+    0.024355
+   ],
+   "ClassLM": [
+    0.023026
+   ],
+   "ClassOSM": [
+    0.018986
+   ],
+   "POSLM": [
+    0.017151
+   ],
+   "InflectionLM": [
+    0.007151
+   ],
+   "GrammaticalOSM": [
+    0.064176
+   ],
+   "WordPenalty0": [
+    -0.192805
+   ],
+   "PhrasePenalty0": [
+    0.005422
+   ],
+   "TranslationModel0": [
+    0.04191,
+    0.062299,
+    0.04886,
+    -0.014309
+   ]
+  }
+ },
+ "7": {
+  "production": {
+   "LexicalReordering0": [
+    0.0527304604708145,
+    0.0374534172945077,
+    -0.00508740814814192,
+    0.0515761707371075,
+    -0.0147849259669032,
+    0.0163335816580328,
+    0.0310333490214017,
+    -0.0111769685043022
+   ],
+   "Distortion0": [
+    -0.010194065370686
+   ],
+   "LM0": [
+    0.0864652272127351
+   ],
+   "OpSequenceModel0": [
+    0.0512219615788911,
+    -0.0330494822337263,
+    0.0258941516968921,
+    0.0740628870752614,
+    0.0238396076331528
+   ],
+   "ClassLM": [
+    0.0217593544881825
+   ],
+   "ClassOSM": [
+    0.0241516958008974
+   ],
+   "POSLM": [
+    0.0145354082031393
+   ],
+   "InflectionLM": [
+    0.00446423573263298
+   ],
+   "GrammaticalOSM": [
+    0.0639767649267897
+   ],
+   "WordPenalty0": [
+    -0.189861346647349
+   ],
+   "PhrasePenalty0": [
+    0.0113066487765216
+   ],
+   "TranslationModel0": [
+    0.0383892453107934,
+    0.0541259092432331,
+    0.0437855334476129,
+    -0.00874019282029167
+   ],
+   "PhraseLength_1,4": [
+    -0.00541752322683452
+   ],
+   "PhraseLength_2,3": [
+    0.0779790479717707
+   ],
+   "PhraseLength_4,2": [
+    0.000290820341208395
+   ],
+   "PhraseLength_s4": [
+    0.000931367119678283
+   ],
+   "PhraseLength_1,1": [
+    -0.0539349462035293
+   ],
+   "PhraseLength_1,3": [
+    0.0150044570773467
+   ],
+   "PhraseLength_t1": [
+    -0.0597799429227843
+   ],
+   "PhraseLength_t2": [
+    0.0116812418752047
+   ],
+   "PhraseLength_3,5": [
+    0.0176495679815872
+   ],
+   "TranslationModel0_cb_2": [
+    -0.0122257811670504
+   ],
+   "TranslationModel0_cb_1": [
+    0.0101802505587851
+   ],
+   "PhraseLength_4,4": [
+    0.00579207267682277
+   ],
+   "PhraseLength_3,1": [
+    0.00707241984108165
+   ],
+   "TranslationModel0_cb_4_5": [
+    0.0367554746648244
+   ],
+   "PhraseLength_3,2": [
+    0.0153918174192556
+   ],
+   "PhraseLength_s3": [
+    -0.00281104141748263
+   ],
+   "PhraseLength_t5": [
+    0.0140190441437801
+   ],
+   "PhraseLength_5,2": [
+    0.000449236731642478
+   ],
+   "PhraseLength_4,3": [
+    -0.010113009744462
+   ],
+   "PhraseLength_5,1": [
+    -0.00192702876678142
+   ],
+   "PhraseLength_3,4": [
+    -0.0026225663533818
+   ],
+   "PhraseLength_s5": [
+    -0.00283832185172604
+   ],
+   "PhraseLength_3,3": [
+    -0.040302149359941
+   ],
+   "PhraseLength_s2": [
+    0.00287468121448565
+   ],
+   "TranslationModel0_dom_commoncrawl": [
+    0.0498437540409143
+   ],
+   "PhraseLength_2,5": [
+    -0.00470391071572183
+   ],
+   "PhraseLength_2,4": [
+    0.00226894645254508
+   ],
+   "PhraseLength_2,1": [
+    -0.0117791677219648
+   ],
+   "TranslationModel0_dom_europarl": [
+    0.0309589279967857
+   ],
+   "PhraseLength_t3": [
+    0.025365347759518
+   ],
+   "TranslationModel0_dom_news-commentary": [
+    0.0344047742069387
+   ],
+   "PhraseLength_2,2": [
+    -0.060889492744332
+   ],
+   "PhraseLength_5,3": [
+    -0.0172023871034693
+   ],
+   "PhraseLength_5,5": [
+    -0.00415808378737979
+   ],
+   "PhraseLength_4,5": [
+    0.00417264062709207
+   ],
+   "TranslationModel0_cb_max": [
+    0.0169491592006484
+   ],
+   "PhraseLength_s1": [
+    0.0131499986305222
+   ],
+   "PhraseLength_1,2": [
+    0.056438853580126
+   ],
+   "PhraseLength_5,4": [
+    0.019999941074262
+   ],
+   "PhraseLength_1,5": [
+    0.00105884095037613
+   ],
+   "PhraseLength_4,1": [
+    0.000788821394669643
+   ],
+   "PhraseLength_t4": [
+    0.0200208706234136
+   ],
+   "TranslationModel0_cb_6_9": [
+    0.00213696371167549
+   ],
+   "TranslationModel0_cb_3": [
+    -0.0424893854558402
+   ]
+  },
+  "fit": {
+   "PhraseLength_1,1": [
+    -0.0539349462035293
+   ],
+   "PhraseLength_1,2": [
+    0.056438853580126
+   ],
+   "PhraseLength_1,3": [
+    0.0150044570773467
+   ],
+   "PhraseLength_1,4": [
+    -0.00541752322683452
+   ],
+   "PhraseLength_1,5": [
+    0.00105884095037613
+   ],
+   "PhraseLength_2,1": [
+    -0.0117791677219648
+   ],
+   "PhraseLength_2,2": [
+    -0.060889492744332
+   ],
+   "PhraseLength_2,3": [
+    0.0779790479717707
+   ],
+   "PhraseLength_2,4": [
+    0.00226894645254508
+   ],
+   "PhraseLength_2,5": [
+    -0.00470391071572183
+   ],
+   "PhraseLength_3,1": [
+    0.00707241984108165
+   ],
+   "PhraseLength_3,2": [
+    0.0153918174192556
+   ],
+   "PhraseLength_3,3": [
+    -0.040302149359941
+   ],
+   "PhraseLength_3,4": [
+    -0.0026225663533818
+   ],
+   "PhraseLength_3,5": [
+    0.0176495679815872
+   ],
+   "PhraseLength_4,1": [
+    0.000788821394669643
+   ],
+   "PhraseLength_4,2": [
+    0.000290820341208395
+   ],
+   "PhraseLength_4,3": [
+    -0.010113009744462
+   ],
+   "PhraseLength_4,4": [
+    0.00579207267682277
+   ],
+   "PhraseLength_4,5": [
+    0.00417264062709207
+   ],
+   "PhraseLength_5,1": [
+    -0.00192702876678142
+   ],
+   "PhraseLength_5,2": [
+    0.000449236731642478
+   ],
+   "PhraseLength_5,3": [
+    -0.0172023871034693
+   ],
+   "PhraseLength_5,4": [
+    0.019999941074262
+   ],
+   "PhraseLength_5,5": [
+    -0.00415808378737979
+   ],
+   "PhraseLength_s1": [
+    0.0131499986305222
+   ],
+   "PhraseLength_s2": [
+    0.00287468121448565
+   ],
+   "PhraseLength_s3": [
+    -0.00281104141748263
+   ],
+   "PhraseLength_s4": [
+    0.000931367119678283
+   ],
+   "PhraseLength_s5": [
+    -0.00283832185172604
+   ],
+   "PhraseLength_t1": [
+    -0.0597799429227843
+   ],
+   "PhraseLength_t2": [
+    0.0116812418752047
+   ],
+   "PhraseLength_t3": [
+    0.025365347759518
+   ],
+   "PhraseLength_t4": [
+    0.0200208706234136
+   ],
+   "PhraseLength_t5": [
+    0.0140190441437801
+   ],
+   "TranslationModel0_cb_1": [
+    0.0101802505587851
+   ],
+   "TranslationModel0_cb_2": [
+    -0.0122257811670504
+   ],
+   "TranslationModel0_cb_3": [
+    -0.0424893854558402
+   ],
+   "TranslationModel0_cb_4_5": [
+    0.0367554746648244
+   ],
+   "TranslationModel0_cb_6_9": [
+    0.00213696371167549
+   ],
+   "TranslationModel0_cb_max": [
+    0.0169491592006484
+   ],
+   "TranslationModel0_dom_commoncrawl": [
+    0.0498437540409143
+   ],
+   "TranslationModel0_dom_europarl": [
+    0.0309589279967857
+   ],
+   "TranslationModel0_dom_news-commentary": [
+    0.0344047742069387
+   ],
+   "LexicalReordering0": [
+    0.05273,
+    0.037453,
+    -0.005087,
+    0.051576,
+    -0.014785,
+    0.016334,
+    0.031033,
+    -0.011177
+   ],
+   "Distortion0": [
+    -0.010194
+   ],
+   "LM0": [
+    0.086465
+   ],
+   "OpSequenceModel0": [
+    0.051222,
+    -0.033049,
+    0.025894,
+    0.074063,
+    0.02384
+   ],
+   "ClassLM": [
+    0.021759
+   ],
+   "ClassOSM": [
+    0.024152
+   ],
+   "POSLM": [
+    0.014535
+   ],
+   "InflectionLM": [
+    0.004464
+   ],
+   "GrammaticalOSM": [
+    0.063977
+   ],
+   "WordPenalty0": [
+    -0.189861
+   ],
+   "PhrasePenalty0": [
+    0.011307
+   ],
+   "TranslationModel0": [
+    0.038389,
+    0.054126,
+    0.043786,
+    -0.00874
+   ]
+  }
+ },
+ "transfer": {
+  "LexicalReordering0": [
+   0.047213048490345,
+   0.0166904268222584,
+   0.00265782918535242,
+   0.0642399486295357,
+   0.0130819502878035,
+   -0.00846670618230244,
+   0.0197342909347399,
+   0.0106609131658475
+  ],
+  "Distortion0": [
+   -0.000275954278181409
+  ],
+  "LM0": [
+   0.120473499526213
+  ],
+  "OpSequenceModel0": [
+   0.1000691210163,
+   -0.00882939327832821,
+   0.0341582420368722,
+   0.00856288078312911,
+   0.0356848415925442
+  ],
+  "ClassLM": [
+   0.023026065969093
+  ],
+  "ClassOSM": [
+   0.0189858901895637
+  ],
+  "POSLM": [
+   0.0322442572516527
+  ],
+  "InflectionLM": [
+   0.00227989262808526
+  ],
+  "GrammaticalOSM": [
+   0.09698030423402
+  ],
+  "WordPenalty0": [
+   -0.175052241030442
+  ],
+  "PhrasePenalty0": [
+   0.024512088027813
+  ],
+  "TranslationModel0": [
+   0.046699106855555,
+   0.0797594703546236,
+   0.0429310052852008,
+   -0.00874258812285429
+  ],
+  "PhraseLength_1,4": [
+   -0.00680555863564589
+  ],
+  "PhraseLength_2,3": [
+   0.0417708474929937
+  ],
+  "PhraseLength_4,2": [
+   -0.0132153959910995
+  ],
+  "PhraseLength_s4": [
+   -0.0234521006293036
+  ],
+  "PhraseLength_1,1": [
+   -0.0518350785544288
+  ],
+  "PhraseLength_1,3": [
+   0.0070794771262525
+  ],
+  "PhraseLength_t1": [
+   -0.0467735112745326
+  ],
+  "PhraseLength_t2": [
+   0.0331898823024742
+  ],
+  "PhraseLength_3,5": [
+   -0.00521409633880036
+  ],
+  "TranslationModel0_cb_2": [
+   -0.0319853229843125
+  ],
+  "TranslationModel0_cb_1": [
+   -0.00546600352212607
+  ],
+  "PhraseLength_4,4": [
+   -0.00455523831945522
+  ],
+  "PhraseLength_3,1": [
+   0.0131606949645549
+  ],
+  "TranslationModel0_cb_4_5": [
+   0.0555666668450995
+  ],
+  "PhraseLength_3,2": [
+   0.0139166920864542
+  ],
+  "PhraseLength_s3": [
+   0.025662325230823
+  ],
+  "PhraseLength_t5": [
+   0.00632251550262572
+  ],
+  "PhraseLength_5,2": [
+   0.0113425058687691
+  ],
+  "PhraseLength_4,3": [
+   -0.00743200250764938
+  ],
+  "PhraseLength_5,1": [
+   -0.00321423989799319
+  ],
+  "PhraseLength_3,4": [
+   0.0364209630895592
+  ],
+  "PhraseLength_s5": [
+   -0.00207975507498247
+  ],
+  "PhraseLength_3,3": [
+   -0.0326220319104156
+  ],
+  "PhraseLength_s2": [
+   0.00307945767087479
+  ],
+  "TranslationModel0_dom_commoncrawl": [
+   -0.0225437122344612
+  ],
+  "PhraseLength_2,5": [
+   0.00395090909420343
+  ],
+  "PhraseLength_2,4": [
+   0.00468644500088386
+  ],
+  "PhraseLength_2,1": [
+   0.00164295291049729
+  ],
+  "TranslationModel0_dom_europarl": [
+   0.0482936348900343
+  ],
+  "PhraseLength_t3": [
+   0.00350200243303828
+  ],
+  "TranslationModel0_dom_news-commentary": [
+   0.0795800041403303
+  ],
+  "PhraseLength_2,2": [
+   -0.0489718862834
+  ],
+  "PhraseLength_5,3": [
+   -0.0052943222146332
+  ],
+  "PhraseLength_5,5": [
+   -0.00319752990556446
+  ],
+  "PhraseLength_4,5": [
+   0.00827831832702987
+  ],
+  "TranslationModel0_cb_max": [
+   0.0170916250944032
+  ],
+  "PhraseLength_s1": [
+   0.0210613419722926
+  ],
+  "PhraseLength_1,2": [
+   0.07011789772877
+  ],
+  "PhraseLength_5,4": [
+   -0.00171617925950779
+  ],
+  "PhraseLength_1,5": [
+   0.00250491088110822
+  ],
+  "PhraseLength_4,1": [
+   -0.00652778213812934
+  ],
+  "PhraseLength_t4": [
+   0.0280305558831991
+  ],
+  "TranslationModel0_cb_6_9": [
+   0.00721626413910446
+  ],
+  "TranslationModel0_cb_3": [
+   -0.0181519914043055
+  ]
+ }
+}

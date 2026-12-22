@@ -1,0 +1,3 @@
+exe moses-word-class : ../moses-cmd/Main.cpp Factory.cpp ../bitext-class-lm/ClassKen.cpp
+    ..//z ..//boost_iostreams ..//boost_filesystem ../moses//moses :
+    <include>../moses/FF <include>../moses/LM <include>.. ;

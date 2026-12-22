@@ -1,0 +1,1 @@
+exe extract-orientation : extract.cpp ../phrase-extract//deps : <include>../phrase-extract <include>.. ;
