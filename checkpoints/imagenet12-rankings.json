@@ -1,0 +1,19 @@
+{
+  "tag": "checkpoints-v1",
+  "entries": [
+    {
+      "tar": [
+        "imagenet12-rankings.tar",
+        3952640,
+        "09de127a34a45b90fdd9a6c496259cdddbd0ae87f34688606a2959d4cd8c9dc2",
+        923242303
+      ],
+      "files": {
+        "predictions.tsv": [
+          3950031,
+          "1fcc434dac136db6b89708ed6611b8c1a5588ac31eb0663e5bb32dc5726e243a"
+        ]
+      }
+    }
+  ]
+}
