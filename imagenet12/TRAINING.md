@@ -1,0 +1,204 @@
+# Fitting Fisher vectors + patch kernels
+
+[Run the commands in the README](README.md#train-from-the-original-archives)
+from `imagenet12/`. [train.py](train.py) fits every prediction component from
+the original ILSVRC2012 training archive and image-level class labels. The
+index and devkit supply the verified synset order. Only the training tar is
+opened during fitting. The architecture, settings and choice of the reported
+checkpoint reflect repeated inspection of **official validation** results.
+
+## Reproduction boundary
+
+The downloadable checkpoint holds the parameters used for the reported
+64.176% top 1 and 83.204% top 5 on all 50,000 validation images. The fresh
+trainer implements the selected methods in a single schedule. The original
+work fitted different components at different times, sometimes on different
+folds or using different numerical backends. Some intermediate fits have
+been retired. There is no claim of byte-identical retraining, or of a score
+for a fresh fit.
+
+* The archive index, both seeded training splits, full local reference order,
+  40 projection-group identities and counts, the two global dictionary samples,
+  opponent dictionary sample and training order, full 300-per-class specialist
+  order, pair calibration rows and 3,607 final training queries were checked
+  against retained inventories.
+* This version uses common, disjoint held-training roles for the development
+  score fits. It does not replay the original model searches, all intermediate
+  exclusion rules, historical controls, or separate score-alignment studies.
+  In particular the enlarged specialist fits use ranks 1–180 of the same
+  training order. The earlier extension also screened duplicate photos.
+  Class-score discriminants, rank mixing, sigmoid calibration and patch
+  fusion use the fixed fits below. The earlier selection of these models
+  involved several different fits and transfers.
+* Numerical differences include accumulation order, a streamed CPU or tensor
+  implementation of the solvers, and a fresh optimizer history when resuming
+  a patch readout. The trainer stores just the selected fields of several
+  models. The photo-pair temperatures and rank-prior coefficients are
+  re-estimated and stored in the local model. The frozen reader retains
+  the original constants when those fields are absent.
+
+## Populations and data flow
+
+[population.py](population.py) uses NumPy's default generator with seed 2012.
+Within each of 1,000 sorted synsets it permutes lexicographically sorted
+training basenames. Fifty per class are held out, leaving 1,231,167 for
+development. The full fit uses all 1,281,167 in a separate fixed permutation.
+Photographs are addressed by their numeric row in the verified tar index.
+
+[training/sampling.npz](training/sampling.npz) preserves six integer vectors of
+positions in those permutations. This small file is part of the recipe.
+[The sampling code](training/sampling.py) checks its SHA-256. `prefix`
+selects 180,000 development rows for the patch pipeline and `opponent`
+selects 3,000 for the colour dictionary. `color_prefix` fixes the first
+360,000 development examples of the opponent classifiers. The remaining
+development rows follow in their original order and `color_tail` appends
+the held split for the final fit. The last two vectors, `exclude` and
+`transfer`, index the held split. These indices contain no pixels, names,
+annotations or predictions. Inference has no dependency on this file.
+
+The schedule omits 443 recorded exact content matches from the held
+calibration pool. It assigns the following **disjoint** groups from the
+other rows. None supplies a training label to the development visual
+models. They may enter the subsequent full visual refit.
+
+| Group | Photos | Use |
+| --- | ---: | --- |
+| `ranks` | 8,000 | Sigmoids, discriminant and whole/center rank fusion |
+| `profiles` | 5,000 | Five class reference rankings for each specialist |
+| `fusion` | 8,000 | Template and shortlist score coefficients |
+| `arbiter` | 8,000 | Winner changes and the rank distribution |
+| `patch` | 8,000 | Relative patch scales, spatial correction and gallery scores |
+| `transfer` | 3,607 | Background statistics and the last 29 slopes |
+
+The other held rows are unused in this calibration schedule. Stage names
+below also work with `--through`. Add `--resume` to proceed in the same
+directory. The selected roles and projection groups can be checked with
+`--audit-only` before starting.
+
+## Visual fits
+
+1. **Dictionary and global scores.** [Dictionary fitting](training/dictionaries.py)
+   samples up to 200 grid sites from each of five photos per synset. Each
+   channel has 64 PCA coordinates plus position and a 1,024-component
+   diagonal GMM. Seeds 2013 and 2014 start the two fits. The opponent
+   descriptor joins three RootSIFT histograms, reduces them to 96 dimensions
+   and appends position. It uses up to 128 sites per image, seeds 730871
+   and 730872, and 512 Gaussians. Mixtures use six Lloyd iterations and
+   EM with a relative likelihood tolerance of 1e-4, a variance floor and
+   limits of 40 steps for the global channels and 20 for opponent colour.
+   [Global heads](training/global_heads.py) use linear one-vs-rest hinge
+   SVMs with C = 1 and a regularized unit bias feature. The [dual solver](native/dual.c)
+   updates the scores inside each block of 128. It shuffles blocks and
+   their rows per pass, using seed 2012 or 730637 for opponent features.
+   Save the raw global classifiers after two and six passes. Other SVMs
+   use two passes. These are fixed compute budgets. Within-word variants
+   normalize the first and second gradients jointly. Covariance variants
+   whiten them with 25% shrinkage and preserve total energy. The transform
+   is folded into the weights.
+2. **Photo retrieval.** Project the global vector with 4,000 landmarks,
+   retain 512 centered Nyström components and learn a 128-dimensional
+   discriminant projection on 90,000 training photos. Concatenate it with
+   the leading 128 native coordinates. Seed 22428243 determines the eight
+   anchors and 200 readout visitors per class. Exclude landmarks, anchors
+   and visitors from this bank, leaving 1,019,167 development or 1,069,167
+   final references. [Photo training](training/photo_heads.py) fits a
+   ten-coefficient affine reconstruction score on 20 visitors per class.
+   Mine negatives from visitors' closest 128 references, excluding cosine
+   similarities of at least 0.98 in either view. Each exemplar SVM uses
+   up to 16 negatives, margin 0.75 and penalty 4. The two pairwise banks
+   solve 499,500 regularized discriminants each. The second uses a
+   192-dimensional opponent projection learned on 90,000 examples, with
+   covariances estimated on 210,000 others. Fit two nonnegative temperature
+   weights using 5,000 separate visitors.
+3. **Specialists.** Seed 22706849 and the within-synset filename hash give
+   an ordered sample of 300 per class. The first five train the local
+   RootSIFT mixtures, two Gaussian children per parent, a conditional RGB
+   model and 64 directional words. [Texture fitting](training/texture_heads.py)
+   uses 90,000 photos for the SVMs and extends the conditional colour and
+   split-Gaussian SVMs to 180,000. The scattering vocabulary uses 24 sites
+   from three photos per synset and 256 Gaussians. Fit the four-state
+   wavelet tree by eight EM iterations on 2,000 images and a ridge
+   classifier on 30,000 others. The two-level convolutional recursive
+   feature machine alternates analytic gradient outer products on 4,000
+   examples with ridge fits on 90,000, using seed 22420791.
+   [Spatial fitting](training/parts.py) learns four Nyström dictionaries
+   on 8,000 photos and two sparse deformable templates per class on
+   48,000. Both ridge heads use 150,000 separate readout photos.
+4. **Rank and view calibration.** [Rank training](training/ranking.py)
+   calibrates mirrored margins and learns a 60-term combination of eight
+   rankings. Fit Gaussian thumbnail models with a 32-dimensional whitened
+   PCA. [Fusion training](training/fusion.py) uses the mean decision profiles
+   of the fifteen classifiers, a conditional 91-term shortlist regression
+   and a logistic decision between nominated winners. Both template and
+   shortlist fits use a penalty of 0.001 on the mean-loss scale. The rank
+   prior is a shifted power law fitted by maximum likelihood. The
+   `proposals` stage recomputes multiview scores and reciprocal photo
+   matches for the transfer group.
+5. **Patch metric and readouts.** [Metric learning](training/metric.py)
+   estimates paired-scale variances, fits 512 centers in 127 dimensions
+   and learns a trace-constrained distance by differentiating through
+   leave-one-out ridge regression. It uses 64,000 photos, 256 paired sites
+   per photo, 40 classes by four photos per batch and eight passes with
+   seed 20130114. [The patch heads](training/patch_heads.py) train on
+   65,536 spectral or 130,816 partial-correlation features. Cache in
+   float16, center and normalize, then use [streamed L-BFGS](training/solvers.py)
+   with six history pairs. Minimize half the squared weight norm plus
+   ten times summed multinomial loss. Stop when squared gradient norm
+   divided by twice the objective is at most 0.005, or raise after 200
+   iterations. The spatial readout learns the relative logit scales and
+   the correction from adjacent tiles.
+
+## Full refit, reference maps and final fit
+
+The `refit-*` stages repeat the visual fits on the full training permutation
+or its specified subsets. The opponent vocabulary, learned patch metric,
+development profiles and stacked score coefficients stay fixed. A second
+set of development parameters remains available to generate out-of-fit
+patch measurements. The final 3,607 query rows are never predicted using
+the full refit to produce their training targets or features.
+
+[Reference training](training/reference.py) partitions the 1,231,167
+development images into twenty groups of 32 per class and twenty groups
+of the remainder, with seeds 20131112 and 20131118. Each map solves
+centered linear kernel ridge regression with one output per reference.
+It stores the folded projection, intercepts and column norms. The common
+65,536-square scatter supplies a further thirteen class directions per
+synset. The trainer fits four gallery readouts and a baseline on the patch
+group. It derives the class kernel by regressing each normalized class
+prototype on the others under a sum-to-one constraint.
+
+[Transfer](training/transfer.py) writes the four local measurement files.
+[fit.py](fit.py) then joins the rows and fits the same final objective
+used in the release. Its independent replay with the historical files
+recovered the 29 slopes within 6.61e-13. Keep the local measurement files
+and all temporary data private. Only `model/` and its manifest digest
+are needed in addition to the code and the licensed archives for prediction.
+
+## Resource planning and restart
+
+Run on Linux with fast local storage. The CPU command works with the
+documented CPU wheel. A CUDA-enabled build of the same PyTorch version
+and `--device cuda` can offload supported tensor operations. The archive
+reader, VLFeat, some dense linear algebra and inference remain on CPU.
+CPU-only execution can be very slow. No full wall-time estimate has been
+validated for this implementation.
+
+* One full float32 global cache is 1,385,382,248,448 bytes before headers.
+  Stages remove large temporary caches as they finish. Reference fitting
+  temporarily keeps about 645 GB of descriptors beside 645.50 GB of
+  fitted maps. Allow 2 TB of free space for a single clean run and extra
+  space for the licensed archives and any downloaded model.
+* The float64 scatter is 34.36 GB before workspaces. Allow 96 GB host
+  RAM for one worker and monitor usage before increasing `--jobs`.
+  Use a large-memory GPU if enabling CUDA. Independent encoder workers
+  share model arrays and allocate their own temporary buffers. Control
+  BLAS and OpenMP thread counts to avoid oversubscription.
+* `progress.json` records completed stages, wall time for their successful
+  invocation and the process peak RSS in KiB. A lock prevents concurrent
+  writers. Reuse the same code, index and environment when resuming.
+  Completed feature shards, mixture steps, SVM epochs and patch weights
+  can be reused. An interruption may repeat work since the last saved
+  boundary. A separate output directory is required for a changed recipe.
+* `freeze` hashes the local parameters and checks a training query through
+  the prediction interface. This tests the file format. Score the validation
+  split with the separate commands in the README.

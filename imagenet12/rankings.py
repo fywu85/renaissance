@@ -98,7 +98,7 @@ def features(base, sources, context):
     return row, pos, named, (votes, rank, pixel)
 
 
-def proposals(blob, streams, params, coef):
+def proposal_terms(x, streams, params):
     """The first two sources nominate. All five may propose a change of winner."""
     if any(x.shape != (1, 100) or len(np.unique(x)) != 100 for x in streams):
         raise ValueError("Invalid rank source")
@@ -109,10 +109,14 @@ def proposals(blob, streams, params, coef):
     nominees = np.union1d(streams[0][0, :10], streams[1][0, :10])
     front = nominees[np.argsort(-points[nominees], kind="stable")[:5]]
     base = base_order(streams[0], front[None])
-    x = descriptor(blob)[None]
     top = rank(base, likelihood(x, params, 0), 0.1)
     five = np.stack([s[:, :5] for s in streams], axis=1)
     context = np.clip((x - params["mean"]) @ params["projection"][:, -8:], -3.0, 3.0)
+    return top, five, context
+
+
+def proposals(blob, streams, params, coef):
+    top, five, context = proposal_terms(descriptor(blob)[None], streams, params)
     _, pos, _, cols = features(top, five, context)
     if len(pos):
         score = np.column_stack(cols) @ coef[:-1] + coef[-1]
@@ -171,7 +175,7 @@ def scale(scores):
     return (centered / np.maximum(centered.std(axis=1, keepdims=True), 1e-12)).astype(np.float32)
 
 
-def fused(tables, weights):
+def rank_terms(tables):
     """Eight orderings nominate candidates. Missing classes get a common lower score."""
     n = len(tables)
     eligible = np.unique(np.concatenate((tables[0], tables[1:, :20].ravel())))
@@ -181,7 +185,12 @@ def fused(tables, weights):
     strength = np.where(r <= 100, 1.0 / np.sqrt(r.astype(float)), 0.0)
     products = [strength[:, i] * strength[:, j] for i in range(n) for j in range(i + 1, n)]
     features = np.column_stack((strength, r == 1, r <= 5, r <= 20, *products))
-    score = -np.log(r[:, 0].astype(float)) + features @ weights
+    return eligible, -np.log(r[:, 0].astype(float)), features
+
+
+def fused(tables, weights):
+    eligible, offset, features = rank_terms(tables)
+    score = offset + features @ weights
     selected = np.lexsort((eligible, -score))[:100]
     out = np.full((1, 1000), score[selected[-1]] - 1.0)
     out[0, eligible[selected]] = score[selected]
@@ -200,10 +209,11 @@ def order(scores):
     return np.argsort(-scores, axis=1, kind="stable")[:, :100].astype(np.uint16)
 
 
-class Ranks:
-    def __init__(self, cp, db):
-        self.photos = Photos(cp, db)
-        self.views = Views(cp, self.photos.encoder)
+class Fields:
+    """Shared SVM outputs for training the rank combiner and for scoring new photos."""
+
+    def __init__(self, cp, encoder):
+        self.encoder = encoder
         self.weights = cp.arrays(GLOBAL + "small.npz")
         self.colour = cp.arrays(GLOBAL + "opponent-dictionary.npz")
         self.heads = {
@@ -216,12 +226,10 @@ class Ranks:
                 "full_covariance",
             )
         }
-        self.spectrum = cp.arrays(ASSETS + "full-train-thumbnail-spectrum/gaussians.npz")
-        self.coef = cp.arrays(ASSETS + "disagreement-arbiter/coefficients.npz")["photo_and_ranks"]
 
-    def field(self, blob):
+    def margins(self, blob):
         inputs = (blob, reflected_pixels(BytesIO(blob)).getvalue())
-        x = np.stack([encode(b, CFG, self.photos.encoder) for b in inputs])
+        x = np.stack([encode(b, CFG, self.encoder) for b in inputs])
         z = normalize_components(x)
         w = self.weights
 
@@ -232,15 +240,24 @@ class Ranks:
             output = project(x, key)
             return average(output[:1], output[1:])
 
-        intensity = both(x, "earlier_global")
+        return (
+            both(x, "earlier_global"),
+            both(z, "normalized_global"),
+            both(z, "full_covariance"),
+            project(np.stack([opponent(b, self.colour) for b in inputs]), "opponent"),
+            project(x[:1], "later_global"),
+        )
+
+    def ordering(self, measured):
+        intensity, normalized, covariance, color, late = measured
+        w = self.weights
         disc = intensity.astype(float) @ w["discriminant_w"] + w["discriminant_b"]
         base = (standardized(intensity) + 0.25 * standardized(disc)).astype(np.float32)
-        grad = both(z, "normalized_global") * w["gradient_slope"] + w["gradient_offset"]
-        large = both(z, "full_covariance") * w["cov_slope"] + w["cov_offset"]
-        color = project(np.stack([opponent(b, self.colour) for b in inputs]), "opponent")
+        grad = normalized * w["gradient_slope"] + w["gradient_offset"]
+        large = covariance * w["cov_slope"] + w["cov_offset"]
         mixed = 0.25 * scale(base) + 0.75 * scale(grad)
         earlier = order(0.75 * scale(mixed) + 0.25 * scale(color[:1]))[0]
-        later = order(project(x[:1], "later_global"))[0]
+        later = order(late)[0]
         points = np.zeros(1000)
         rr = 1.0 / (60 + np.arange(1, 101))
         points[later] = rr
@@ -249,11 +266,28 @@ class Ranks:
             [first, *(order(v)[0] for v in (average(color[:1], color[1:]), grad, large))]
         )
 
-    def sources(self, blob, projection):
+    def tables(self, blob):
         with Image.open(BytesIO(blob)) as image:
             rgb = image.convert("RGB")
         rect = window((0.175, 0.175, 0.825, 0.825), rgb.size)
-        fields = np.concatenate((self.field(blob), self.field(scaled_view(rgb, rect))))
+        return self.margins(blob), self.margins(scaled_view(rgb, rect))
+
+
+SPECTRUM = ASSETS + "full-train-thumbnail-spectrum/gaussians.npz"
+ARBITER = ASSETS + "disagreement-arbiter/coefficients.npz"
+
+
+class Ranks(Fields):
+    def __init__(self, cp, db):
+        self.photos = Photos(cp, db)
+        super().__init__(cp, self.photos.encoder)
+        self.cp = cp
+        self.views = Views(cp, self.encoder)
+        self.spectrum = cp.arrays(SPECTRUM)
+        self.coef = None
+
+    def sources(self, blob, projection):
+        fields = np.concatenate([self.ordering(m) for m in self.tables(blob)])
         base, cov = fused(fields, self.weights["rank_coefficients"])
         vote, affine = self.photos.scores(projection)
         scores = base + 0.125 * standardize(vote)
@@ -262,6 +296,8 @@ class Ranks:
 
     def measure(self, blob, query, streams):
         margin = streams[0]
+        if self.coef is None:
+            self.coef = self.cp.arrays(ARBITER)["photo_and_ranks"]
         front = proposals(blob, streams, self.spectrum, self.coef)
         v = self.views.measure(blob, margin, front)
         hundred = base_order(margin, np.argsort(-v, kind="stable")[:5][None])[0]

@@ -129,6 +129,11 @@ class Images:
             raise OSError(f"Short read for {split} row {row}")
         return data
 
+    def training_row(self, i):
+        if not 0 <= i < len(self.rows["train_ids"]):
+            raise IndexError(i)
+        return self._read("train", i)
+
     def train(self, name):
         match = re.fullmatch(r"train/(n\d{8})/\1_(\d+)\.JPEG", name)
         if not match:

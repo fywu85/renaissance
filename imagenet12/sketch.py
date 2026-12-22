@@ -8,6 +8,7 @@ import torch
 import torch.nn.functional as F
 
 ANGLES = 8
+EDGE = 16
 CHANNELS = 28
 PATCH = 4
 PATCH_DIM = PATCH * PATCH * CHANNELS
@@ -168,18 +169,25 @@ class Sketch:
         self.stats = {k: torch.from_numpy(stats[k]) for k in ("mean", "scale")}
         self.bank = template_matrix(unpack(cp.arrays(folder + "final-sketch.npz"), "cpu"))
         head = cp.arrays(folder + "deep-head.npz")
-        self.w, self.b = (torch.as_tensor(head[k], dtype=torch.double) for k in ("weights", "bias"))
+        self.w, self.b = (
+            torch.as_tensor(head[k], dtype=torch.double) for k in ("weights", "bias")
+        )
 
     def score(self, packets):
-        raw, cover = observations(packets, "cpu", self.filters)
-        leaf = leaf_feature(raw, cover)
-        patches, support = patch_bank(normalized(raw, cover, self.stats), cover)
-        values = (patches @ self.bank).reshape(len(raw), patches.shape[1], -1, 4)
-        prior = root_prior(support, self.geometry)
-        totals = prior[:, :, None].expand(len(raw), 19, values.size(2)).clone()
-        for part in range(4):
-            scores = possible_part(values[:, :, :, part], support, self.geometry, part)
-            totals.add_(scores.amax(2), alpha=0.25)
-        parts = torch.cat((power_norm(totals.amax(1)), power_norm(totals.mean(1))), 1)
-        z = torch.cat((leaf, parts), 1)
+        z = describe(packets, self.filters, self.geometry, self.stats, self.bank)
         return (z.double() @ self.w + self.b).numpy()[0]
+
+
+def describe(packets, filters, geometry, stats, bank):
+    raw, cover = observations(packets, bank.device, filters)
+    leaf = leaf_feature(raw, cover)
+    patches, support = patch_bank(normalized(raw, cover, stats), cover)
+    values = (patches @ bank).reshape(len(raw), patches.shape[1], -1, 4)
+    prior = root_prior(support, geometry)
+    totals = prior[:, :, None].expand(len(raw), 19, values.size(2)).clone()
+    for part in range(4):
+        scores = possible_part(values[:, :, :, part], support, geometry, part)
+        totals.add_(scores.amax(2), alpha=0.25)
+    parts = torch.cat((power_norm(totals.amax(1)), power_norm(totals.mean(1))), 1)
+    z = torch.cat((leaf, parts), 1)
+    return z

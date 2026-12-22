@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 
 from images import training
+from population import class_ids, partitions, reference_rows, roles
 from score import count_rows
 
 
@@ -40,6 +41,22 @@ class TestData(unittest.TestCase):
             )
             with self.assertRaises(ValueError):
                 training(path, {"n00000001": 2})
+
+    def test_reference_mapping(self):
+        ix = dict(indptr=np.array([0, 330, 650]), train_ids=np.r_[1:331, 1:321])
+        parts = partitions(ix, held=25)
+        self.assertEqual(len(np.intersect1d(parts["dev"], parts["holdout"])), 0)
+        np.testing.assert_array_equal(np.sort(parts["full"]), np.arange(650))
+        np.testing.assert_array_equal(np.bincount(class_ids(ix, parts["holdout"])), [25, 25])
+        p = roles(class_ids(ix, parts["full"]))
+        np.testing.assert_array_equal(
+            np.sort(np.concatenate([p[k] for k in ("gallery", "landmarks", "anchors", "readout")])),
+            np.arange(650),
+        )
+        self.assertTrue(np.isin(p["anchors"], p["metric"]).all())
+        ids, labels = reference_rows(ix)
+        np.testing.assert_array_equal(labels, class_ids(ix, ids))
+        np.testing.assert_array_equal(np.bincount(labels), [118, 108])
 
     def test_ordered_ranks(self):
         labels = dict(zip("abcdef", [9, 7, 2, 4, 8, 6]))

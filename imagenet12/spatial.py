@@ -170,15 +170,22 @@ class Spatial:
         self.basis = torch.as_tensor(position_basis())
         self.maps = unpack(cp.arrays(folder + "aligned-maps.npz"), "cpu")
         head = cp.arrays(folder + "joint.npz")
-        self.w, self.b = (torch.as_tensor(head[k], dtype=torch.double) for k in ("weights", "bias"))
+        self.w, self.b = (
+            torch.as_tensor(head[k], dtype=torch.double) for k in ("weights", "bias")
+        )
 
     def score(self, packets):
-        x, mask = stem(packets, "cpu", self.lookup)
-        levels = []
-        for level in range(LEVELS):
-            z = appearance(x, self.maps[level])
-            levels.append(pool(z, mask))
-            if level + 1 < LEVELS:
-                x, mask = neighborhood(z, mask, self.basis)
-        f = torch.cat(levels, dim=-1)
+        f = describe(packets, self.lookup, self.maps, self.basis)
         return (f @ self.w + self.b).numpy()[0]
+
+
+def describe(packets, lookup, maps, basis):
+    x, mask = stem(packets, basis.device, lookup)
+    levels = []
+    for level in range(LEVELS):
+        z = appearance(x, maps[level])
+        levels.append(pool(z, mask))
+        if level + 1 < LEVELS:
+            x, mask = neighborhood(z, mask, basis)
+    f = torch.cat(levels, dim=-1)
+    return f

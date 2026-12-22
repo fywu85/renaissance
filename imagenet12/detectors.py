@@ -47,13 +47,17 @@ def blocks(cp, folder, n, digits):
 
 class Detectors:
     def __init__(self, cp):
-        self.directions = blocks(cp, PANEL + "exemplar/directions/", 1069167, 7)
+        n = len(cp.reference_indices) if hasattr(cp, "reference_indices") else 1069167
+        self.directions = blocks(cp, PANEL + "exemplar/directions/", n, 7)
         self.basis = cp.arrays(PAIR + "opponent-basis.npz")
         self.stats = []
         self.weights = []
         for name in ("fisher", "opponent"):
             self.stats.append(cp.arrays(PAIR + name + "-statistics.npz"))
             self.weights.append(blocks(cp, PAIR + "pairs/" + name + "/", 499500, 6))
+        self.temperature = self.stats[0].get(
+            "temperature", (0.41540280762940096, 0.25599967524036543)
+        )
         self.i, self.j = torch.triu_indices(1000, 1000, 1)
 
     def exemplar(self, photos, query):
@@ -78,7 +82,9 @@ class Detectors:
             z = ((x.astype(float) - st["center"]) @ st["transform"]).astype(np.float32)
             coord = torch.from_numpy(np.column_stack((z, np.ones(1, np.float32))))
             margins.append(coord @ w.T)
-        combined = 0.41540280762940096 * margins[0] + 0.25599967524036543 * margins[1]
+        combined = (
+            float(self.temperature[0]) * margins[0] + float(self.temperature[1]) * margins[1]
+        )
         matrix = combined.new_zeros((1, 1000, 1000))
         matrix[:, self.i, self.j] = combined
         matrix[:, self.j, self.i] = -combined
@@ -99,6 +105,22 @@ def select_patches(xy, mask, reflected):
     return squared == squared.min(), True
 
 
+def color_fields(blob, model):
+    global_pair, centered_pair = [], []
+    for j, image in enumerate((BytesIO(blob), reflected_pixels(BytesIO(blob)))):
+        raw, xy = opponent_descriptors(image)
+        visual = (raw - model["center"]) @ model["basis"]
+        x = np.ascontiguousarray(np.column_stack((visual, xy)), dtype=np.float32)
+        selected, _ = select_patches(xy, CENTER, bool(j))
+        params = [model[k] for k in ("means", "variances", "priors")]
+        global_pair.append(fisher(x, *params))
+        centered_pair.append(fisher(x[selected], *params))
+    return [
+        normalize_components(np.stack(pair), 1, 512, 98).mean(0, dtype=np.float64)
+        for pair in (global_pair, centered_pair)
+    ]
+
+
 class Color:
     def __init__(self, cp, dictionary):
         folder = PANEL + "colour/"
@@ -109,25 +131,9 @@ class Color:
         self.slope = cal["covariance_slope"][0]
         self.offset = cal["covariance_offset"][0]
 
-    def fields(self, blob):
-        model = self.dictionary
-        global_pair, centered_pair = [], []
-        for j, image in enumerate((BytesIO(blob), reflected_pixels(BytesIO(blob)))):
-            raw, xy = opponent_descriptors(image)
-            visual = (raw - model["center"]) @ model["basis"]
-            x = np.ascontiguousarray(np.column_stack((visual, xy)), dtype=np.float32)
-            selected, _ = select_patches(xy, CENTER, bool(j))
-            params = [model[k] for k in ("means", "variances", "priors")]
-            global_pair.append(fisher(x, *params))
-            centered_pair.append(fisher(x[selected], *params))
-        return [
-            normalize_components(np.stack(pair), 1, 512, 98).mean(0, dtype=np.float64)
-            for pair in (global_pair, centered_pair)
-        ]
-
     def scores(self, blob):
-        whole, center = self.fields(blob)
+        whole, center = color_fields(blob, self.dictionary)
         field = crop(blob)
-        aligned = whole if field is None else self.fields(field)[0]
+        aligned = whole if field is None else color_fields(field, self.dictionary)[0]
         z = torch.from_numpy(np.stack((whole, center, aligned)))
         return (z @ self.w + self.b).numpy() * self.slope + self.offset
