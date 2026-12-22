@@ -81,7 +81,9 @@ Both the exported forests and independently refitted forests reproduced all five
 
 ## Rebuild from rankings
 
-This route regenerates the Cautious training set, labels and predictions **without reading the selector feature download**. It needs all three bundles, the first three parallel training archives and `dev.tgz` from [the archive table](UPSTREAM.md#1-bilingual-evidence). Put the archives in `work/archives`, or download them with `python archives.py work/archives evidence earlier --download` under the providers' terms. Use the [installation](README.md#install) including `bash build.sh work/tools`. The ensemble starts with measured menus. Five ranked lists and the resulting draft are inputs to the feature builder.
+This route regenerates the Cautious training set, labels and predictions **without reading the selector feature download**. It needs all three bundles, the first three parallel training archives and `dev.tgz` from [the archive table](UPSTREAM.md#1-bilingual-evidence). Put the archives in `work/archives`, or download them with `python archives.py work/archives evidence earlier --download` under the providers' terms. Use the [installation](README.md#install) including `bash build.sh work/tools`. For a custom Boost installation, set `BOOST_ROOT` before building and keep its library directory on `LD_LIBRARY_PATH` as described in the installation notes. The rebuild checks the scoring programs and uses `ldd` when available to detect missing shared libraries before starting a full fit.
+
+The ensemble starts with measured menus. Five ranked lists and the resulting draft are inputs to the feature builder.
 
 ```bash
 set -euo pipefail
