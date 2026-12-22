@@ -40,7 +40,8 @@ def verify(group, path, split=None, final_eval=False):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("group", choices=["domains", "bitext", "models", "printed", "inputs", "batch"])
+    p.add_argument("group", choices=["domains", "bitext", "models", "printed", "inputs", "batch",
+                                     "full", "period", "mira"])
     p.add_argument("path", type=Path)
     p.add_argument("--split", choices=["fit", "validation", "test"])
     p.add_argument("--final-eval", action="store_true")
