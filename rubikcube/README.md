@@ -152,3 +152,11 @@ The [Shadow hand files](shadow/assets/shadow_hand/README.md) include their
 upstream revision and Apache 2.0 license. The cube uses a 19 mm chamfered
 [mesh](shadow/assets/cubelet.obj), 0.12 mm clearance and 68.5 g total mass.
 The articulated layout follows [mujoco_cube](https://github.com/kevinzakka/mujoco_cube).
+
+## Development usage
+
+The main cube thread and a parallel Shadow Hand thread recorded **14,283,603,629
+tokens** across 94,065 distinct Codex responses from November 22, 2026 to the
+[shared cutoff](../USAGE.md). This includes work on both hands, unsuccessful
+experiments and rendering. We counted the migrated main thread once and excluded
+separate terminal recovery sessions. Reproducing the solve uses no model API.
