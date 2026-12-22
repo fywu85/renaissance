@@ -287,7 +287,14 @@ oracles are excluded. No competition test scores are included.
 
 ## Codex usage during development
 
-Four ImageNet threads recorded usage, including 444 context compactions.
+Usage runs from the first recorded response on 2026-11-21 through
+**2026-12-20 00:29:05.782791 UTC**, inclusive. This is the archived file
+time of the earliest retained full validation recount for the selected
+[candidate](candidate_scores.csv) `c8961309087ab` (32,088 top-one and
+41,602 top-five hits). The prediction file was saved 45 seconds earlier.
+The exact instant of scoring within the run is unknown.
+
+Four ImageNet threads recorded usage, including 430 context compactions.
 Two short operations threads contributed 55 responses for session recovery
 and administration. Those threads are outside the research clock used for
 candidate scores. An abandoned fork and 13 automatic reviews recorded no usage.
@@ -295,9 +302,9 @@ candidate scores. An abandoned fork and 13 automatic reviews recorded no usage.
 | Model | Responses | Input | Cache reads | Cache writes | Output | Reasoning | Total tokens |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `gpt-6.2-astra` | 22,724 | 3,417,845,357 | 3,381,185,996 | 1,619,423 | 17,051,501 | 6,414,873 | 3,434,896,858 |
-| `gpt-6.3-astra` | 64,570 | 9,443,536,367 | 9,373,759,988 | 67,562,625 | 21,007,596 | 5,140,035 | 9,464,543,963 |
-| Total | 87,294 | 12,861,381,724 | 12,754,945,984 | 69,182,048 | 38,059,097 | 11,554,908 | 12,899,440,821 |
+| `gpt-6.3-astra` | 61,094 | 8,951,967,716 | 8,885,819,052 | 64,017,865 | 19,901,028 | 4,886,843 | 8,971,868,744 |
+| Total | 83,818 | 12,369,813,073 | 12,267,005,048 | 65,637,288 | 36,952,529 | 11,301,716 | 12,406,765,602 |
 
 Input includes cache reads and writes. Output includes reasoning.
-See [development costs](../USAGE.md) for the shared cutoff, counting method
-and API-equivalent prices.
+See [development costs](../USAGE.md) for the counting method and
+API-equivalent prices.
