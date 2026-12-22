@@ -6,10 +6,13 @@ import json
 import shutil
 import subprocess
 import tarfile
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import nullcontext
+from http.client import IncompleteRead
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from urllib.error import HTTPError, URLError
 from urllib.request import urlopen
 
 REPOSITORY = "fywu85/renaissance"
@@ -51,9 +54,7 @@ def verified(path, size, digest):
     )
 
 
-def fetch(asset, target, tag, gh):
-    name, size, digest, asset_id = asset
-    print(f"Fetching {name} ({size:,} bytes)", flush=True)
+def retrieve(name, asset_id, target, tag, gh):
     with target.open("wb") as stream:
         if gh:
             subprocess.run(
@@ -73,6 +74,32 @@ def fetch(asset, target, tag, gh):
             url = f"https://github.com/{REPOSITORY}/releases/download/{tag}/{name}"
             with urlopen(url, timeout=180) as response:
                 shutil.copyfileobj(response, stream, BLOCK)
+
+
+def fetch(asset, target, tag, gh):
+    """Retry just the interrupted part. Never retry a bad content digest."""
+    name, size, digest, asset_id = asset
+    print(f"Fetching {name} ({size:,} bytes)", flush=True)
+    for attempt in range(3):
+        try:
+            retrieve(name, asset_id, target, tag, gh)
+            if target.stat().st_size < size:
+                raise ConnectionError(f"Short download of {name}")
+            break
+        except (
+            URLError,
+            TimeoutError,
+            ConnectionError,
+            IncompleteRead,
+            subprocess.CalledProcessError,
+        ) as exc:
+            transient = (408, 429, 500, 502, 503, 504)
+            if isinstance(exc, HTTPError) and exc.code not in transient:
+                raise
+            if attempt == 2:
+                raise
+            print(f"Retrying {name} after {type(exc).__name__}", flush=True)
+            time.sleep(2 ** (attempt + 1))
     verified(target, size, digest)
 
 

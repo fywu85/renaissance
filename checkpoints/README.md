@@ -80,7 +80,8 @@ For translation, scoring and retraining see the
 
 Each JSON inventory pins the GitHub asset name, byte count, SHA-256 and
 asset ID, along with the expected contents. The downloader checks every
-asset and each installed file. Repeating a command reuses verified files.
+asset and each installed file. If a part times out or ends early, the
+downloader retries it twice. Repeating a command reuses verified files.
 Files larger than one asset retain their checked prefix in a sibling
 `.partial` file after interruption. Move aside a corrupted final file
 before retrying. Use one downloader per destination.

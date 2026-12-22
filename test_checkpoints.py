@@ -54,6 +54,15 @@ class CheckpointTest(unittest.TestCase):
             install(self.root, [entry], download, 1)
         self.assertEqual(path.read_bytes(), b"changed")
 
+    def test_retry_part_and_discard_truncated_reply(self):
+        replies = [TimeoutError(), io.BytesIO(b"x"), io.BytesIO(b"abc")]
+        with (
+            patch("checkpoints.urlopen", side_effect=replies),
+            patch("checkpoints.time.sleep"),
+        ):
+            fetch(["part", *record(b"abc"), 1], self.root / "part", "v1", False)
+        self.assertEqual((self.root / "part").read_bytes(), b"abc")
+
     def test_hash_mismatch_in_download(self):
         with patch("checkpoints.urlopen", return_value=io.BytesIO(b"xxx")):
             with self.assertRaisesRegex(ValueError, "SHA-256"):
