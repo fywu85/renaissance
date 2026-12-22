@@ -131,6 +131,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archives", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--full", action="store_true", help="Retain all 4,500,966 pairs for decoder training")
     parser.add_argument("--tools", type=Path, default=Path("work/tools"))
     parser.add_argument("--cache", type=Path, default=Path("work/scorer"))
     parser.add_argument("--jobs", type=int, default=8, help="Tokenizer threads per language")
@@ -138,7 +139,13 @@ def main():
     args.output.mkdir(parents=True)
     with TemporaryDirectory(dir=args.output) as folder:
         prepare(args, Path(folder))
-        partition(Path(folder), args.output)
+        if args.full:
+            for lang, digest in CLEAN.items():
+                path = Path(folder) / ("clean." + lang)
+                check(path, digest)
+                path.rename(args.output / path.name)
+        else:
+            partition(Path(folder), args.output)
 
 
 if __name__ == "__main__":

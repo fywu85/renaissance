@@ -13,7 +13,7 @@ from specialists import Specialists
 from wavelet import Wavelet
 
 
-class Front:
+class Panel:
     def __init__(self, cp, db):
         self.rank = Ranks(cp, db)
         self.heads = Specialists(cp)
@@ -22,10 +22,8 @@ class Front:
         self.wave = Wavelet(cp, PANEL + "wavelet/")
         self.sketch = Sketch(cp, PANEL + "sketch/")
         self.spatial = Spatial(cp, PANEL + "spatial/")
-        self.nominate = Nominations(cp)
-        self.patches = Patches(cp)
 
-    def orders(self, blob, query):
+    def panel(self, blob, query):
         """Compute one row for each of the fifteen classifiers in fitted order."""
         raw = np.empty((15, 1000))
         streams, (raw[0], raw[1]) = self.rank.sources(blob, query)
@@ -37,6 +35,17 @@ class Front:
         raw[10] = self.sketch.score(cells)
         raw[11] = self.spatial.score(cells)
         raw[13] = self.det.pair(query, opponent(blob, self.rank.colour))
+        return raw, original, streams
+
+
+class Front(Panel):
+    def __init__(self, cp, db):
+        super().__init__(cp, db)
+        self.nominate = Nominations(cp)
+        self.patches = Patches(cp)
+
+    def orders(self, blob, query):
+        raw, original, streams = self.panel(blob, query)
         margin, template = self.nominate.orders(raw, original)
         return margin, template, *streams
 

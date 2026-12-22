@@ -20,9 +20,11 @@ def digest(path):
 def verify(group, path, split=None, final_eval=False):
     guard(split, final_eval)
     reference = json.loads(Path(__file__).with_name("reference.json").read_bytes())
-    per_split = group in ("printed", "inputs", "batch")
+    per_split = group in ("printed", "inputs", "decisions", "batch")
     if per_split != bool(split):
-        raise ValueError("Use --split only for printed, inputs or batch")
+        raise ValueError("Use --split only for printed, inputs, decisions or batch")
+    if per_split and split not in reference[group]:
+        raise ValueError(f"No recorded {group} for {split}")
     expected = reference[group][split] if split else reference[group]
     if group == "printed":
         expected = {path.name: expected}
@@ -40,7 +42,8 @@ def verify(group, path, split=None, final_eval=False):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("group", choices=["domains", "bitext", "models", "printed", "inputs", "batch"])
+    p.add_argument("group", choices=["domains", "bitext", "models", "printed", "inputs", "batch",
+                                     "full", "period", "mira", "decisions"])
     p.add_argument("path", type=Path)
     p.add_argument("--split", choices=["fit", "validation", "test"])
     p.add_argument("--final-eval", action="store_true")

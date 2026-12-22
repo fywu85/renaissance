@@ -1,0 +1,3 @@
+exe moses-class-operations : ../moses-cmd/Main.cpp Factory.cpp ClassOperations.cpp ../bitext-class-lm/ClassKen.cpp
+    ..//z ..//boost_iostreams ..//boost_filesystem ../moses//moses :
+    <include>../moses/FF <include>../moses/FF/OSM-Feature <include>../moses/LM <include>.. ;

@@ -1,0 +1,70 @@
+{
+  "search/fit/draft.de": [
+    625286,
+    "ab65948d748acb1b47245f745ae6c1bd0729810e7de943763bc1d8562cebb8b1"
+  ],
+  "search/fit/mass.jsonl.gz": [
+    15328473,
+    "6d0d500423879a8d9edb2bbe819aa7121622fec4e5ed849f348a372a8f98b07e"
+  ],
+  "search/fit/printed.jsonl.gz": [
+    17279977,
+    "a6ca5c6580ca9325793a3a01e811fd14f853100da840445fe8f2de0538d73606"
+  ],
+  "search/test/draft.de": [
+    372262,
+    "cd326b4fe5896ee58c95e3f09154926325dd32438073b4abd44ce453ca9db0e0"
+  ],
+  "search/test/mass.jsonl.gz": [
+    9636302,
+    "306d24c7767469fd9843c425ad17daa30583f6a856b4bcb92ae9309178227436"
+  ],
+  "search/test/printed.jsonl.gz": [
+    13995006,
+    "c266816d075965ea7300b58b379124d1076b526a8a99b6d83bc9ebf4ac09bb56"
+  ],
+  "search/validation/draft.de": [
+    349365,
+    "57fdfab45b75891e1f5b23b5bfa4581e93547b4fbf0d27126d814621b3ffd00c"
+  ],
+  "search/validation/mass.jsonl.gz": [
+    9308952,
+    "489519cb44c51f2cecc4a5820c790bdb834c91edeffdd531bc3ea05963291a0d"
+  ],
+  "search/validation/printed.jsonl.gz": [
+    13022725,
+    "7df630ef7359083f37f529b45ce68d56fbb54e4a77ec0cc6d5a91ce0ced22e72"
+  ],
+  "selector.json": [
+    1177043,
+    "96fb3a88d8bae5bcf4a7f9fbbc5679be02ec11c27649cdcd7098cf850623bbdb"
+  ],
+  "selector/fit/features.npz": [
+    489901966,
+    "fac7c611334860d5bf9d7bc98b0274db76c69dad6e094362c82a3f409e53ad48"
+  ],
+  "selector/test/features.npz": [
+    295695941,
+    "673c0c67f426878e5d0bfde8a7dbca997c9cec5c6b1f109c8042be79d61d84ea"
+  ],
+  "selector/test/options.gz": [
+    14371402,
+    "29ca54cf02d31d098f8faa004e6c333cf5cc459d8cfe2ed9e7328c94b761f769"
+  ],
+  "selector/test/prior.de": [
+    371862,
+    "5dc75e87a9b01bbba210cd625ed5747381b4d3f464dacbdbe11eaa6f5debb10a"
+  ],
+  "selector/validation/features.npz": [
+    304877440,
+    "0efb457bfca99587f49a9345283100d13499b265a15dad6e8ef1a6c874fafdf4"
+  ],
+  "selector/validation/options.gz": [
+    14961285,
+    "f8c407e5be0b1ee91f111c92877bf13272ded8e6edb1ec6a09c01a6337c7b167"
+  ],
+  "selector/validation/prior.de": [
+    349055,
+    "f1546869ab3795525f661bab9727c8b78b811cbaaf6fc5dc74ba9a592ae7ebd2"
+  ]
+}

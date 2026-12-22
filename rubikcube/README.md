@@ -66,7 +66,26 @@ the controller, and checks each recorded integration state by digest. After
 validating the stroke count, it removes any previous `verify.json` and writes
 a new one only after all checks pass. The replay never loads recorded poses.
 
+### Start from the recorded motor commands
+
+The command file is optional. From this directory, after installing the
+dependencies, you can skip command generation and replay the
+[released recording](../checkpoints/README.md) in a fresh simulation.
+
+```bash
+python ../checkpoints.py rubikcube out/replay --gh
+python -m shadow verify out/replay
+```
+
+Use `out/replay` in place of `out/opening` below. Both routes check the
+same command and integration digests.
+
 ## Render the full solve
+
+[Download the complete MP4](https://github.com/fywu85/renaissance/releases/tag/shadow-solve-v1)
+to watch without installing anything. The 75 MB release uses procedural
+materials, the CPU renderer and `--samples 12`. It plays at simulation speed
+and includes a chapter for the opening grip and each of the 24 strokes.
 
 The optional film renderer makes a **standalone** H.264 MP4 from the
 commands in `out/opening/motors.npz`. It needs a C++17 compiler with

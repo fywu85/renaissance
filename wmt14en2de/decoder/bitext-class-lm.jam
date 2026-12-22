@@ -1,0 +1,2 @@
+exe moses-class : ../moses-cmd/Main.cpp ClassKen.cpp ..//z ..//boost_iostreams ..//boost_filesystem ../moses//moses :
+    <include>../moses/LM <include>.. ;

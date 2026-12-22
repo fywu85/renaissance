@@ -7,8 +7,10 @@ local matches against eight training photographs for each of the twelve
 leading classes. A final classifier combines these signals to rank all
 1,000 classes.
 
-The code supports CPU inference, parameter export, final-stage refitting and
-independent scoring. A small Fisher classifier can be trained from scratch.
+You can [recount the released predictions](#download-model-parameters-or-just-the-rankings),
+[run the frozen classifier](#predict-and-evaluate) or
+[train a new model](#train-from-the-original-archives). A small two-channel
+example trains on a laptop.
 
 | Frozen model | Split | Top 1 | Top 5 |
 | --- | --- | ---: | ---: |
@@ -26,14 +28,12 @@ competition test result. This system includes methods developed after 2012.
 | Code and dependencies | Offline image-to-ranking tests, including training on generated images |
 | A small folder of labeled photos | Train and use the two-channel example below |
 | Original devkit and an ordered validation TSV | Recount top 1 and top 5 without any model |
+| Original archives, devkit and the included sampling schedule | Rebuild all model components, generate training measurements and evaluate the resulting fit |
 | A matching fitted checkpoint and original ImageNet archives | Classify individual JPEGs or the validation split |
-| Checkpoint and four extra training-measurement files | Refit and verify all 29 final coefficients |
+| [Compact training measurements](#refit-the-final-classifier) and the frozen class kernel, both in the 184 MB download | Refit and verify all 29 final coefficients |
 
-**ImageNet alone is insufficient to reproduce the reported model with this
-repository.** No checkpoint, measurements, predictions or ImageNet files are
-distributed here. Obtain the data-only export from an authorized holder or
-use the original CPU bundle. See [Scope of reproducibility](#scope-of-reproducibility)
-for the upstream training stages needed to rebuild the model.
+There are three independent downloads. Obtain the original ImageNet
+archives separately under their access terms.
 
 ## Install and test
 
@@ -80,9 +80,44 @@ penalty 0.1 make this suitable for small datasets. Its dense training solve
 scales cubically in image count. The small example has its own weights and
 scores.
 
+## Download model parameters or just the rankings
+
+Run these commands from `imagenet12/` after installing the dependencies.
+The [release downloader](../checkpoints.py) uses an authenticated GitHub
+CLI with `--gh` for private access. Omit that flag for a public repository.
+Supply your own licensed ImageNet files as described below.
+
+To check the table, download just the rankings and use the original devkit.
+This path needs neither the image archives nor the large checkpoint.
+
+```bash
+DATA=/path/to/archives
+mkdir -p work
+python ../checkpoints.py imagenet12-rankings work/recount --gh
+python score.py work/recount/predictions.tsv "$DATA/ILSVRC2012_devkit_t12.tar.gz"
+```
+
+The expected SHA-256 of `predictions.tsv` is
+`1fcc434dac136db6b89708ed6611b8c1a5588ac31eb0663e5bb32dc5726e243a`.
+The scorer verifies row order and class IDs and counts the 32,088 and
+41,602 hits directly.
+
+For inference download all 350 data files and `MANIFEST.json` (664,916,692,485
+bytes in total). Allow extra space for the downloader's temporary files.
+The second command checks the entire model with the reader used for inference.
+
+```bash
+python ../checkpoints.py imagenet12 work/checkpoint --gh
+python export.py check work/checkpoint
+```
+
+This checkpoint contains parameters and reference projections. The model
+also retrieves local evidence from the user's original training tar.
+No images, devkit, training filenames or executable files are in the download.
+
 ## Supply or export the frozen model
 
-`--weights` accepts either directory format below. Place `MANIFEST.json` at
+`--weights` accepts the directory formats below. Place `MANIFEST.json` at
 the root. All parameter names are relative to it. The reader pins the manifest,
 checks file sizes and SHA-256 on first use, disables pickle and never imports
 code from the bundle.
@@ -90,7 +125,8 @@ code from the bundle.
 | Directory | SHA-256 of MANIFEST.json |
 | --- | --- |
 | Original CPU bundle | `ae99a77e2848b6b45c20c7d6704f79bdab3468680fc0e6d847c4e51b11fb98e8` |
-| Data-only export | `2c83a8606ec5f554b9fc9a4d81b3a7be22ccc3180f54d918eaab6fe7723f9ca6` |
+| Earlier export | `2c83a8606ec5f554b9fc9a4d81b3a7be22ccc3180f54d918eaab6fe7723f9ca6` |
+| Data-only export | `5680c068ee448f748ee56a6945ba8005ca6f0e0315091632bede51a9444c4023` |
 
 An original bundle holder can verify the required files **in place** with
 `python export.py check /path/to/cpu-bundle`. To make a separate export, use a
@@ -101,9 +137,13 @@ python export.py export /path/to/cpu-bundle /path/to/new-export
 python export.py check /path/to/new-export
 ```
 
-The export retains 351 files (664,926,356,439 bytes plus the manifest).
+The export retains 350 files (664,916,628,742 bytes plus the manifest).
 It saves the selected fit and feature order in `calibration.npz` and omits
 training records, other fits, unused array members and software.
+The current export also omits the training filename list and the photo
+bank's class labels. [Training permutations](population.py) recover
+all 1,069,167 assignments from the user's verified archive index. Each
+one was checked against the original list and class order.
 On one filesystem, `--link` shares unchanged files as hard links. Keep both
 trees read-only. A write to either link changes both. Run `check` on the
 destination to verify the file contents against the pinned inventory.
@@ -118,7 +158,7 @@ with your own. Use new filenames for generated outputs.
 
 ```bash
 DATA=/path/to/archives
-MODEL=/path/to/new-export
+MODEL=work/checkpoint
 mkdir -p output
 python images.py "$DATA" output/images.npz
 ```
@@ -129,6 +169,54 @@ the 1,000 synsets and per-class counts, the 1,281,167 training images and the
 images. Keep the archives unchanged. Prediction checks the index and class
 order and uses no devkit labels. Up to 96 training JPEGs are retrieved for
 each query, so even a single new image needs the original **training** tar.
+
+## Train from the original archives
+
+Use the install and data preparation above. A fresh fit reads the training
+tar, verified index, devkit class order and the numeric sampling schedule in
+this repository. It needs no released parameters, saved predictions or
+external training features. Run the preflight before committing resources.
+
+```bash
+python train.py --archives "$DATA" --index output/images.npz --audit-only
+```
+
+Allow **about 2 TB of free working space** in addition to the archives and
+at least 96 GB of host RAM for a single worker. These are planning estimates.
+The largest feature bank alone is 1.39 TB. The script releases it before
+building the 645.50 GB of reference maps. This is a large offline training
+job. [Training details](TRAINING.md) cover the order of fits, solver settings,
+hardware assumptions and differences from the historical run.
+
+```bash
+RUN=work/training
+python train.py --archives "$DATA" --index output/images.npz \
+    --output "$RUN" --jobs 1 --device cpu
+```
+
+Use a new output path. Add `--through dictionary` to stop after the first
+three PCA and mixture fits. To continue a stopped run use the same
+environment and paths with `--resume`. The last stage checks all 350 model
+paths, hashes the parameters and reloads them for a one-photo prediction.
+Use the digest it prints to select your own fit explicitly.
+
+```bash
+python train.py --archives "$DATA" --index output/images.npz \
+    --output "$RUN" --jobs 1 --device cpu --resume
+SHA=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["manifest_sha256"])' "$RUN/model.json")
+python export.py check "$RUN/model" --manifest-sha256 "$SHA"
+python predict.py --weights "$RUN/model" --manifest-sha256 "$SHA" \
+    --archives "$DATA" --index output/images.npz data/query.jpg
+python predict.py --weights "$RUN/model" --manifest-sha256 "$SHA" \
+    --archives "$DATA" --index output/images.npz --validation \
+    --batch 512 --output output/local-validation.tsv
+python score.py output/local-validation.tsv "$DATA/ILSVRC2012_devkit_t12.tar.gz"
+```
+
+This is a **new fit** of the classifier. The result above belongs
+to the released weights. We have checked the archive populations, numerical
+operators and individual fits. A full retraining and validation of this
+consolidated pipeline remains unmeasured.
 
 ## Predict and evaluate
 
@@ -177,8 +265,27 @@ fewer passes. Other queries never contribute evidence for the current query.
 
 ## Refit the final classifier
 
-This **optional** stage needs the frozen class kernel, gallery calibration
-and four original training-only NPZs in addition to the code. The original
+### With the compact checkpoint
+
+To refit all 29 slopes from the original numerical training examples, run
+
+```bash
+python ../checkpoints.py imagenet12-refit work/held --gh
+python refit.py work/held --output work/refit.npz
+```
+
+This download includes the fixed class kernel and anonymous responses for
+3,607 held-out training photographs. It requires neither the image archives
+nor the full weights. [The data description](../checkpoints/README.md#refit-the-imagenet-classification-head)
+explains the export. Fitting starts at zero and checks the frozen coefficients
+only after training. We measured a maximum absolute slope difference of
+`6.43e-13`. Use `--refit work/refit.npz` with `predict.py` to evaluate this
+head with the full model.
+
+### From separate measurement files
+
+To reconstruct the numerical examples themselves, use a model with its
+matching gallery calibration and the four files below. The original
 fit used 3,607 queries from the ILSVRC2012 training set. Several upstream
 measurements came from temporary fits excluding those photographs.
 Rescoring training images with the final deployed weights would leak labels.
@@ -203,6 +310,18 @@ joins by photo key.
 | gallery | photos, classes, support [7,3607,1000] | `ed4281fa280e9f720fe7765707c6f89630c1036decfdf5c5bb5d55f44293fa75` |
 | proposals | names, classes, hundred [3607,100], stats [3607,12,4] | `d2f82a8639b7e58dd6d5c401b0cee38cf4c3733b2870be4bf86106377392b931` |
 | multiview | names, classes, parent [4000,1000] | `2d886e13f929b08e4b23a74d8bad7905bcc6ea64b61fa9b21ecdcda2d1e46835` |
+
+A [new training run](#train-from-the-original-archives) writes its matching
+files in `$RUN/measurements/`. In that case `gallery.npz` stores just the four
+used terms (Complete, Adaptive, Mean, Joint), and `multiview.npz` contains
+only the 3,607 matching rows. Check the fit against that run's model.
+
+```bash
+TRAIN="$RUN/measurements"
+python fit.py --weights "$RUN/model" --manifest-sha256 "$SHA" \
+    --patch "$TRAIN/patch.npz" --gallery "$TRAIN/gallery.npz" \
+    --proposals "$TRAIN/proposals.npz" --multiview "$TRAIN/multiview.npz"
+```
 
 The score is shared across classes. Six response fields are standardized
 within each photograph. For each class the fit estimates the mean and
@@ -248,15 +367,14 @@ maximum absolute coefficient difference 6.61e-13 from the frozen fit.
 
 ### Scope of reproducibility
 
-This port starts the large system at the fitted-parameter boundary.
-It omits the original training splits and fitting programs for the
-dictionaries and metrics, the fifteen classifiers and their alternate
-heads, class templates and rank calibrations, the retrieval and spectral
-projection banks, the class kernel and the held-training measurements.
-The projection matrices contain fitted directions and intercepts.
-They cannot be replaced by an index of JPEGs. The checkpoint digest,
-independent validation recount, raw-image checks, and final-stage refit
-document the parts verified here.
+Use the release checkpoint for the reported model. The complete trainer
+rebuilds the dictionaries, patch metrics, classifiers, retrieval banks,
+projection matrices and stacked readouts from training data. It consolidates
+several historical development folds, transfers calibration across visual
+refits and uses portable numerical solvers. The [training notes](TRAINING.md)
+identify these choices. Those differences and numerical ordering can change
+fitted weights and predictions. The original validation recount, raw-image
+checks and final-stage refit above are independent of this reconstruction.
 
 ## Candidate scores and active time
 

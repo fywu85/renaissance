@@ -1,0 +1,266 @@
+{
+  "decoders/class-operations/class-operations.klm": [
+    839564296,
+    "2217936c4c817669163aa3e2f836ca98b2dfbe991e64acf3f8d0ee8908784677"
+  ],
+  "decoders/class-operations/de.tsv": [
+    33383666,
+    "5dc8204cbf4802b46ef670284134fdc43fa9aafe4705a740073442baaea56ef2"
+  ],
+  "decoders/class-operations/en.tsv": [
+    13530493,
+    "7591665539aa7e9b6d6ffa4b8f992ae438153a2b693d37f5e8bfbee47530d32c"
+  ],
+  "decoders/classes/german.class.klm": [
+    320283501,
+    "bd52ceeb171ceebc59f842d2ace9cbbadfa0f14207110b57bf20f091954d9b74"
+  ],
+  "decoders/classes/german.class.klm.classes.tsv": [
+    40897903,
+    "550ecf4f927eb560f485fed6405ec40af6e21d374667940a88c3fecd4389fd78"
+  ],
+  "decoders/distributional/german.class.klm": [
+    324974619,
+    "25180d18dd1b105c8df6ea2ef7426bb4bf827fbd60c882aaccab98482e0635ee"
+  ],
+  "decoders/distributional/german.class.klm.classes.tsv": [
+    40849777,
+    "9efdd50edcbe312165aee3044c8193ead766faaea48a2df110c5c446e426a139"
+  ],
+  "decoders/evidence/blocks/index": [
+    16777220,
+    "89cde93cfa8fdc0f2c228bdd580c31d2e9b2b0a017b34a532d3cc0ed5173b645"
+  ],
+  "decoders/evidence/blocks/ranked": [
+    1640940352,
+    "76f31d8020569461873206dda44ea5de8b1281060963b091092e8d6b8c1a63aa"
+  ],
+  "decoders/evidence/branches/left.bin": [
+    750980384,
+    "ca4ee361be63de8c2b1c956f63225f85d5d2dec0c18ef5e2b908bfcd32e42a34"
+  ],
+  "decoders/evidence/branches/right.bin": [
+    750980384,
+    "908428f7ce754512f80d90d736740512fb074928454acc582c6cfda1aef73087"
+  ],
+  "decoders/evidence/channel/index": [
+    15792888,
+    "1aefb4da86ad8ddb3927bab83e0a464bd0e00d00a8cfaa3fbe13762a49ecd431"
+  ],
+  "decoders/evidence/channel/joint": [
+    82694436,
+    "226bcea8b3d658fc108b1d74fbc96c450e3d39dc9f8ce7c1cc3b9ccc3dc93f44"
+  ],
+  "decoders/evidence/channel/weights": [
+    572720512,
+    "0a17b80e6cf6fa55c4c3b87566898031af95916c9289f25eb9092cd8e236ec9c"
+  ],
+  "decoders/evidence/forward.klm": [
+    560223183,
+    "1986b5196c30b93a56bb1d7181826d372cf51b35c26700747f310d9620dd1e0c"
+  ],
+  "decoders/evidence/forward/index": [
+    6726400,
+    "b53d6c3346f9c0dc26f9159d4ac8898b9243f7566a1008342b5026c65ee055c9"
+  ],
+  "decoders/evidence/forward/weights": [
+    679603344,
+    "bb94271a8c4b29706eb5f0eb4ef39ed946031d12eaa9f156fb17b86436da4711"
+  ],
+  "decoders/evidence/inversions/offset": [
+    512,
+    "97ac028ac7f423e6333d879113e1efe2622b8b323903fb59b6abcb5f792430b9"
+  ],
+  "decoders/evidence/inversions/weights": [
+    402653184,
+    "e5c7428e61caf7fc1347afc979457d5e6a8e4d694eae9251e3423c91d6d5cbf9"
+  ],
+  "decoders/evidence/lexical/de": [
+    23689320,
+    "27e5e90a3375d658793fb017d89a87c3653031742688e287142d9ece8ffe36b8"
+  ],
+  "decoders/evidence/lexical/en": [
+    10089588,
+    "f06ea070ab9ece1685ea00e2e98b41dc5bd7f5526208c195d4dd9474445f7d6b"
+  ],
+  "decoders/evidence/lexical/joint": [
+    82694436,
+    "001cc39b8eafa3148f51609cf5880dfa593dd2ebe0f026c24a37482a125630bf"
+  ],
+  "decoders/evidence/matching/de": [
+    15792880,
+    "e33480abc12b98a02e1417f63d29fe9974449e044357b49dd70e9691643e0aa2"
+  ],
+  "decoders/evidence/matching/en": [
+    6726392,
+    "8e9d81a59c680dcbcf8e2d12972496af49303ca4976195ba327002c8d661d9b9"
+  ],
+  "decoders/evidence/matching/position": [
+    168,
+    "1d904c05779535e081cf884815f07c7688acea3c68071ab84d91f472d6e98c13"
+  ],
+  "decoders/evidence/reverse.klm": [
+    560223183,
+    "ca88522f3a8c3bc0fe8b49c8286dba21f87ba263cad148c7c7858652a15b72cb"
+  ],
+  "decoders/evidence/small.klm": [
+    873869696,
+    "1c79c6d25c2c20569fe3dc46e43a72696cb82db7d295356e4fa23404b01bc60d"
+  ],
+  "decoders/factored/class-mixture.klm": [
+    611443009,
+    "2932a0e157b84641f0647e1a766479278c8cf4bcb5f624006ed3790f19764b48"
+  ],
+  "decoders/factored/class-operations.bin": [
+    962005709,
+    "9f4a22d46b4c5b4dd2afc3506e702fb17eb9b08987531408add6716799b264c1"
+  ],
+  "decoders/factored/en.vcb.classes": [
+    9616247,
+    "376f8e3ff90e4c0db1fb1404209e4096e8f7a18d1f50667b2103af7781d64d6e"
+  ],
+  "decoders/factored/grammatical-operations.bin": [
+    849010596,
+    "11cf3dc393f35fc08e8ef5f59206d2c5b542f73822eb63ebc5f2b161cbf26c8a"
+  ],
+  "decoders/factored/inflection.klm": [
+    30081058,
+    "523eb61c0adff41a8a43894dc19557cdc9c0abce02495832ea605bfce6cc429d"
+  ],
+  "decoders/factored/main.sparse": [
+    1779,
+    "b426f5c3af8f47770615aff8fc87299121fbe0982e07be7c1b6946d790302da0"
+  ],
+  "decoders/factored/operationLM.bin": [
+    2163147775,
+    "5940cb66af78163e5b233d1a679c752ebd4d6f8cdc1ea84c8239e46fc39ab43b"
+  ],
+  "decoders/factored/parallel-German.klm": [
+    10869626342,
+    "d48bd888ecadf605013778952ac25dafee63d4ba0cf77d82c9742e61b86e7f2d"
+  ],
+  "decoders/factored/part-of-speech.klm": [
+    27014380,
+    "6f1dcb7eba030f47b988b5f3dc86459c4658af7ab539faa96709412f48259591"
+  ],
+  "decoders/factored/phrase.binphr.idx": [
+    5178828,
+    "b1d70fa838fa51a260dc02b4df39347d9e5e567a8fed77693809097648025c20"
+  ],
+  "decoders/factored/phrase.binphr.srctree.wa": [
+    1866636824,
+    "f9841922d8e67868fb63f0659519175a9917dbaae1ada6ba8cc2b2387db4fee9"
+  ],
+  "decoders/factored/phrase.binphr.srcvoc": [
+    12231683,
+    "9e8dade1e68402beead3803bd00d7573fcf6e0d60413be5060ba5403d9853370"
+  ],
+  "decoders/factored/phrase.binphr.tgtdata.wa": [
+    13591045153,
+    "1752fa112435a064436b6e66a74bf633c65bb6e5f8a2aa00d0e7a3bc00ba24b5"
+  ],
+  "decoders/factored/phrase.binphr.tgtvoc": [
+    67351248,
+    "a2095d7771adb59b0db96fe0c5ebbbafc23e93ff4a97ea51a8fdab881eb9c1fd"
+  ],
+  "decoders/factored/reordering.minlexr": [
+    1308847837,
+    "beb8ae133ff33124d3c757c44282bdfea6c25dfaf3dd49bd915f17fd7cdc6116"
+  ],
+  "decoders/factored/truecase.de": [
+    31447487,
+    "4e89733e959d832d6e74a84b32078b00ae396c2f4fdfd5ca6f5665878e9290a4"
+  ],
+  "decoders/factored/truecase.en": [
+    12454563,
+    "92f189ec36296c6391f2008987b50db5dfe8fda8b34448a6860d4bae6e81776a"
+  ],
+  "decoders/hiero/glue-grammar": [
+    192,
+    "c14245f0ddc67441d4d808694f23b65c2ee4f60fbcf68c22a7072a68c1444cba"
+  ],
+  "decoders/hiero/rules/Misc.dat": [
+    86,
+    "14a62cbafb6168c7d0b3c9437bdf40f98c6e9fdda2558b83c7cacfe7dedfda2f"
+  ],
+  "decoders/hiero/rules/Source.dat": [
+    6240604244,
+    "fa34baf7c03117940a6015cf9f06589682577c9db26210119ba2c868553f9ccc"
+  ],
+  "decoders/hiero/rules/TargetColl.dat": [
+    15406866705,
+    "84f0a20fd28e2750dbe5fcd017bc3123aeeb188351f61594a203c1ee9528363e"
+  ],
+  "decoders/hiero/rules/TargetInd.dat": [
+    12349027882,
+    "a84c9ff64b83c163ccd27c6dfb6fe5b5221a54934584069c5446502359808434"
+  ],
+  "decoders/hiero/rules/Vocab.dat": [
+    48930802,
+    "1bd74615e15653b1c733fd69093ef210d0db7e03814362611bc2ffe33649519d"
+  ],
+  "decoders/osm/operations.klm": [
+    1575574149,
+    "cf763b66a42b344b6f935e8cdac8819f6adf94e36d882062a25a71b958f1cdbe"
+  ],
+  "decoders/parallel/backward.klm": [
+    561143389,
+    "506b3e750709e9a755fc9afde3de272041b938290ab1f7c47d503b16da2173c9"
+  ],
+  "decoders/parallel/pieces.klm": [
+    487985682,
+    "00eab820b3189ab2d770edb8168d2cde5a2e46956386ae61c0093d477a5a7a2b"
+  ],
+  "decoders/parallel/words.klm": [
+    561143389,
+    "8c7a2669072e227107b965faa67e0775c2777ec1a176bfe15cb8675023e2f304"
+  ],
+  "decoders/phrase-hier-mslr/orientation.minlexr": [
+    1150045803,
+    "9475acb1283eab8159b38605684c23ba49cd4bfeac04345102b572421afb29b6"
+  ],
+  "decoders/phrase-reverse-operations/common.pt": [
+    18747133,
+    "c7944c49224f34fc7f9afb3f235a89e28dfcb8c322d76525dca7ae8f6d43be9b"
+  ],
+  "decoders/phrase-reverse/phrase-table.minphr": [
+    2293357994,
+    "e408353a893009a21d07e6fc101be05497153a45a13d1ab0a1be35630630cac0"
+  ],
+  "decoders/phrase-reverse/reordering.minlexr": [
+    1040845120,
+    "8631a5c616e5ed9246956b490c41588f856e7c3d660ab42c844cc8e81d35a821"
+  ],
+  "decoders/phrase-subwords/joint.codes": [
+    517276,
+    "47ab8e81ddaff5c4e7d884e05132b0172516e96cf92c5a6db33e20af4aab820d"
+  ],
+  "decoders/phrase-subwords/phrase-table.minphr": [
+    2867418761,
+    "105dbdc8d8a35a30e461c3fc6ffbeb936897749d1e4c441543b3bfbd1a25750d"
+  ],
+  "decoders/phrase-subwords/reordering.minlexr": [
+    1387234548,
+    "dd5831c26021404f05c571fb4a342a9161b7eea32fd0342489738a1990d8e59b"
+  ],
+  "decoders/phrase/phrase-table.minphr": [
+    2293112422,
+    "11c1c8a42a256d837af5c0732a59862cf6f699dce8e22c262f7ceed2527c9af3"
+  ],
+  "decoders/reverse-operations/operations.klm": [
+    1577337351,
+    "a669ff308da0bf2ee3b6d1d1c316a3cdf5a382c81575bf8296d952ae71bbd093"
+  ],
+  "decoders/reverse-word-classes/german.class.klm": [
+    320283501,
+    "db0a8bcd54ea380e89563082c3f711eaa092614d529b6e5b9698c9284dfb0619"
+  ],
+  "decoders/within-class/distributional.tsv": [
+    44823526,
+    "2bdfe6ad900dedca186b5e72528d33819531b991614d8df170afe0309e2222ce"
+  ],
+  "decoders/within-class/morphology.tsv": [
+    46105618,
+    "1e9204caaa27493055b461c832fc119ff216909cb9bf70fe73dfa544b35c1c7c"
+  ]
+}

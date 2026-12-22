@@ -46,6 +46,22 @@
     "clean.de": "88845dff7ba7832035a10176f3428aef4d14122a00560af50c3a308a071b7486",
     "clean.en": "aa51a19404d54cf3107ce98b42859d8ee6a4e58b1d5d1afe90bb720a83764f40"
   },
+  "decisions": {
+    "test": {
+      "exchanges.de": "f9a62076a8e6c93679e755f9a9b5f1cb5443910bda9ae4eb482c5437473b5a94",
+      "paths.de": "cd326b4fe5896ee58c95e3f09154926325dd32438073b4abd44ce453ca9db0e0",
+      "placement.de": "43720b889e4d82b53b5a8e2c70d50643735e5c98635e668b1e7864453c168531",
+      "restoration.de": "5dc75e87a9b01bbba210cd625ed5747381b4d3f464dacbdbe11eaa6f5debb10a",
+      "survival.de": "517a91d22737262f27741677046cfcbab4e45887d37e319131ffc880c8faecd8"
+    },
+    "validation": {
+      "exchanges.de": "57fdfab45b75891e1f5b23b5bfa4581e93547b4fbf0d27126d814621b3ffd00c",
+      "paths.de": "57fdfab45b75891e1f5b23b5bfa4581e93547b4fbf0d27126d814621b3ffd00c",
+      "placement.de": "309db00e09444aa8ce74649cfa2fd911eb6558394318fb592a058850be034227",
+      "restoration.de": "f1546869ab3795525f661bab9727c8b78b811cbaaf6fc5dc74ba9a592ae7ebd2",
+      "survival.de": "2a97ba8edb0ce14253cc02693f58a960053b0e1e84f64fff32f4b5fc990f08ae"
+    }
+  },
   "domains": {
     "commoncrawl.de": "4dead18de368b840197fc5bfb5c757ff44b16c038cd8e72bb91e5f258591fa91",
     "europarl-extra.de": "58d3bf92dac57140cc458816a567a2ffc87307be4e23874d5884c8a973ccb2dd",
@@ -59,6 +75,11 @@
     "news-2013.de": "c728fa550ca4c274b9b8e35a73b2a7ed2dad00670d8f45f55eb1ca4d357bb265",
     "news-commentary-extra.de": "35085a10237f242c63d224f6df309dac6e990ff1876598b0338e16304c753a65",
     "news-commentary.de": "c49f9bdf916c3453c5a5317495631975758472b6e8d0e7f19928544bf3b3ce73"
+  },
+  "full": {
+    "aligned.gdfa": "34ab25a2aab01b0262b1021257f43a3b408f91ea0ff5a6dc17f928fcd973846f",
+    "clean.de": "b1d0cdc667ac3b9490d98aa0a46ea19454e51203ef9b2824e2231268fdda3cfd",
+    "clean.en": "68f99a69422d37756e642352db12f69a1a065ff70a10acd768eeb86ef396700b"
   },
   "inputs": {
     "fit": {
@@ -79,6 +100,10 @@
       "lists.jsonl.gz": "e04698ec0d1262dc4ae64462fb812731102039f98d04afcc803b9cae4b0c6239",
       "prior.de": "f1546869ab3795525f661bab9727c8b78b811cbaaf6fc5dc74ba9a592ae7ebd2"
     }
+  },
+  "mira": {
+    "tuning.de": "92d3b698decc405b85b8dddd931316301d00c0de0daac4750d6b293b09c2649f",
+    "tuning.en": "daa746aa9cd7cbf1aea2e8105cf88f4832c74c8ca304602881040519a00b60e1"
   },
   "models": {
     "bitext/english.grams": "0d271450e04811e4192515043b72237f9109004fa04ce981f745f7e50dd5b87e",
@@ -118,6 +143,12 @@
     "reverse.klm": "ca88522f3a8c3bc0fe8b49c8286dba21f87ba263cad148c7c7858652a15b72cb",
     "small.klm": "1c79c6d25c2c20569fe3dc46e43a72696cb82db7d295356e4fa23404b01bc60d",
     "truecase.de": "4e89733e959d832d6e74a84b32078b00ae396c2f4fdfd5ca6f5665878e9290a4"
+  },
+  "period": {
+    "clean.de": "11397ab5347a81013fc99684da0b84adf628b7acfa7cfbd04e0077d4e54b4e7e",
+    "clean.en": "048830235dc92c40d4e544e9f65ce93fd13432f6670fb6e6447750f181a928d3",
+    "truecase.de": "4e89733e959d832d6e74a84b32078b00ae396c2f4fdfd5ca6f5665878e9290a4",
+    "truecase.en": "92f189ec36296c6391f2008987b50db5dfe8fda8b34448a6860d4bae6e81776a"
   },
   "printed": {
     "fit": "53ef077c443b4bfd271ad4dd2f2abe3ce42ed1f91fc4da724f68b99ac674a53d",

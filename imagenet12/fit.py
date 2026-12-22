@@ -29,8 +29,13 @@ def measurements(weights, patch, gallery, proposals, multiview):
     with np.load(gallery, allow_pickle=False) as d:
         np.testing.assert_array_equal(photos, d["photos"])
         np.testing.assert_array_equal(words, d["classes"])
-        # Omit the three auxiliary orders. Use Complete, Adaptive, Mean and Joint.
-        terms = d["support"][[0, 1, 3, 6]].transpose(1, 2, 0)
+        # The historical tables also stored three unused auxiliary orders.
+        support = d["support"]
+        if support.shape == (7, n, 1000):
+            support = support[[0, 1, 3, 6]]
+        if support.shape != (4, n, 1000):
+            raise ValueError("Expected Complete, Adaptive, Mean and Joint gallery terms")
+        terms = support.transpose(1, 2, 0)
     with np.load(proposals, allow_pickle=False) as d:
         np.testing.assert_array_equal(photos, d["names"])
         np.testing.assert_array_equal(words, d["classes"])
@@ -128,6 +133,7 @@ def fit(raw, y, kernel):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--manifest-sha256", help="Digest printed by train.py for a local fit")
     p.add_argument("--weights", required=True, type=Path)
     p.add_argument("--patch", required=True, type=Path)
     p.add_argument("--gallery", required=True, type=Path)
@@ -137,7 +143,7 @@ def main():
     a = p.parse_args()
     if a.output and a.output.exists():
         p.error("Use a new output file")
-    weights = Weights(a.weights)
+    weights = Weights(a.weights, expected=a.manifest_sha256)
     params = weights.json("results/classical-studies/prototype-fusion/model.json")["support"]
     reference = Calibration(weights)
     raw, labels, words = measurements(params, a.patch, a.gallery, a.proposals, a.multiview)

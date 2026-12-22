@@ -1,0 +1,19 @@
+{
+  "tag": "checkpoints-v1",
+  "entries": [
+    {
+      "tar": [
+        "rubikcube-opening.tar",
+        215040,
+        "c9385ccfd87c32f62978d2dbb2c1ef2fe3322e7355b1d8a53efc74c834778b28",
+        923242884
+      ],
+      "files": {
+        "motors.npz": [
+          212626,
+          "ffa4b6228a8ce404450bc8c80f63ad2dc414f67ca30c5aa28acc1cd92a54699a"
+        ]
+      }
+    }
+  ]
+}

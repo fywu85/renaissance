@@ -1,0 +1,666 @@
+{
+  "tag": "checkpoints-v1",
+  "entries": [
+    {
+      "path": "decoders/phrase-reverse/phrase-table.minphr",
+      "size": 2293357994,
+      "sha256": "e408353a893009a21d07e6fc101be05497153a45a13d1ab0a1be35630630cac0",
+      "parts": [
+        [
+          "wmt14en2de-decoders-00992b25171895.000",
+          1971322880,
+          "afaed461ba9a6064499a5eca419dcf153b3c30b47fbd30b2c85b1624718a8f0e",
+          923375410
+        ],
+        [
+          "wmt14en2de-decoders-00992b25171895.001",
+          322035114,
+          "a3684d2ef041d216308442922a283eba03004cc7cb73a658859ef006845fd3b5",
+          923380941
+        ]
+      ]
+    },
+    {
+      "path": "decoders/phrase/phrase-table.minphr",
+      "size": 2293112422,
+      "sha256": "11c1c8a42a256d837af5c0732a59862cf6f699dce8e22c262f7ceed2527c9af3",
+      "parts": [
+        [
+          "wmt14en2de-decoders-17c908950b7fc0.000",
+          1971322880,
+          "6fdedfcc36463479c816e3861537cee82036c232b8b656880f48127233b44d67",
+          923382575
+        ],
+        [
+          "wmt14en2de-decoders-17c908950b7fc0.001",
+          321789542,
+          "4120f24204c7179b87cb7413bcc84420b0e6850d9b08a54039ec4344211797ae",
+          923388439
+        ]
+      ]
+    },
+    {
+      "path": "decoders/factored/operationLM.bin",
+      "size": 2163147775,
+      "sha256": "5940cb66af78163e5b233d1a679c752ebd4d6f8cdc1ea84c8239e46fc39ab43b",
+      "parts": [
+        [
+          "wmt14en2de-decoders-392bb1118cbcce.000",
+          1971322880,
+          "ea56d8941ac8e1fe89fdf1f0ba196f5b827e4f42cfec7de800f2cca01458e868",
+          923390054
+        ],
+        [
+          "wmt14en2de-decoders-392bb1118cbcce.001",
+          191824895,
+          "356b8635e881e8e69780e444487d03e993d97ae6aae822e1f770cb5277077f1d",
+          923453602
+        ]
+      ]
+    },
+    {
+      "path": "decoders/hiero/rules/TargetInd.dat",
+      "size": 12349027882,
+      "sha256": "a84c9ff64b83c163ccd27c6dfb6fe5b5221a54934584069c5446502359808434",
+      "parts": [
+        [
+          "wmt14en2de-decoders-3ae6124d466270.000",
+          1971322880,
+          "a7ac8f2dfc0b5df2a35a440d073b7fba838c867f1077e285362db2cde277e186",
+          923250389
+        ],
+        [
+          "wmt14en2de-decoders-3ae6124d466270.001",
+          1971322880,
+          "4be8e2f83a5382724d7295ba3781a35dcfd1fc042a27c6bc2708a4e2d2659bbd",
+          923255225
+        ],
+        [
+          "wmt14en2de-decoders-3ae6124d466270.002",
+          1971322880,
+          "cb14471ad095682461b439864c144e874f7f3cfef030beab47a2d8b9db806826",
+          923259685
+        ],
+        [
+          "wmt14en2de-decoders-3ae6124d466270.003",
+          1971322880,
+          "52d19b60eea70992d6e5a09e5fd059e44a4ee2c62cb2dc304f6f0f4a2699c44e",
+          923264379
+        ],
+        [
+          "wmt14en2de-decoders-3ae6124d466270.004",
+          1971322880,
+          "16cf60fdb61a669713ced8cf6659fcd699c7a878d8b2695059decd17db84552c",
+          923269928
+        ],
+        [
+          "wmt14en2de-decoders-3ae6124d466270.005",
+          1971322880,
+          "a962624955a72219b5b175abc594e9a5d1cc30f36a9fbdfd8575c935d782cff0",
+          923274521
+        ],
+        [
+          "wmt14en2de-decoders-3ae6124d466270.006",
+          521090602,
+          "c565f820db0153eb530879bc1132b5231d8b8ff2721c24ef0bf144eae2b9ea0a",
+          923279075
+        ]
+      ]
+    },
+    {
+      "path": "decoders/hiero/rules/TargetColl.dat",
+      "size": 15406866705,
+      "sha256": "84f0a20fd28e2750dbe5fcd017bc3123aeeb188351f61594a203c1ee9528363e",
+      "parts": [
+        [
+          "wmt14en2de-decoders-452feb82ac0892.000",
+          1971322880,
+          "6f4da24e05e1517b514806016a756df73fedb2d61f81824c7ebcb7d84bbcf757",
+          923251112
+        ],
+        [
+          "wmt14en2de-decoders-452feb82ac0892.001",
+          1971322880,
+          "8bb6d77327c44c101f0bd5331a75f634e505613b2adb89c429c8f90d18775052",
+          923256747
+        ],
+        [
+          "wmt14en2de-decoders-452feb82ac0892.002",
+          1971322880,
+          "963e6254fcf31c6fdebe8a78a366388941f2bb5b9bfb2490cb8aa538c610f3d0",
+          923261089
+        ],
+        [
+          "wmt14en2de-decoders-452feb82ac0892.003",
+          1971322880,
+          "7bdd0c7f66e9747ef0d5c333d99fc503d3ff9ecc17cf5b80b91edaac9af30de2",
+          923266660
+        ],
+        [
+          "wmt14en2de-decoders-452feb82ac0892.004",
+          1971322880,
+          "3a8db386416f141d213d8992914fba22c36366da5a9ed9e375b17cf97373a92c",
+          923326722
+        ],
+        [
+          "wmt14en2de-decoders-452feb82ac0892.005",
+          1971322880,
+          "06cbad37c70c79c65accaa8b6379cc1d677440cb7da7cdbdc9f37a027f518d6a",
+          923330854
+        ],
+        [
+          "wmt14en2de-decoders-452feb82ac0892.006",
+          1971322880,
+          "54af933b74a4353930cc49db0d1cb6551b560c06ad407a35eb054b32e25b32f2",
+          923336739
+        ],
+        [
+          "wmt14en2de-decoders-452feb82ac0892.007",
+          1607606545,
+          "bcd265a6e0efaa6b862d1bda393536e412450475f1c2f0674c0bee97e6681c2e",
+          923344419
+        ]
+      ]
+    },
+    {
+      "path": "decoders/phrase-subwords/phrase-table.minphr",
+      "size": 2867418761,
+      "sha256": "105dbdc8d8a35a30e461c3fc6ffbeb936897749d1e4c441543b3bfbd1a25750d",
+      "parts": [
+        [
+          "wmt14en2de-decoders-61d7d75ce6e667.000",
+          1971322880,
+          "6ffc3c7b8ef64a86a1e444d32f3f03aa89ebfef234efd87eb2f9dcf5e6560183",
+          923357919
+        ],
+        [
+          "wmt14en2de-decoders-61d7d75ce6e667.001",
+          896095881,
+          "931cf5a2f55a0ae5dbf1bb1ce170909f3536ad1a87093c9f4e3b5bf195e8edc1",
+          923372158
+        ]
+      ]
+    },
+    {
+      "path": "decoders/factored/phrase.binphr.tgtdata.wa",
+      "size": 13591045153,
+      "sha256": "1752fa112435a064436b6e66a74bf633c65bb6e5f8a2aa00d0e7a3bc00ba24b5",
+      "parts": [
+        [
+          "wmt14en2de-decoders-a1543bc5e0b1bb.000",
+          1971322880,
+          "81abb8c32f4317c962ec784ea084419792d04d4a5a0bd1e488b3e951a390917c",
+          923250675
+        ],
+        [
+          "wmt14en2de-decoders-a1543bc5e0b1bb.001",
+          1971322880,
+          "7057846866e144aeef49bb8a63d8bd121786d28443cb51d0320324b67fa7416b",
+          923324820
+        ],
+        [
+          "wmt14en2de-decoders-a1543bc5e0b1bb.002",
+          1971322880,
+          "f07fab93894fadf1ce915d6b56bed2aca764b40d294079959f2495f1c7a23681",
+          923329843
+        ],
+        [
+          "wmt14en2de-decoders-a1543bc5e0b1bb.003",
+          1971322880,
+          "2e6586d778fc777311f3bc9fdf6e1a3f244404731940cd84600e1c00e7dd5091",
+          923334786
+        ],
+        [
+          "wmt14en2de-decoders-a1543bc5e0b1bb.004",
+          1971322880,
+          "7ed9ead75f54aa89287e823defa6e0a36cf049a5287026078c26de2ff331fba3",
+          923340445
+        ],
+        [
+          "wmt14en2de-decoders-a1543bc5e0b1bb.005",
+          1971322880,
+          "e2ccc0b18c04e3315188bb28957cc2ef96cad67edb83582c6f75c17ae1e9f49e",
+          923423370
+        ],
+        [
+          "wmt14en2de-decoders-a1543bc5e0b1bb.006",
+          1763107873,
+          "e8e4a0b9e8bd1a507707a24e158012f677ffd2be4677e8e31d019c56fb3c96e7",
+          923427205
+        ]
+      ]
+    },
+    {
+      "path": "decoders/factored/parallel-German.klm",
+      "size": 10869626342,
+      "sha256": "d48bd888ecadf605013778952ac25dafee63d4ba0cf77d82c9742e61b86e7f2d",
+      "parts": [
+        [
+          "wmt14en2de-decoders-ba06915b1c85ef.000",
+          1971322880,
+          "1c11fbed1f0ab5e0a77b1b70cd58c8f34422c43db137961acd8831ae858b2d47",
+          923283306
+        ],
+        [
+          "wmt14en2de-decoders-ba06915b1c85ef.001",
+          1971322880,
+          "b35ed5e480de65386803e2833a83beb5b31941d3a946fc9596c29c94581a4901",
+          923289470
+        ],
+        [
+          "wmt14en2de-decoders-ba06915b1c85ef.002",
+          1971322880,
+          "17621cf23eeee1ae14c3aca753f2ab2d2b511bc093fa8905164b2e297eaed446",
+          923295966
+        ],
+        [
+          "wmt14en2de-decoders-ba06915b1c85ef.003",
+          1971322880,
+          "b0a00c328e903d228685368d473c6e3569db992fbd272805d8f6634221023b59",
+          923301310
+        ],
+        [
+          "wmt14en2de-decoders-ba06915b1c85ef.004",
+          1971322880,
+          "404f634d82271f44c3a8d28ea885b298a9e32541bc1defcf64984400aa14eac1",
+          923307146
+        ],
+        [
+          "wmt14en2de-decoders-ba06915b1c85ef.005",
+          1013011942,
+          "beb959dfb3557a5fd9fe66e9c8b5fd6c8ecd65d96b07c7488ef23d987c701f02",
+          923313333
+        ]
+      ]
+    },
+    {
+      "path": "decoders/hiero/rules/Source.dat",
+      "size": 6240604244,
+      "sha256": "fa34baf7c03117940a6015cf9f06589682577c9db26210119ba2c868553f9ccc",
+      "parts": [
+        [
+          "wmt14en2de-decoders-d68cfd221f54ec.000",
+          1971322880,
+          "454afc53442ef75d522dfbbb0bbc55e1303cad6800028df174e936aedd77dbce",
+          923354659
+        ],
+        [
+          "wmt14en2de-decoders-d68cfd221f54ec.001",
+          1971322880,
+          "806684e2f8e1c1bd70ae9c604824bae6aa9d7f167cf6b5316840dbb16369315e",
+          923358954
+        ],
+        [
+          "wmt14en2de-decoders-d68cfd221f54ec.002",
+          1971322880,
+          "a5b41033ce03532c0bd446b087949ffeb2c2321769f53016de1b8b0113428665",
+          923412413
+        ],
+        [
+          "wmt14en2de-decoders-d68cfd221f54ec.003",
+          326635604,
+          "57659b826568e913ac92c2cd694ed176919a4107c39ad9821be84b8f95456c3a",
+          923416031
+        ]
+      ]
+    },
+    {
+      "tar": [
+        "wmt14en2de-decoders-pack-00.tar",
+        1968609280,
+        "a863f553a838b3a55dc45c470c9d92fd301f83732edfd0397e35fc6c73f3d133",
+        923431553
+      ],
+      "files": {
+        "decoders/evidence/channel/joint": [
+          82694436,
+          "226bcea8b3d658fc108b1d74fbc96c450e3d39dc9f8ce7c1cc3b9ccc3dc93f44"
+        ],
+        "decoders/evidence/inversions/offset": [
+          512,
+          "97ac028ac7f423e6333d879113e1efe2622b8b323903fb59b6abcb5f792430b9"
+        ],
+        "decoders/evidence/matching/position": [
+          168,
+          "1d904c05779535e081cf884815f07c7688acea3c68071ab84d91f472d6e98c13"
+        ],
+        "decoders/factored/main.sparse": [
+          1779,
+          "b426f5c3af8f47770615aff8fc87299121fbe0982e07be7c1b6946d790302da0"
+        ],
+        "decoders/factored/phrase.binphr.srctree.wa": [
+          1866636824,
+          "f9841922d8e67868fb63f0659519175a9917dbaae1ada6ba8cc2b2387db4fee9"
+        ],
+        "decoders/hiero/glue-grammar": [
+          192,
+          "c14245f0ddc67441d4d808694f23b65c2ee4f60fbcf68c22a7072a68c1444cba"
+        ],
+        "decoders/hiero/rules/Misc.dat": [
+          86,
+          "14a62cbafb6168c7d0b3c9437bdf40f98c6e9fdda2558b83c7cacfe7dedfda2f"
+        ],
+        "decoders/phrase-reverse-operations/common.pt": [
+          18747133,
+          "c7944c49224f34fc7f9afb3f235a89e28dfcb8c322d76525dca7ae8f6d43be9b"
+        ],
+        "decoders/phrase-subwords/joint.codes": [
+          517276,
+          "47ab8e81ddaff5c4e7d884e05132b0172516e96cf92c5a6db33e20af4aab820d"
+        ]
+      }
+    },
+    {
+      "tar": [
+        "wmt14en2de-decoders-pack-01.tar",
+        1971097600,
+        "66f2c5466fb12730200a7afcad3abce36ecdaf3a24237837ab2584ea34ff2444",
+        923432419
+      ],
+      "files": {
+        "decoders/distributional/german.class.klm": [
+          324974619,
+          "25180d18dd1b105c8df6ea2ef7426bb4bf827fbd60c882aaccab98482e0635ee"
+        ],
+        "decoders/evidence/blocks/ranked": [
+          1640940352,
+          "76f31d8020569461873206dda44ea5de8b1281060963b091092e8d6b8c1a63aa"
+        ],
+        "decoders/factored/phrase.binphr.idx": [
+          5178828,
+          "b1d70fa838fa51a260dc02b4df39347d9e5e567a8fed77693809097648025c20"
+        ]
+      }
+    },
+    {
+      "tar": [
+        "wmt14en2de-decoders-pack-02.tar",
+        1964984320,
+        "edf76436e6e34815e3d666df1cfa43b50f0f462457f0937231152a6065214518",
+        923438612
+      ],
+      "files": {
+        "decoders/classes/german.class.klm": [
+          320283501,
+          "bd52ceeb171ceebc59f842d2ace9cbbadfa0f14207110b57bf20f091954d9b74"
+        ],
+        "decoders/factored/phrase.binphr.tgtvoc": [
+          67351248,
+          "a2095d7771adb59b0db96fe0c5ebbbafc23e93ff4a97ea51a8fdab881eb9c1fd"
+        ],
+        "decoders/reverse-operations/operations.klm": [
+          1577337351,
+          "a669ff308da0bf2ee3b6d1d1c316a3cdf5a382c81575bf8296d952ae71bbd093"
+        ]
+      }
+    },
+    {
+      "tar": [
+        "wmt14en2de-decoders-pack-03.tar",
+        1968486400,
+        "4a71c2585f50ebc6c3faa17d46b1e2f4f7f76bd37328f37d4167203b5831ced7",
+        923455010
+      ],
+      "files": {
+        "decoders/evidence/lexical/de": [
+          23689320,
+          "27e5e90a3375d658793fb017d89a87c3653031742688e287142d9ece8ffe36b8"
+        ],
+        "decoders/hiero/rules/Vocab.dat": [
+          48930802,
+          "1bd74615e15653b1c733fd69093ef210d0db7e03814362611bc2ffe33649519d"
+        ],
+        "decoders/osm/operations.klm": [
+          1575574149,
+          "cf763b66a42b344b6f935e8cdac8819f6adf94e36d882062a25a71b958f1cdbe"
+        ],
+        "decoders/reverse-word-classes/german.class.klm": [
+          320283501,
+          "db0a8bcd54ea380e89563082c3f711eaa092614d529b6e5b9698c9284dfb0619"
+        ]
+      }
+    },
+    {
+      "tar": [
+        "wmt14en2de-decoders-pack-04.tar",
+        1970053120,
+        "4c67698c4c4e44257c651526962ce9760d01cebda507459c3c0b429f7eac391f",
+        923460809
+      ],
+      "files": {
+        "decoders/evidence/channel/weights": [
+          572720512,
+          "0a17b80e6cf6fa55c4c3b87566898031af95916c9289f25eb9092cd8e236ec9c"
+        ],
+        "decoders/evidence/lexical/en": [
+          10089588,
+          "f06ea070ab9ece1685ea00e2e98b41dc5bd7f5526208c195d4dd9474445f7d6b"
+        ],
+        "decoders/phrase-subwords/reordering.minlexr": [
+          1387234548,
+          "dd5831c26021404f05c571fb4a342a9161b7eea32fd0342489738a1990d8e59b"
+        ]
+      }
+    },
+    {
+      "tar": [
+        "wmt14en2de-decoders-pack-05.tar",
+        1966407680,
+        "b2ed84e32a26ce572c16111a031ebdbe455bbe277af31ee911476f0aa825c6e6",
+        923467063
+      ],
+      "files": {
+        "decoders/factored/class-mixture.klm": [
+          611443009,
+          "2932a0e157b84641f0647e1a766479278c8cf4bcb5f624006ed3790f19764b48"
+        ],
+        "decoders/factored/reordering.minlexr": [
+          1308847837,
+          "beb8ae133ff33124d3c757c44282bdfea6c25dfaf3dd49bd915f17fd7cdc6116"
+        ],
+        "decoders/within-class/morphology.tsv": [
+          46105618,
+          "1e9204caaa27493055b461c832fc119ff216909cb9bf70fe73dfa544b35c1c7c"
+        ]
+      }
+    },
+    {
+      "tar": [
+        "wmt14en2de-decoders-pack-06.tar",
+        1969367040,
+        "a8e3dbea2a79da06f27d6e2ddb4c135c321aa23aa7df45bece34cf0343437f04",
+        923479708
+      ],
+      "files": {
+        "decoders/evidence/blocks/index": [
+          16777220,
+          "89cde93cfa8fdc0f2c228bdd580c31d2e9b2b0a017b34a532d3cc0ed5173b645"
+        ],
+        "decoders/evidence/branches/left.bin": [
+          750980384,
+          "ca4ee361be63de8c2b1c956f63225f85d5d2dec0c18ef5e2b908bfcd32e42a34"
+        ],
+        "decoders/evidence/forward/index": [
+          6726400,
+          "b53d6c3346f9c0dc26f9159d4ac8898b9243f7566a1008342b5026c65ee055c9"
+        ],
+        "decoders/phrase-hier-mslr/orientation.minlexr": [
+          1150045803,
+          "9475acb1283eab8159b38605684c23ba49cd4bfeac04345102b572421afb29b6"
+        ],
+        "decoders/within-class/distributional.tsv": [
+          44823526,
+          "2bdfe6ad900dedca186b5e72528d33819531b991614d8df170afe0309e2222ce"
+        ]
+      }
+    },
+    {
+      "tar": [
+        "wmt14en2de-decoders-pack-07.tar",
+        1969152000,
+        "0d152e472dc7e54e5882deae916452c6a71230ce02407c175a61b37faf241611",
+        923485507
+      ],
+      "files": {
+        "decoders/class-operations/en.tsv": [
+          13530493,
+          "7591665539aa7e9b6d6ffa4b8f992ae438153a2b693d37f5e8bfbee47530d32c"
+        ],
+        "decoders/classes/german.class.klm.classes.tsv": [
+          40897903,
+          "550ecf4f927eb560f485fed6405ec40af6e21d374667940a88c3fecd4389fd78"
+        ],
+        "decoders/evidence/small.klm": [
+          873869696,
+          "1c79c6d25c2c20569fe3dc46e43a72696cb82db7d295356e4fa23404b01bc60d"
+        ],
+        "decoders/phrase-reverse/reordering.minlexr": [
+          1040845120,
+          "8631a5c616e5ed9246956b490c41588f856e7c3d660ab42c844cc8e81d35a821"
+        ]
+      }
+    },
+    {
+      "tar": [
+        "wmt14en2de-decoders-pack-08.tar",
+        1967953920,
+        "3362c56c2d0c9c60e7911c8958aba858209f5f02bcf25f70374743cc369d1563",
+        923491084
+      ],
+      "files": {
+        "decoders/class-operations/de.tsv": [
+          33383666,
+          "5dc8204cbf4802b46ef670284134fdc43fa9aafe4705a740073442baaea56ef2"
+        ],
+        "decoders/distributional/german.class.klm.classes.tsv": [
+          40849777,
+          "9efdd50edcbe312165aee3044c8193ead766faaea48a2df110c5c446e426a139"
+        ],
+        "decoders/evidence/lexical/joint": [
+          82694436,
+          "001cc39b8eafa3148f51609cf5880dfa593dd2ebe0f026c24a37482a125630bf"
+        ],
+        "decoders/factored/class-operations.bin": [
+          962005709,
+          "9f4a22d46b4c5b4dd2afc3506e702fb17eb9b08987531408add6716799b264c1"
+        ],
+        "decoders/factored/grammatical-operations.bin": [
+          849010596,
+          "11cf3dc393f35fc08e8ef5f59206d2c5b542f73822eb63ebc5f2b161cbf26c8a"
+        ]
+      }
+    },
+    {
+      "tar": [
+        "wmt14en2de-decoders-pack-09.tar",
+        1751715840,
+        "4321d91c9da9b75cebddbf5b69da1bdcdd34ed934b882818014d7d812bcede95",
+        923497622
+      ],
+      "files": {
+        "decoders/class-operations/class-operations.klm": [
+          839564296,
+          "2217936c4c817669163aa3e2f836ca98b2dfbe991e64acf3f8d0ee8908784677"
+        ],
+        "decoders/evidence/branches/right.bin": [
+          750980384,
+          "908428f7ce754512f80d90d736740512fb074928454acc582c6cfda1aef73087"
+        ],
+        "decoders/evidence/channel/index": [
+          15792888,
+          "1aefb4da86ad8ddb3927bab83e0a464bd0e00d00a8cfaa3fbe13762a49ecd431"
+        ],
+        "decoders/evidence/matching/de": [
+          15792880,
+          "e33480abc12b98a02e1417f63d29fe9974449e044357b49dd70e9691643e0aa2"
+        ],
+        "decoders/evidence/matching/en": [
+          6726392,
+          "8e9d81a59c680dcbcf8e2d12972496af49303ca4976195ba327002c8d661d9b9"
+        ],
+        "decoders/factored/en.vcb.classes": [
+          9616247,
+          "376f8e3ff90e4c0db1fb1404209e4096e8f7a18d1f50667b2103af7781d64d6e"
+        ],
+        "decoders/factored/inflection.klm": [
+          30081058,
+          "523eb61c0adff41a8a43894dc19557cdc9c0abce02495832ea605bfce6cc429d"
+        ],
+        "decoders/factored/part-of-speech.klm": [
+          27014380,
+          "6f1dcb7eba030f47b988b5f3dc86459c4658af7ab539faa96709412f48259591"
+        ],
+        "decoders/factored/phrase.binphr.srcvoc": [
+          12231683,
+          "9e8dade1e68402beead3803bd00d7573fcf6e0d60413be5060ba5403d9853370"
+        ],
+        "decoders/factored/truecase.de": [
+          31447487,
+          "4e89733e959d832d6e74a84b32078b00ae396c2f4fdfd5ca6f5665878e9290a4"
+        ],
+        "decoders/factored/truecase.en": [
+          12454563,
+          "92f189ec36296c6391f2008987b50db5dfe8fda8b34448a6860d4bae6e81776a"
+        ]
+      }
+    },
+    {
+      "tar": [
+        "wmt14en2de-decoders-pack-10.tar",
+        1801902080,
+        "e8e58bd8ba0bf2b0f68f922f2410d3ac3f57993954f2fb371303233188f0e316",
+        923500464
+      ],
+      "files": {
+        "decoders/evidence/forward/weights": [
+          679603344,
+          "bb94271a8c4b29706eb5f0eb4ef39ed946031d12eaa9f156fb17b86436da4711"
+        ],
+        "decoders/parallel/backward.klm": [
+          561143389,
+          "506b3e750709e9a755fc9afde3de272041b938290ab1f7c47d503b16da2173c9"
+        ],
+        "decoders/parallel/words.klm": [
+          561143389,
+          "8c7a2669072e227107b965faa67e0775c2777ec1a176bfe15cb8675023e2f304"
+        ]
+      }
+    },
+    {
+      "tar": [
+        "wmt14en2de-decoders-pack-11.tar",
+        1608437760,
+        "96217605b6c3b6de77960633263db20090fe2b04fc4017f486781503daa1bc42",
+        923502497
+      ],
+      "files": {
+        "decoders/evidence/forward.klm": [
+          560223183,
+          "1986b5196c30b93a56bb1d7181826d372cf51b35c26700747f310d9620dd1e0c"
+        ],
+        "decoders/evidence/reverse.klm": [
+          560223183,
+          "ca88522f3a8c3bc0fe8b49c8286dba21f87ba263cad148c7c7858652a15b72cb"
+        ],
+        "decoders/parallel/pieces.klm": [
+          487985682,
+          "00eab820b3189ab2d770edb8168d2cde5a2e46956386ae61c0093d477a5a7a2b"
+        ]
+      }
+    },
+    {
+      "tar": [
+        "wmt14en2de-decoders-pack-12.tar",
+        402657280,
+        "dd40ba498b91ca64dcfc76e5e4038b9d3546c4c710b8eb8783284c581d1154ab",
+        923505646
+      ],
+      "files": {
+        "decoders/evidence/inversions/weights": [
+          402653184,
+          "e5c7428e61caf7fc1347afc979457d5e6a8e4d694eae9251e3423c91d6d5cbf9"
+        ]
+      }
+    }
+  ]
+}

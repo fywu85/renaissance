@@ -98,9 +98,7 @@ def export(model):
     return {"intercept": float(model._baseline_prediction.item()), "trees": trees}
 
 
-def predict_rate(forest, features):
-    if forest is None:
-        return np.zeros(len(features))
+def raw_score(forest, features):
     result = np.empty(len(features))
     trees = [(d, *map(np.asarray, arrays)) for d, *arrays in forest["trees"]]
     for start in range(0, len(features), 32768):
@@ -113,8 +111,14 @@ def predict_rate(forest, features):
                 go_left = x[rows, field[node]] <= cut[node]
                 node = np.where(go_left, left[node], right[node])
             score += value[node]
-        result[start:start + len(x)] = np.exp(np.minimum(0., score))
+        result[start:start + len(x)] = score
     return result
+
+
+def predict_rate(forest, features):
+    if forest is None:
+        return np.zeros(len(features))
+    return np.exp(np.minimum(0., raw_score(forest, features)))
 
 
 def fit(batch, workers=1, leaf=120):

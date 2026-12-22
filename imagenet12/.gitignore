@@ -11,3 +11,5 @@ __pycache__/
 data/
 weights/
 output/
+!training/sampling.npz
+work/

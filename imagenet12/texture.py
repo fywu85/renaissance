@@ -80,7 +80,9 @@ class Wavelets:
         tables = self.tables(np.stack([luminance(b) for b in blobs]))
         parts = []
         for v in tables:
-            joined = torch.cat((v[:, :-1, :-1], v[:, :-1, 1:], v[:, 1:, :-1], v[:, 1:, 1:]), dim=-1)
+            joined = torch.cat(
+                (v[:, :-1, :-1], v[:, :-1, 1:], v[:, 1:, :-1], v[:, 1:, 1:]), dim=-1
+            )
             windows = joined.reshape(len(blobs), SITES, -1)
             parts.append((windows / windows.sum(dim=-1, keepdim=True).clamp_min(1e-20)).sqrt())
         return torch.cat(parts, dim=-1) * (2**-0.5)
@@ -157,12 +159,17 @@ def patch_grid(im, bounds, embedding):
 
     mask = axis_mask(b[:, 0], b[:, 2])[:, :, None] & axis_mask(b[:, 1], b[:, 3])[:, None, :]
     padded = F.pad(rgb, (2, 2, 2, 2), mode="replicate")
-    activations = F.relu(F.conv2d(padded, embedding.reshape(-1, 3, 5, 5), stride=3)) * np.sqrt(2.0)
-    valid = mask[:, None].to(activations.dtype)
-    count = F.avg_pool2d(valid, 2)
-    grid = F.avg_pool2d(activations * valid, 2) / count.clamp_min(0.25)
-    mask = count[:, 0] > 0
-    cols = F.unfold(F.pad(grid, (1, 1, 1, 1), mode="replicate"), 3)
+    if embedding is None:
+        cols = F.unfold(padded, 5, stride=3)
+    else:
+        activations = F.relu(F.conv2d(padded, embedding.reshape(-1, 3, 5, 5), stride=3)) * np.sqrt(
+            2.0
+        )
+        valid = mask[:, None].to(activations.dtype)
+        count = F.avg_pool2d(valid, 2)
+        grid = F.avg_pool2d(activations * valid, 2) / count.clamp_min(0.25)
+        mask = count[:, 0] > 0
+        cols = F.unfold(F.pad(grid, (1, 1, 1, 1), mode="replicate"), 3)
     n, dim, _ = cols.shape
     side = mask.shape[-1]
     block = side // 4

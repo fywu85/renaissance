@@ -1,0 +1,3666 @@
+{
+  "tag": "checkpoints-v1",
+  "entries": [
+    {
+      "tar": [
+        "imagenet12-pack-00.tar",
+        1971322880,
+        "de4ee8842ee8f42e3260d5d8ec2c5d2798396d073737179fd9bbbf898ec1f6e6",
+        923232068
+      ],
+      "files": {
+        "artifacts/classical-studies/conditional-full-score-margin-transfer/margin-weights.npz": [
+          1318,
+          "d8d93f4b6220d8d3d55cf7bd34545c5fb21a10d087b8cb28ce4db523bc69348b"
+        ],
+        "artifacts/classical-studies/conditional-full-score-margin-transfer/templates/reference-profiles.npz": [
+          15010468,
+          "9c935d5dfd13eecd3152a6f31f7f8e66756e4484c9df82e185b08315e6fc9509"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/gaussians/dictionary.npz": [
+          2725276,
+          "17bb04b43e49e5a874119c5423e1caa93ee286324bc8a9b47e04a25f919ea95e"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/pairs/word-centers.npz": [
+          66842,
+          "c677003172f143bd917039ac5fd5c8f42f8b9c1d25a94369d51bf30970cf9cdc"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/spatial/joint.npz": [
+          57348508,
+          "b40dc905bfc3a009616fe5a3f593690ec745ade4ed0e711aeafa75830e78ab3b"
+        ],
+        "artifacts/classical-studies/official-direct-photo-vote/gallery.npz": [
+          1094827458,
+          "1cc2d648d6515d995a149ecd6766a92d0c6fcf5e46bec566a7c8262a5b819409"
+        ],
+        "artifacts/classical-studies/official-direct-photo-vote/projection.npz": [
+          276825598,
+          "bd00e5defac0fde49400c545aa04b839596966b071ba3e63662f6518a2d7e8c1"
+        ],
+        "results/classical-studies/nested-grams/dictionary.npz": [
+          117434,
+          "1c42b274433411645913b2e3c3699c1d621f43fa39e57c9762c095422e2704a1"
+        ],
+        "results/classical-studies/pooled-orientations/working/partial.npz": [
+          524311040,
+          "ec34fb615c51165af933be6d1801321ef9904a72402ae59298cf71d622a03143"
+        ],
+        "results/classical-studies/prototype-fusion/model.json": [
+          78183,
+          "43ac7fd58909c044176bdb32ccbdbdb51b6196ff05c775554f6bf3a07a877c23"
+        ]
+      }
+    },
+    {
+      "tar": [
+        "imagenet12-pack-01.tar",
+        1971322880,
+        "cd5e47e913637779be80a99380d9a3e2bb058dabd71a084879b6a0ab2d8e5643",
+        923232144
+      ],
+      "files": {
+        "artifacts/classical-studies/conditional-full-score-margin-transfer/binding/bias.npy": [
+          4128,
+          "e96b8c91c4d70f5fa4ec08f3d49db1ba55353fa63a1e3ce3490ca452cf489f63"
+        ],
+        "artifacts/classical-studies/conditional-full-score-margin-transfer/gaussians/bias.npy": [
+          4128,
+          "fb7fc53be1920debc53e3420954846711a7a4d444198e1e1b911202eee5e04a6"
+        ],
+        "artifacts/classical-studies/conditional-full-score-margin-transfer/gaussians/weights.npy": [
+          1081344128,
+          "730c96d6b41106f59a42cd10ecd78fc233c7ad11a8c86d47fcbfc2ab4a7b7147"
+        ],
+        "artifacts/classical-studies/conditional-full-score-margin-transfer/templates/coefficients.npz": [
+          1112,
+          "239f741a07deabe86ec19d074c628fcfa95764dd8c1bbfc9b3d92adf58ccfacc"
+        ],
+        "artifacts/classical-studies/full-train-thumbnail-spectrum/gaussians.npz": [
+          9006328,
+          "70da79a2fc7cb6d5e54e2c329d047465e657a58f807d8521d4e48ff650b62ba6"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/opponent-basis.npz": [
+          77071572,
+          "5164247abd362cc4568eaf5fd9bae958367e26434d472a2a29cbca97e93438e9"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binding/bias.npy": [
+          4128,
+          "749375d940e095b661155f6f6ec1590370cccd1987dd32e1e2272674d4aec935"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binding/conditional-color.npz": [
+          1049050,
+          "2614c3d1e43dc809cf5f733e4da9304861ecc9fb035320e45587e6efdea6845f"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/colour/weights.npy": [
+          401408128,
+          "222b304c8ce3ab25d1e6e275b99e5fc6874e05734817ce3763d786bf563fa310"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/sketch/normalization.npz": [
+          688,
+          "32b7376c93a62607f86e96df2e1b442ff63612d5bfbdb053032f485c5dd40aee"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/wavelet/tree.npz": [
+          9010,
+          "349665fb2323650d26a0facc64772583d98745c09cb4421ca8dfd87eb3ebd9a3"
+        ],
+        "artifacts/classical-studies/official-full-covariance-two-scale/deployment/opponent.npy": [
+          401408128,
+          "be6f63a6ed2fb84ed24854f7537a553125282c81c46995b96077b2730ee428b9"
+        ]
+      }
+    },
+    {
+      "tar": [
+        "imagenet12-pack-02.tar",
+        1971322880,
+        "9d576c546ce15f0c88bb0293b4f31ff2d6ccfdea320e5ae8b5d69c22085e41cd",
+        923237727
+      ],
+      "files": {
+        "artifacts/classical-studies/conditional-full-score-margin-transfer/binding/weights.npy": [
+          262144128,
+          "167179c5162468a13490b54bff2e6add86a8c7ab6b0cbeb7c8248934ce2910e5"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binding/weights.npy": [
+          262144128,
+          "a0ae7340e876d3ed834c3a4a313ec52f99162a6efd51456239cf267bca72a64d"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/gaussians/weights.npy": [
+          1081344128,
+          "789aa96c76969b8d2f16616f6541f9a3cbff39d70bfdac71b23f4275748eb250"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/wavelet/tree-head.npz": [
+          103016506,
+          "e9d32d3d808a4228fdf74d661e05e69af27b17fb1b6e0e47ade7a97d53e22fd6"
+        ],
+        "results/classical-studies/full-directions/working/spectral.npz": [
+          262668800,
+          "b177d257dab6bf712b50bd586be6534220ed60b32f15deee5b6136fce91abadd"
+        ]
+      }
+    },
+    {
+      "tar": [
+        "imagenet12-pack-03.tar",
+        1971312640,
+        "1b940f95882f48e05b0ee6575d6febdebae96f10be872942014752a5fb947ecc",
+        923238520
+      ],
+      "files": {
+        "artifacts/classical-studies/disagreement-arbiter/coefficients.npz": [
+          864,
+          "a4ef6d7ea794c63550c545d53d9b4e268ddd5b7c7cb16df5c60838f4af89d162"
+        ],
+        "artifacts/classical-studies/official-affine-photo-pursuit/heads.npz": [
+          346,
+          "15b67918b2b94d505867843a76ff2553136bf9a3d71975ac3e2197a740085a90"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/000000.npy": [
+          8421504,
+          "b898ba1d2e24c4e6d12ecbd86802d5585b171f3ed0d4cb6443648a4fef93f868"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/008192.npy": [
+          8421504,
+          "aaecb0dd88318941152b1d64ae4eb723a95fd22677f44f4df0375fbdb5f18852"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/016384.npy": [
+          8421504,
+          "c7b552e96546ced8e68f95892ddbfe65946ead0aaca68f6c80523881e2cf277f"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/024576.npy": [
+          8421504,
+          "6ca73f5b92e8dfaad084a8588d2c10546eee04efb4215c583cf394d2a6c784cf"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/032768.npy": [
+          8421504,
+          "d3710accceb52663b64fc7b4f52bca26f7af8452f6bfd529834f0178f37c54d6"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/040960.npy": [
+          8421504,
+          "3d447abd3a649de6a334497e0384f5a1674e498ac65374731487d83483ec0686"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/049152.npy": [
+          8421504,
+          "1527c286b076a679890f27254e0428afcc81047fe47dfa765358f1091e7d4ef6"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/057344.npy": [
+          8421504,
+          "992af2e9cc30673cd4363ff38285db521c91f9e570ad74a06c0b6b5ed38917ca"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/065536.npy": [
+          8421504,
+          "b47e791886b5e9c365dd9130bf65fa9d9cf82d8e36bf4353124d4c217a6aaf29"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/073728.npy": [
+          8421504,
+          "ed8ff65dc60e17dc0ebf323d68d6ac8312b47685fdee3e7c3497e84178844cbe"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/081920.npy": [
+          8421504,
+          "9fbf94abc35f98d024bdee03fce0bb36a311c802eb1cf8b7f15de4d3d82891e4"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/090112.npy": [
+          8421504,
+          "239b585d2bd864d77dfe5e2632f57f54558c4ae1efa4d8660c9ee07c83a0c306"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/098304.npy": [
+          8421504,
+          "3d7e1b9dfb25aec3ecacd2eedb9f5fd27ff94ff29b27e60d0d7e8e8f482f9c45"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/106496.npy": [
+          8421504,
+          "dfb6a40066498bf7f6d5c8e84cc6bd848ea31b65b7b0f4822d67ee1fbeb06255"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/114688.npy": [
+          8421504,
+          "4351f95324f236532d5ea5cd7eb4ba2fdfb058688402dffe3c777a1e736b6b8b"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/122880.npy": [
+          8421504,
+          "4564d3c901e002776f7306da144f8c7a6dfdd21d568e44e2b25103ee02ac59ff"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/131072.npy": [
+          8421504,
+          "dc5ed12caa65670df0244cf2614aab7eeca683658a548a13fca41b569fa39e27"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/139264.npy": [
+          8421504,
+          "75ea9cc3626e66f20c7f70484f3aaad3d824b63964892270f5aff1202b4187c8"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/147456.npy": [
+          8421504,
+          "21691c9b32bca342acaaa58f4b0f652361ee6327d770f5ee1cb1a34c7ac96837"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/155648.npy": [
+          8421504,
+          "84bf70d182a4c2bb6eaf86a7418ca20542ef3ada31d7edf43e2fc620114ad985"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/163840.npy": [
+          8421504,
+          "fac1e164ad7f94c81a5457615a1032399380a398c5775367181e7801fb751579"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/172032.npy": [
+          8421504,
+          "f46c3ac30c3f3021eec0d20bfbd1f240cf027f3d7783467b9d20c7df09069d50"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/180224.npy": [
+          8421504,
+          "91c18618407b7eceb8b763c665a72154ca9fafaec1c3e48364c65da8dfea1ecc"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/188416.npy": [
+          8421504,
+          "f350228981249455498633468b989e134ee81401768877f76eda342e0b91c53e"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/196608.npy": [
+          8421504,
+          "4413bfa9227a1f7fd6bf08e103a5f22a3972a38a135ab50df794324949ee8719"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/204800.npy": [
+          8421504,
+          "5ec3b4d847d108487eb04190a79ff5ab10aeebf51ce18b9b242e390ee8848090"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/212992.npy": [
+          8421504,
+          "9419be4b81f388378568a3b8928c81a3a39448d9a4ed5ff1cb291af02ac64c7b"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/221184.npy": [
+          8421504,
+          "4d5d7a7d7523f31af117e739c42045a2b317625d4dc041fb043dda06af62a5a4"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/229376.npy": [
+          8421504,
+          "3cfdbeac5d959c9022a9580ddf193c1bfeaabb718b7f36fe5ef95797d2642102"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/237568.npy": [
+          8421504,
+          "5d24facbb014297594dcb0444529b8e69af26fb0aae56bfec7fea209cb8dd0cd"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/245760.npy": [
+          8421504,
+          "57523f42b5d5b05ba14d993da65ce71bdceb271d16fb9e198d93e0899473d830"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/253952.npy": [
+          8421504,
+          "03c167a0abfa3ad409086c6795d690373640d64b42c28b4406f1920278ab1a69"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/262144.npy": [
+          8421504,
+          "91876b486068d1bbbe5abb9ff27ed6e9dcb3938a91a9b27a6393b35cd1c4701e"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/270336.npy": [
+          8421504,
+          "84056f56a9ed48160dc39c0a6544a0865ffa98a7a7093150c47a2990e3b95eec"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/278528.npy": [
+          8421504,
+          "6205015b8ee6b0683c1c579614dcab269b8e3badd95ef56550fd5c0f490819d5"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/286720.npy": [
+          8421504,
+          "963fa21ea472602b71a6f1bd2fa45b9fb9c751d16350870bba35bdcdf9db4a2d"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/294912.npy": [
+          8421504,
+          "321b79b0784393ac6d0350c093e7f8630ec8156056bf8031990ab17b3ba8ec20"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/303104.npy": [
+          8421504,
+          "f7a9fe405fa2c2193340a4d668446de9010cdaacc8799ab788f7f4010afa72db"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/311296.npy": [
+          8421504,
+          "7918d6689ed0ddd457c62ee2a998148f545bbf945205abdbd0599a95bbbff3eb"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/319488.npy": [
+          8421504,
+          "ce8ae179798e63523f05cb2974e7266422344d305436517568b9c040bede1bd7"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/327680.npy": [
+          8421504,
+          "7f2cb2e060109ad7ca25e1e205c61e1caa35dbd9b18461da06390aec79b68b2d"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/335872.npy": [
+          8421504,
+          "08805f56335e44ef44ee110c96681dc5398c6e08d5761f0ba37b77af22321b21"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/344064.npy": [
+          8421504,
+          "86370d5aff23bf38067b6bd1d9419464ef7a15d84490a90fe515697b16c7432d"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/352256.npy": [
+          8421504,
+          "ad1284484b0475a547904f80d0decc5f70cad398412ce981a4c4185ebfd0c42b"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/360448.npy": [
+          8421504,
+          "45bb9cf461a406dd705709915b41bfc71649831734f3aece03096429fda8fb2c"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/368640.npy": [
+          8421504,
+          "a2e9fba61a534048f9affeb1fb7442c426f1c0b397229c26c21747fe0e8e2511"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/376832.npy": [
+          8421504,
+          "c3cf634cb7a423a2a6b2dd5b32ec46dfccabe6f06035effd35f1a4f202268373"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/385024.npy": [
+          8421504,
+          "712620444b876cb1d40c83086d4458bc2a95cce9873162940fcdd626733aa785"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/393216.npy": [
+          8421504,
+          "dfbf3a21b004819bc3bf755289d79e9953aac306bfbfddc370077ba8f7a14548"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/401408.npy": [
+          8421504,
+          "6a2c0174ff12a1fb07446a21d4885ea17e2c872ceb7c63f10517a4e15e3a2171"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/409600.npy": [
+          8421504,
+          "fe1f82fcf741ddc1a4030dea997609bc7b8c8948990780de284fcf4c3706ef5d"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/417792.npy": [
+          8421504,
+          "ac5034daecb7a8ffe979f45d56c99904aa7433057fe46d3ffc91e7d0ae95d1e0"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/425984.npy": [
+          8421504,
+          "38c8ea2b77334544f526b18562b1edfec1b73ad0f0e4e8892f916ede4e129e97"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/434176.npy": [
+          8421504,
+          "c1b6521e07febd5b12b8494390b646c638b7c97f5810227400f09903bcb86d48"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/442368.npy": [
+          8421504,
+          "c966fbd75a23b9396e69d768e6d924b1707b94f83ba4216f307c727e4f4076bb"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/450560.npy": [
+          8421504,
+          "e541939480821f65c0b5cbc266887c6b079b80c9fc32b88d29cf40c8244cd0b4"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/458752.npy": [
+          8421504,
+          "93837517094002157a8a48f7403c9179c1392cdd35b100c2c84508c503d4fbb1"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/466944.npy": [
+          8421504,
+          "ddf916f21f4a7e7e6b05d3be3d9e898aeb406b729d65173be22c781d1d7090c0"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/475136.npy": [
+          8421504,
+          "ccb42fa3665885ffd5f4c99fd0f820c48a0820f248868b5c558425dbe758e5f9"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/483328.npy": [
+          8421504,
+          "6d820e9bbbc51c763770426e325bc21b36faed835ee9ec8b0442ff2af1731ce4"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/000000.npy": [
+          6324352,
+          "3f37157c765408adee33434148882b3fe335d1f8fd951f3f9188b4d47a9a73d2"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/colour/bias.npy": [
+          4128,
+          "b6a7cd5d9802d8a24da66333e4b6b8c895ac63d2da0671d38d37757746887277"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/convrfm/deep.npz": [
+          33971844,
+          "5fe20166327432b823f075e8921941993a6a898ae620715c41685761dc5720fd"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0000000.npy": [
+          8388736,
+          "9a2d501a075c25347eb0f9004e6e64a280a613352e82ec4586de95d1242e0246"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0008192.npy": [
+          8388736,
+          "d3e4a054927a866447b361faa0d4b44a3a596a6c2ef3032e2ab0d687091c0b19"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0016384.npy": [
+          8388736,
+          "44b913ca9cf3d263d96823804e91e325de1bb56ff79a76bd7e84c0a5a1ef47e8"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0024576.npy": [
+          8388736,
+          "5ee25430ce8b4f36bb0c8018201a1939d6e666da9d573df8bd6215d696a1e607"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0032768.npy": [
+          8388736,
+          "5c7f9b642aa60ec53ea6fbb883e211453545e0973a62695c99b1e30ac4649826"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/gaussians/bias.npy": [
+          4128,
+          "88d1d952db2f23121fba639e0bfd70563c69409580924008df9f8111e2109e64"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/pairs/bias.npy": [
+          4128,
+          "99c70f3628f86436643c2e502b63677369fcd92b1007b80644337338d32284d9"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/pairs/weights.npy": [
+          131072128,
+          "03d06d6b91c096ac2018de36b346ba03ec00716af21f8f220c292cfea6c073fa"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/reference-profiles.npz": [
+          15010468,
+          "6ed633775df269c38239276bf4d71386e3b7e94045ceaa11c0f5a11d4f7bd496"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/scatter/bias.npy": [
+          4128,
+          "52294a2fdd87e54c235bd0b19854e07261a89ef12a0ca9ef2f5fc2bb3d6bf2f8"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/scatter/dictionary.npz": [
+          387036,
+          "3c6f979452eadb88d7c82d23703515e6a1ac1ed849c4a9d76aa03c83f7799bfb"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/scatter/weights.npy": [
+          135168128,
+          "b2751a3677d9bf928b83b10898e9970e0cb870868e0b2166b12a5d37962b1c16"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/sketch/deep-head.npz": [
+          20708508,
+          "c99ffc39f605185c95d4e1ef0c2f69e7fe2d9a04bec16ab7e50958978b3cca1b"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/template-coefficients.npz": [
+          1112,
+          "dde3c310446ca561e10a2ba39809003e39dbf09e2d1058040ada4e5f4e086817"
+        ],
+        "artifacts/classical-studies/official-full-covariance-two-scale/deployment/earlier_global.npy": [
+          1081344128,
+          "e8c15c7377c64882a7c08b81f547425da5a966e9d7297b0e3a8c856d62376f27"
+        ],
+        "results/classical-studies/full-directions/model.json": [
+          359,
+          "3bcfb7d5065fd60dc900f037327b36a87a553825b0c1827cc2e277111f20822f"
+        ]
+      }
+    },
+    {
+      "tar": [
+        "imagenet12-pack-04.tar",
+        1971302400,
+        "a83599484cdd61db73959c7e0325e547f767a335a907e5dccb38aaa1dd9a0c19",
+        923242618
+      ],
+      "files": {
+        "MANIFEST.json": [
+          63743,
+          "5680c068ee448f748ee56a6945ba8005ca6f0e0315091632bede51a9444c4023"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/colour/field-calibration.npz": [
+          32552,
+          "858fe8ce32faa0c89ad8dbe4d2a6312d7bac809a85faf605cd004ca2486ce686"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0040960.npy": [
+          8388736,
+          "419c136057a15642d158434bc842369e10eb77804f80f79f81d87863d2afe981"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0049152.npy": [
+          8388736,
+          "c132ea11fc1e0eaf4107a3ff1c06fc24a37c05745277da7331f3e0df58fb1371"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0057344.npy": [
+          8388736,
+          "57c5bde038bde89d196b992f3f0e88084698765eed269dae22b67c46d8c7d8e7"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0065536.npy": [
+          8388736,
+          "60d1f74e18fecfba317c23dd3006554439d8af878238b6c8b2299cb6113317bb"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0073728.npy": [
+          8388736,
+          "9e06836bee0fdb609ad1749bae9530275f11d194c1e7320ac92554ec46499d52"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0081920.npy": [
+          8388736,
+          "a427beb83abbab6caa1d171a874bf3907b39ff4196aa6c02d1360a362298ae5e"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0090112.npy": [
+          8388736,
+          "ee58c64af0435d8992632918c19597a52c747c6990e353cab1e40abce97dc9c0"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0098304.npy": [
+          8388736,
+          "33b17e12a5206846ab0f5e3451e5252c97ecc86275f1dd555985c74912881349"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0106496.npy": [
+          8388736,
+          "e97d7ea266c38b1ab21e16e756ce12f0e67084dd8912643556bda978e6d94d74"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0114688.npy": [
+          8388736,
+          "235d6af4fd24422385aea0f5f6ace1437f75b80a01ef39dce93a1b556eb3cd11"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0122880.npy": [
+          8388736,
+          "2428e6b6882c4f9add24923eacedc19c9ffcd9026b006ca287285af429ab21ba"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0131072.npy": [
+          8388736,
+          "02160e440abdfacc260b847cf3144f1dca4e1ced5829b5c75cc763f45e49a662"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0139264.npy": [
+          8388736,
+          "1d5ed6bf8878b758b47363a9c580a119ef930aef9f69b55784c02bd187941dff"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0147456.npy": [
+          8388736,
+          "b3fcd474687b3939cbe3ba63777a73edfea041f75fb99c125977a4361d8ef6a5"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0155648.npy": [
+          8388736,
+          "58ed7eb4d67d607d8df209e1267f131781f9f9ecffe7c4ad424f995b50971821"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0163840.npy": [
+          8388736,
+          "c778bebfddc5271b95cd3cba8b859527a0f3896c1ba431761acdb76d62202833"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0172032.npy": [
+          8388736,
+          "8bbec1c23f60fb507d0f1261cccee7ee968784012778d91efe8a2706de8dd9f6"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0180224.npy": [
+          8388736,
+          "2f9f36b4016767b210ae77dfb77297beeae0280272771f22466d57b9af550fb9"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0188416.npy": [
+          8388736,
+          "12b6c6da61a756fe03e1f4bd1b65b3cb373b7b0e1deed4940a8c4b12f3816214"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0196608.npy": [
+          8388736,
+          "4c94419dcab1b59dc2eda98a4989801a3aecb920ac747589120bee99c90afc9a"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0204800.npy": [
+          8388736,
+          "701fb481f1eb23ae9c9cd1654c5981fda925742b2b2d9dcfa27ada5b33f3bafd"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0212992.npy": [
+          8388736,
+          "f9d18fb9d5c6e0d649553301bb90ae4df497749a23d04bf04fe1fe69fb0d69f1"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0221184.npy": [
+          8388736,
+          "6217ba12cdeb5b53be56a9f2c5ebcaf4ef0bcf75bf8cac3af3b4f4d2b199313e"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0229376.npy": [
+          8388736,
+          "d95051e3434e91c5dd7face73d133904c43a0605fe9d9c8ed5386de4da3d83af"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0237568.npy": [
+          8388736,
+          "f413b01c6d49c582c8a19e1e8ff6eac41d6b231fab3499d2eb027c77046bd262"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0245760.npy": [
+          8388736,
+          "01fb10d862c3e577b9f759757e13de50ddc3c41dccf258aca323f7b5eb3e5bf4"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0253952.npy": [
+          8388736,
+          "1db8a61560acbc6fff8aaefef859aa96f5df0616d38ab7f8aa60a50b69d2c802"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0262144.npy": [
+          8388736,
+          "b7b4694e8c2f624032ea62815305a2daabcd822c700978188a7ce9554d0c136f"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0270336.npy": [
+          8388736,
+          "42bcbd3c0d1126354080881d261904134939f5519296fbb55e09dd78376906e4"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0278528.npy": [
+          8388736,
+          "ef2637221f744ea68b1b00a5c072754c61cd79a2b7f2916c7ca66e2ec50b8c03"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0286720.npy": [
+          8388736,
+          "585a83422f94b5b69bbfb37aed35bea083de2e80a184ed33c313c24581aa9ae9"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0294912.npy": [
+          8388736,
+          "6293908f4e1b27cc1192282adafd548acdad0710938d28faaa0f91fbe149df4a"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0303104.npy": [
+          8388736,
+          "c770054c62701e763b28791296849aec5b80a3ef1b352d9980e2879089402983"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0311296.npy": [
+          8388736,
+          "c1bcd3abe6ae3cd19a523d9aa5961a065d18c5e13cc95079c5db052d75589bf1"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0319488.npy": [
+          8388736,
+          "e828bbfac6ebfc6a38cb3a2390175573b2b7b645452ae06992104d56d1e8efb5"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0327680.npy": [
+          8388736,
+          "7ff820c435bf25504466ea470c91c130197c70c85bf052c4b4f5628ff547ab9c"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0335872.npy": [
+          8388736,
+          "c492bd41117f98a34c95f25d3e881832ffe7de196a59122dbd5cf6fe23584496"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0344064.npy": [
+          8388736,
+          "e8a7608b82c7330cac1dc6ecac81611fd1041b342dfc8ef82229cff32120b1f8"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0352256.npy": [
+          8388736,
+          "7626cd63f2f296320813e1f39d90d5e6b07fded9a0a54fd2cba0458b9eb8772a"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0360448.npy": [
+          8388736,
+          "211796bac190bcb7f8d3976637ab03db91447296c71fd4e8277d784e971ff84b"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0368640.npy": [
+          8388736,
+          "a3b26b96886854b6d13b9b1e4e92c8fb9859fc1f69f4e9c7d7b69ac1ef6cb5c7"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0376832.npy": [
+          8388736,
+          "873bb1d423cb9149931ad51e926bc2e110dbbfe1a4415b7a7724d06f7091887a"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0385024.npy": [
+          8388736,
+          "3a91f494e1e8c502e4bef5dd04303f5f28e7ae98af143c16546ab3bcfa4797db"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0393216.npy": [
+          8388736,
+          "709fa8f47389accf0cf788b147caf8adad19f0ff28350b218c511bf597ede617"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0401408.npy": [
+          8388736,
+          "934046ceb1eb8719790fa79f7ff6e27215f2649bc5621bf910828c1fb04d00dd"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0409600.npy": [
+          8388736,
+          "d09992c00046c9c27c91a0a60fb5cb675edf2049016dedcd2851e31fbfe3f2df"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0417792.npy": [
+          8388736,
+          "ee46d51771688cd8991e994f14481dbcff8c59510fec64ddf8dd4ca0f8d26242"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0425984.npy": [
+          8388736,
+          "7d2d337db3debbd71c427dfe70ea072fc54fbc7d7b6ee4f5ef5deb119e8d56f1"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0434176.npy": [
+          8388736,
+          "f578189b67aa9d8a6000f14e27dff55db8eb52237736450c86bedae38d666803"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0442368.npy": [
+          8388736,
+          "a9cc57350d91692beaaf0bdc798da2254975b354bf7ddab2274491112c08144e"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0450560.npy": [
+          8388736,
+          "84f372f24f92db271d6f12b0cdfc9d653c3de71526c29ac40f9239a3b34f6ee3"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0458752.npy": [
+          8388736,
+          "1891431331c5c8cb7c5136d9662172ace4d64e07aa9a349bf274760d515fb667"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0466944.npy": [
+          8388736,
+          "a4a47ae7e0d8efeec7a2d57e90ea727bd2de08089456b46a90b70c84d71d0490"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0475136.npy": [
+          8388736,
+          "c6b5b36c859ddfac7cce9af5f7ef231017287c60f7a827fb28bf8bf65368d4be"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0483328.npy": [
+          8388736,
+          "d469780860c92b99a4de7210e770acf6cce7ca7d86b0539fcc36112e369448d3"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0491520.npy": [
+          8388736,
+          "2068d6edc8e50353e9fdda3e3bcedb2e4695c19a7220702e11f038e113559f4a"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0499712.npy": [
+          8388736,
+          "9ed26e7d3b9ee5fb7cdf45681b56605efd2a17aacb1d06bc6db825b563692b5f"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0507904.npy": [
+          8388736,
+          "d18de4cc3b60eb829953e8339bce88024a21e22180bda4069afefb05217ffaf5"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0516096.npy": [
+          8388736,
+          "e7d25df78ba1e78e98a9d99fe265057aff5d7821bde800faad1e2aae1ee70864"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0524288.npy": [
+          8388736,
+          "4b24c438764df645c3b6dc23a68e858f5f6bb6f2599d2cd0152626fd081e68c9"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0532480.npy": [
+          8388736,
+          "66b10bdcede545045b1c700a0e3ee3e24294f8779c561619c192e2a2e686c2b7"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0540672.npy": [
+          8388736,
+          "b98f1049970d4540acc7390092ad60a8122c42189d583ddb5abf6e17343bc0dc"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0548864.npy": [
+          8388736,
+          "236351aa57c2f94c7929396f18721cb33abc7370c58efde8a8f69d4de063d7be"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0557056.npy": [
+          8388736,
+          "b273583e343b46c2e946cf474082a04373ef050831abfefe078d2ab702da0a65"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0565248.npy": [
+          8388736,
+          "4b8bcba87da4d154e8fb0b744cc9dbb8ebcd24438d3f5c51031fd77ebba9777b"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0573440.npy": [
+          8388736,
+          "a75932643c42e30fbe57a479052435699a893be94a123e47836c8a43269bbd83"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0581632.npy": [
+          8388736,
+          "b86e09b016fe123d2aa72f527ef6f95ecb2a91031e6dfb55c6966058e12b913b"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0589824.npy": [
+          8388736,
+          "9912f744a0c1fc451457e9a4927b53964be567703584ef02beb9e3d7226c5c1e"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0598016.npy": [
+          8388736,
+          "2cb57a0794438555ee2d83c73170fc45e99adc3780b47ad0c54472f6e567a288"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0606208.npy": [
+          8388736,
+          "c18f094749c8a7683a6b3056edbdeaacc58465231de44e390e0300c11b6d7661"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0614400.npy": [
+          8388736,
+          "eeb4daa0c24c7cbc79ecf665c99a4620e65a5950a2bcb74500b335a437774f7f"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0622592.npy": [
+          8388736,
+          "d3d368ec70e3a3ed8c78c88a256e85ef27163f79577bf51c6cc7a5edc6f1487f"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0630784.npy": [
+          8388736,
+          "a3c59ebdd031c4c41eca4e3fcf2b9c151970c7b8f17982e3d35d60ab617cd00a"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0638976.npy": [
+          8388736,
+          "15c9ed5d56245bfbc60dd61affd01af07cf48f66071071b77b306ea7f8055bc2"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0647168.npy": [
+          8388736,
+          "cb1957196bc193d4ddbb5fc61cfbd99417a89dfe738fa9ed0c04e2ac7b3f0802"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0655360.npy": [
+          8388736,
+          "e23263ba1324639008669b6c34fcff7bf6d60df70a2edac9a7af74ed5431d3da"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0663552.npy": [
+          8388736,
+          "9d3f23d6b50a69c7b4f068b5a82784b164c2a9bfcb2b12b0b94a58a0a0198661"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0671744.npy": [
+          8388736,
+          "c7986f8a5334d53c0ca321e8e0cd775bd5417badfbcd44425df77aee89eb48b5"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0679936.npy": [
+          8388736,
+          "33ba189c866bbd40f3a3274e728298796b40037b315399b9b1c4a87262a4bc93"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0688128.npy": [
+          8388736,
+          "4d2a5841b3c74fb59eb3306abe8ce7b102f8867a1ff39e2516f57199aa319e77"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0696320.npy": [
+          8388736,
+          "9f5a079fad2acb8f758a11db6af6bfebf5fefa2304d18d71f5960b3bdbc2f1e9"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0704512.npy": [
+          8388736,
+          "ec90a0c1f3640fa223c821d83da35ee6b13a9de3ada1024c221e9fe93d293c32"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0712704.npy": [
+          8388736,
+          "8bb111f06f0d85a47fa5f2fdf92dee5dd23118afcec40f143bd91068afc97d53"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0720896.npy": [
+          8388736,
+          "80cac2b0a5913208c3c2a43de1226f53146ec9458b4a0645a056488a778aa7b3"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0729088.npy": [
+          8388736,
+          "2a30ea62a26b25af476ec2e703f17c34a7d9cad02e13823e9840de1d1cc41b4f"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0737280.npy": [
+          8388736,
+          "9d8293e0d54ffec935ea85ff80f2a0a10ad5ee9ea42d2852b957a64f47482990"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0745472.npy": [
+          8388736,
+          "2fe1b80cfa164ada5d6d5f0161964fab817d61a7c985a78fca2a153dcac059fb"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0753664.npy": [
+          8388736,
+          "c4dc620494b59b4b395806eb07baa809255c26ad975fe440b050ec13934ff074"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0761856.npy": [
+          8388736,
+          "6814e0af1329af42f4ad49991d0853ac5e8d0a4789a24fe17615d0d504aa9d54"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0770048.npy": [
+          8388736,
+          "b53d434bd9d7a564dcb7dde2897e1fb50b54252177abd04a36a50e23e9aa7578"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0778240.npy": [
+          8388736,
+          "77b88bf181ba2e282437516b32112471765b67c25b461db5fd17d748e4cc0aef"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0786432.npy": [
+          8388736,
+          "462e3dc0823e81d6be2f83198cc6e65221d46509dc00717da0f613a133c35c35"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0794624.npy": [
+          8388736,
+          "67c518dbd61107dedab9014e602a1b207c3cec3b204af27bbb099bcd2596841d"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0802816.npy": [
+          8388736,
+          "e35f9a0797555c20ca33516f3368ed40507e0f1b8281e766d950537bcbbbe01f"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0811008.npy": [
+          8388736,
+          "81b037815fe21c74cd5790330178547997457f3bd01615c6e468308b2b61b1e3"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0819200.npy": [
+          8388736,
+          "589557021e247d51f1907a14aef8e47001afbd2b997bbe82c3c2deaf9fcb86ab"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0827392.npy": [
+          8388736,
+          "cb8f84c2221a357b3a7394bba3d0c8c94fda7861f40337910a7cb5c7f455dd5b"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0835584.npy": [
+          8388736,
+          "670c0975662ab93d971650f510c9e011c4b81901425f1a7e3b6f1f98522affde"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0843776.npy": [
+          8388736,
+          "a9d27f72c25db1863c042afccbd687c7bf08ebefef31701e1d3990fa3636d0e5"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0851968.npy": [
+          8388736,
+          "889f8656e4ad38d249100e4f463f9cd7e4974b8a9f639bd4e9e00f5680f5b92d"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0860160.npy": [
+          8388736,
+          "ab2c8b14490944e08b0badb56c04ba3df5abf4b12566f04034f2e79e7fa8c9d5"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0868352.npy": [
+          8388736,
+          "6d4976a4dacf21a669802594f46391901bbc5d5a458183fa67bdcb921f3ebc7f"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0876544.npy": [
+          8388736,
+          "7fd9159817175fb8adecd12b92edcfdd3a7b4bae5672809183830061bd5e35d6"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0884736.npy": [
+          8388736,
+          "0c51efd37368d763fc36ebf2badbf032f227093ea334300b174596fe3ce2ce56"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0892928.npy": [
+          8388736,
+          "d91f72c6d9a864b8fd140a433ee669952db7d09b31daa4faba716278ec385a2c"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0901120.npy": [
+          8388736,
+          "9c39c7e54bcebf98a79e89eef94cdda718fb5b625f7bcf589795048a8421dfdf"
+        ],
+        "artifacts/classical-studies/official-full-covariance-two-scale/deployment/full_covariance.npy": [
+          1081344128,
+          "c821d180aea763c23b8f050a480e51d6b9c94c57506bb28588551549103188a8"
+        ],
+        "artifacts/classical-studies/official-full-covariance-two-scale/deployment/opponent-dictionary.npz": [
+          553692,
+          "5a29b74e8e77c6c4673e3bafa14501d1b6661aebdff0b63fe5db357ae0680ee8"
+        ]
+      }
+    },
+    {
+      "tar": [
+        "imagenet12-pack-05.tar",
+        1656995840,
+        "061170066af7b5bc0776673501d1b3bdf382d992e3e87e804f76194aa44b4035",
+        923245117
+      ],
+      "files": {
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/fisher-statistics.npz": [
+          526812,
+          "ff5a1d0e36214a2e15bfdf2c1d02c447c0ae75ffacf92291b50b5e60b3791a80"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/opponent-statistics.npz": [
+          296924,
+          "119691ab96a142d2f389f350b2371b85c224440910775d2aeca3b7580b64d005"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/fisher/491520.npy": [
+          8203568,
+          "aee6f120d745af3fdd5b67df88aa6fc5178968c9921972c2f528b099e83bdb62"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/008192.npy": [
+          6324352,
+          "924f9e21c47705ff1613f44974c217d1d8884008d31a7a8c4c30f52293c622d4"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/016384.npy": [
+          6324352,
+          "ad68566c9a0d313e450c340db0ac0f3cc5056ed8e64527df3cea44b887b007b0"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/024576.npy": [
+          6324352,
+          "adfd94bac5fb9345334c9f9baea9d83b5b158a1d06e7a462c6b2f4068606fb31"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/032768.npy": [
+          6324352,
+          "4659de5b9f7d39f58c0a7f887d2ad075b69dd4831d588f8ecdb218577309b588"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/040960.npy": [
+          6324352,
+          "672fdce6bcac81dddae5d99182f3176d8f33617e03891f2b8bd84e01e89f61fe"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/049152.npy": [
+          6324352,
+          "a40e93db9cfaaa8ab136944715756bae095cf31bd30d5eebef4096a5a757e694"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/057344.npy": [
+          6324352,
+          "f5b769f31c112678b26ec76db4d24aa406a3618b9c3c77e536e6854d939c5a50"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/065536.npy": [
+          6324352,
+          "eae540657c85b8ebe88c8b0698d7d44b1c298257bbaac1b2ddfd8a034b0c2e1d"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/073728.npy": [
+          6324352,
+          "27bc8f4da80780cbd681c20c438cf8585b5f5c5644ed60c58ee03fb4a8180fc2"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/081920.npy": [
+          6324352,
+          "6c8dfc9727688bbcc5312ac8aa3efac77617f7fdbfcf2266ec2709b6a98c21b4"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/090112.npy": [
+          6324352,
+          "571d651afdd713bf10eff3493b71c460b44af3b286eba66cf8d910659241879e"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/098304.npy": [
+          6324352,
+          "006998535ab30bebfd029fbae4b7ba20e1cfa9db9f27d62d115a8d7ae5ec36e3"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/106496.npy": [
+          6324352,
+          "8227767b1b6da80e2aa240249a0baa29106444f3bb813a084a5d3b94386caf50"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/114688.npy": [
+          6324352,
+          "57aca3ed791ace912920da2277d9e7cddad3f6b45365ed5f6038f6c7fe0d5b9d"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/122880.npy": [
+          6324352,
+          "31b7cd1fa578a76f978c32abf2f2d92807f59a30d1fd6308cc827c9bbdd67f90"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/131072.npy": [
+          6324352,
+          "4c38995d279822e1109c3663181fb2786fcbd02867e151094cb1ceb71628c264"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/139264.npy": [
+          6324352,
+          "ab8787acd07f16b83ed662196791174d6fcc9ee022b670d3443ab67def36659f"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/147456.npy": [
+          6324352,
+          "5f132d02d421341c868fd2b7aac27876b6bf4707c4e08fce282291e1c5f45165"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/155648.npy": [
+          6324352,
+          "c764a195d7039f62a4cd923b3668b656e9d7927811ba99b76eab7d2a01dd2632"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/163840.npy": [
+          6324352,
+          "c577a1c6ee05fba9286503ac556317be6443f3580b7ac3939b19c6982e3bd8d7"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/172032.npy": [
+          6324352,
+          "519fa98e1d9337f502e23ac21ba8e0e1fc1f3258d1f41214aeb44f902e89ba44"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/180224.npy": [
+          6324352,
+          "1b34b3eecf3d5b08fd49acaafab368f814fb345bdd4cbaf671183afc2b2616e0"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/188416.npy": [
+          6324352,
+          "b93c96cde7d858e0c002662d812b06811e5e40ddb70b0ac842640c81cd8030fe"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/196608.npy": [
+          6324352,
+          "d6c9e9036c7b29018f8a33a25abbbaca5c482d185caf993cbd9fce185b98a71b"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/204800.npy": [
+          6324352,
+          "2568e64591c9517c1b1049ce3b2ef427b36b31e692cebb76b7edf2bb346906c4"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/212992.npy": [
+          6324352,
+          "48d493b89108c3ba8eb6438ebfb8e6a65d243a924226caab4142dc8221b69a76"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/221184.npy": [
+          6324352,
+          "a56dd2d17a3b467a04aee692d9ad0b0cf9f1350f937f4bc4a670085d3c9552cd"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/229376.npy": [
+          6324352,
+          "862a991d625b2a26ae9df209660ee3dda60039327994e0977069d640bb13fdf7"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/237568.npy": [
+          6324352,
+          "78c4c7b5fe2905316397fa6c4fd5eb5c3bb74c468a20aff2ec5bb71b7826e031"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/245760.npy": [
+          6324352,
+          "dac30662051d274e387329858780ddbe12867238e5f88d2e3c334c517db6a399"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/253952.npy": [
+          6324352,
+          "31554e3207eb4c695aff0b2b83dd8cc21e1e38e339aa3d01f7904acdfd9b927f"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/262144.npy": [
+          6324352,
+          "83a29c1f997773981781bb51e0f1d4042727078e02d49177e0e86277484ef006"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/270336.npy": [
+          6324352,
+          "696198577f15b5da624c8d8c83ac5a3b2403344abb28104b988c6dcadabc637f"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/278528.npy": [
+          6324352,
+          "20f1c1bbab48fece37c1cfbbf8309f6be9f272a93aa89c7418a4b250c0bb60c8"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/286720.npy": [
+          6324352,
+          "774749fa98301a31259546cceae336abeb7818b2307974ef497e4777421cec18"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/294912.npy": [
+          6324352,
+          "513010058a44ae7541d7c391d9ea834709e94b9a38ba06ad5d04e5c7bd75d073"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/303104.npy": [
+          6324352,
+          "0d6b6ae3df8001557ee6c88ac492b1d1b5d319dc124af29a94fe6c1665eb1eae"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/311296.npy": [
+          6324352,
+          "3ccb9804b37c8dccf97128dd2bf343a8ac28a06c6c7bd1783873dab6560be664"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/319488.npy": [
+          6324352,
+          "e162e481e66c44aa3a2c28b704b054716bdd7e446c13b786fd48bf26a8f6f271"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/327680.npy": [
+          6324352,
+          "79dd24790f9b7d2150322cf491f13808af59fc7aac0373fd8c1aa68c7d54be82"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/335872.npy": [
+          6324352,
+          "39c0579fa6750006f9425869f847dd76a488198be1f23cdf319f1cf643e3aab9"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/344064.npy": [
+          6324352,
+          "ae3066a11e1f26678a7b269a0689fcee566af0f27069a4de680d46b168b0e731"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/352256.npy": [
+          6324352,
+          "a81c1d828fcb71004b28008533bddbd4bb7472381e83cf84f7db5568f79d5600"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/360448.npy": [
+          6324352,
+          "07ba5e49e2c77f135ea893076b12001518c504ea4c78891b7d938198d320733d"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/368640.npy": [
+          6324352,
+          "fd7f506cea2b20ae32c210deb7cb43fb6264342c2134896d425dad0310605a10"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/376832.npy": [
+          6324352,
+          "4682fbd2e7f7d28d1878983ede53e2755586a8d72e3aa5f17e9803d1dae5f9c4"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/385024.npy": [
+          6324352,
+          "162ac61563ec5edf63a6e03b025bc0e09a20df35eac69282702ec48e8c14bb1d"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/393216.npy": [
+          6324352,
+          "58d139ad5e3ba165aa662a4b903f49f4a3487fd51b419ade9ebd03c599abbb60"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/401408.npy": [
+          6324352,
+          "c1fef54b15ad3f4cc166455e836fdbd5fae3a0f5d99d9802621e040925e46e15"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/409600.npy": [
+          6324352,
+          "a7e5408b314dedaedb8e1176378f2a5e18fe26929558aab643459eddcf04252f"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/417792.npy": [
+          6324352,
+          "982f8a123794a103382cdd861c17121d1500f978230e803d8060c5ab7415e925"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/425984.npy": [
+          6324352,
+          "e9036368509dd041b926df1653ae35fea95397ff71c79efc711203573e5c966c"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/434176.npy": [
+          6324352,
+          "3a6faf522bd4a9596666bd27c81311f0b2e2c8eaa8c6fa9a87e078bfc4f543c3"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/442368.npy": [
+          6324352,
+          "515d2ef4b1fb23a78cf6cbc9d4d0bec0e0735c4460471776db2712dc57f2be4e"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/450560.npy": [
+          6324352,
+          "180257764092c0ddf0bb39f63a3577ee75caa49711da27cf3afac1580ea99300"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/458752.npy": [
+          6324352,
+          "57e10bb3391b1a420b91de133f521c16d408a54da0b493a3c0d8ccecb9a86f3d"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/466944.npy": [
+          6324352,
+          "212dd833b97aab7ac8554a6ae3e05517dca9515ff0c4a06b184c14bf9e2529a0"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/475136.npy": [
+          6324352,
+          "928a58d3dce64db2537d42e703adb7e82b779db6eb169dddbb99146f3b0c9e8d"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/483328.npy": [
+          6324352,
+          "30605a7461186cce949bf61fe24c00619b46a3dc34a6d3564f2b0eed0ed5ccc4"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binary-fisher/pairs/opponent/491520.npy": [
+          6160688,
+          "631b64f47517e2873a438be8d6e849e8f68fd919c147395a75965bc4d6bf6c78"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/binding/routing.npz": [
+          59218,
+          "00a6eb4826bd406bf07bf96b772adfa045dbcea5de96df311a45beaff2e98e45"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0909312.npy": [
+          8388736,
+          "6450744c7826a76f5c6348bc86d18cd15b137b3c507005a5df45f89d71dc9d2f"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0917504.npy": [
+          8388736,
+          "ef518f82731cd493136be3ef7d73198ed3cfa99546ba45e15e83ba5191ff312d"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0925696.npy": [
+          8388736,
+          "03a83e8e54a180840b18be6522ab41805b99687cdb7391ebf843b102ea9fdcdc"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0933888.npy": [
+          8388736,
+          "7286e5d4ecba47d740850774d63f2ea0b16335908ac0490eb3ca19840716c0ce"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0942080.npy": [
+          8388736,
+          "d20f2330cbe7233d85c38235a9e398a1414c8cbfadce5bcee301cd108bc9cec9"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0950272.npy": [
+          8388736,
+          "98433fc6b32f439dbfd040e5810475dccc0ed584d2918ab87479c5b5bb4c9ace"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0958464.npy": [
+          8388736,
+          "0435560a13fd24269848fdf4a44e24ac6244b2f55a5aa320d1000336a87332f6"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0966656.npy": [
+          8388736,
+          "7bb5075482140c288070187e782809665ebd0e66cc7cb9de5ccd4597ae5e6ba0"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0974848.npy": [
+          8388736,
+          "df86e1486cd2b7b217018fdd9f0fa5960860338620cc44d56565480df96528eb"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0983040.npy": [
+          8388736,
+          "338ef2b90a0920359e3fdeb1adbb4b02bc5b9178fad51723aa36e968faedc8ed"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0991232.npy": [
+          8388736,
+          "406e2df6584a7179d986c3a17ad65199a0bcbfe7df1c7baee896c2e936632ca2"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/0999424.npy": [
+          8388736,
+          "0f76905b03c906000d9aae093dc1af7cbe2ba4c79691935a1ff09ee89f4a5424"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/1007616.npy": [
+          8388736,
+          "c6f5414db237759cfb62d1cfedd1edb937722363e3526822adb7654a9d4a82fe"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/1015808.npy": [
+          8388736,
+          "fd3c79a02ef26788b0f295c4ee55565049e68355612cf21a94d40f0b765d388b"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/1024000.npy": [
+          8388736,
+          "f567c2825b593be27c01e443b6bbd8ac181fe685c05338e3a7b7cf6d4a798158"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/1032192.npy": [
+          8388736,
+          "18c7295800bafb9c64b1569ee502d2c9d4066cae97bce57322fc1f8a2bf28950"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/1040384.npy": [
+          8388736,
+          "7ba54777c18c1a1c8320e8da188c8d4700c6760ba3812451a17807b62b45752d"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/1048576.npy": [
+          8388736,
+          "e5909ffaa6623f8a04cbc84feac7964b94d69267d4979aef37a62682acba631f"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/1056768.npy": [
+          8388736,
+          "f0dd0ec546b7c1cb2c57bdb7df014cb528bdcc86e10584eb96ed1e395991d048"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/exemplar/directions/1064960.npy": [
+          4308096,
+          "2af1050cb666a1f82d47b09e9f047f20a33001b7902c739f55eadf1596dd715d"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/sketch/final-sketch.npz": [
+          384514,
+          "5e3a09fbfb7c985b7ef010934fa2abd48fda1437681bec454ce6a5ce52132a49"
+        ],
+        "artifacts/classical-studies/official-decision-profiles/spatial/aligned-maps.npz": [
+          4517006,
+          "4f026acb1e01249c86520ce8980396cdca4ec7977fe6d05c29e64f3e6c23ed8a"
+        ],
+        "artifacts/classical-studies/official-full-covariance-two-scale/deployment/global-dictionary.npz": [
+          1150372,
+          "b73017478e5e5f78a7ad7694acd8c278416baa164eacfe3bfb9409ae6209ed11"
+        ],
+        "artifacts/classical-studies/official-full-covariance-two-scale/deployment/later_global.npy": [
+          1081344128,
+          "7733f1a9e753f2ce3d3d4544c30422b1be1fbc524d70529433419a7f957608fd"
+        ],
+        "artifacts/classical-studies/official-full-covariance-two-scale/deployment/small.npz": [
+          8063654,
+          "7bae3cec70f2c9d6a6f5214b7f94a8cc04c3f637e49ad37d11851e7afaf12f3d"
+        ],
+        "calibration.npz": [
+          8135084,
+          "43cf21bc0435abf1241ea26b6e70429053f3dad14eac3ad23621d46bd52ffd3d"
+        ],
+        "results/classical-studies/patch-metric/dictionary.npz": [
+          1238320,
+          "b06e565b346dc32d65ca99519615c31cbb4aaa98562aa83f8569497041c0de21"
+        ]
+      }
+    },
+    {
+      "tar": [
+        "imagenet12-pack-06.tar",
+        1081354240,
+        "888496e581966533aaa5cd60d61849e3f168bad5f5333bbd0d2622e9f3fedb44",
+        923249045
+      ],
+      "files": {
+        "artifacts/classical-studies/official-full-covariance-two-scale/deployment/normalized_global.npy": [
+          1081344128,
+          "f8eabbd326451a494067235137e1c08d9ab1db4fe82b044001c51477320b3c8f"
+        ]
+      }
+    },
+    {
+      "path": "results/classical-studies/inventory-transfer/factors/weights-20.npy",
+      "size": 15498189888,
+      "sha256": "08752fc28e400b190a49eb758df0534bdb30e9fc3f7514f45e15c492d44af567",
+      "parts": [
+        [
+          "imagenet12-weights-20.npy.000",
+          1971322880,
+          "e8b2976e0fe761a1a93545860748b1ac7c546f0b874ffd67b1ca689fae49e95e",
+          923378868
+        ],
+        [
+          "imagenet12-weights-20.npy.001",
+          1971322880,
+          "39bbc8cd7b0782dd78556366f8983e5bea937265cd10a3a73628ab2c65742d8f",
+          923385494
+        ],
+        [
+          "imagenet12-weights-20.npy.002",
+          1971322880,
+          "9f6e2fd140dff283dd8be97b5902545d333aa06e257d56699f0229379e4c63e0",
+          923446272
+        ],
+        [
+          "imagenet12-weights-20.npy.003",
+          1971322880,
+          "4e69b95e7ce21bdef01d31e2ad901a6e0b484a7aee2ad0a1b3b5cd46a42d3745",
+          923524967
+        ],
+        [
+          "imagenet12-weights-20.npy.004",
+          1971322880,
+          "a871518880b8cfe640149a0421694b666801eb86c098b4db57241bfee84a7660",
+          923530767
+        ],
+        [
+          "imagenet12-weights-20.npy.005",
+          1971322880,
+          "b5b309534e6c33af035fb81d8dfa4e26721d10ef834b829305d0b62f55d21828",
+          923622418
+        ],
+        [
+          "imagenet12-weights-20.npy.006",
+          1971322880,
+          "dfc8fd882fd4bf4223310fd606bdb9f431653860ecb6072254b2c8955f249438",
+          923631684
+        ],
+        [
+          "imagenet12-weights-20.npy.007",
+          1698929728,
+          "f3acd80121dd201eae092463713c1c039ec5b6cb88151ec1c515600d86518ee9",
+          923636151
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/inventory-transfer/factors/weights-21.npy",
+      "size": 15499762776,
+      "sha256": "c2ba336b298c90b95adc765e20fa4267f18f63231b9623bb46f1f5b310da4c4f",
+      "parts": [
+        [
+          "imagenet12-weights-21.npy.000",
+          1971322880,
+          "47495eb77f4628c025ceaeba296fc3170597bc5b40f511f2017ce7745d1a1e83",
+          923378913
+        ],
+        [
+          "imagenet12-weights-21.npy.001",
+          1971322880,
+          "b58f174b929899a96a47dcf3ee1a3dfa5d4cc2334c69e66a8bb654b993213158",
+          923384796
+        ],
+        [
+          "imagenet12-weights-21.npy.002",
+          1971322880,
+          "5e9055866f95290934829d760bf303a579982ca7a80d9af63712ee9899334349",
+          923463571
+        ],
+        [
+          "imagenet12-weights-21.npy.003",
+          1971322880,
+          "e359cf0b9bf725dbaa66dff07463da36369da66c6fb46c386bb06222f8cad49e",
+          923467543
+        ],
+        [
+          "imagenet12-weights-21.npy.004",
+          1971322880,
+          "55480ae802dd153a66a85064c441b6f3dc1afaee02a6ec193f9f9fa398fd6679",
+          923472460
+        ],
+        [
+          "imagenet12-weights-21.npy.005",
+          1971322880,
+          "ecad3e145cac8f13239672bdd11f3d94ce631ce70a39aeeb0b9bb1ef43985544",
+          923477722
+        ],
+        [
+          "imagenet12-weights-21.npy.006",
+          1971322880,
+          "af759edf88f127171b9ee0ac07cd616382df3950eee0552e6ae9870220a92fd9",
+          923486529
+        ],
+        [
+          "imagenet12-weights-21.npy.007",
+          1700502616,
+          "050d829545ee212487d73ec2b46a893b29449ec3feb6f025092f9037fb51b2ab",
+          923491978
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/inventory-transfer/factors/weights-22.npy",
+      "size": 15501859960,
+      "sha256": "50eef6e2c9142c69e3e08cd81f1a50e855e9cf2e1aac110f6bfa634057b6c11b",
+      "parts": [
+        [
+          "imagenet12-weights-22.npy.000",
+          1971322880,
+          "aabc4cd08ab97e307a76f7f3033a45f88ef47c7288c22697ee83101bffdfe956",
+          923376146
+        ],
+        [
+          "imagenet12-weights-22.npy.001",
+          1971322880,
+          "b35f7a15593b59aead17c8b975bf1b2581ea13400782577bdf11078fd94d0ad4",
+          923381294
+        ],
+        [
+          "imagenet12-weights-22.npy.002",
+          1971322880,
+          "595368b43aecf5accb3cb976a5fdddd68147cdecf3b07bbc713ca9bee777db1e",
+          923387045
+        ],
+        [
+          "imagenet12-weights-22.npy.003",
+          1971322880,
+          "ff22628abea150f3f36342d23b32a77aa41e6d87d522d4cecf14d8143c71228e",
+          923448594
+        ],
+        [
+          "imagenet12-weights-22.npy.004",
+          1971322880,
+          "60ae9f1f630a07b1e87563e24cb9521eedf65f7fdfd332c91cd3b2735b5b0679",
+          923461907
+        ],
+        [
+          "imagenet12-weights-22.npy.005",
+          1971322880,
+          "42d600deb8fec1d5ad130dbfa2ed7fc6079d21ecbbb67adf278a2bdc34fcd37b",
+          923468955
+        ],
+        [
+          "imagenet12-weights-22.npy.006",
+          1971322880,
+          "f58c0cf2b136362c557f59a034c002b74e77f8472f3ea2382ba1f2a2698d8482",
+          923474146
+        ],
+        [
+          "imagenet12-weights-22.npy.007",
+          1702599800,
+          "2a894cea4625d72d3bb7f0525ea93a2931eef4d22f85c9fd88ac5e77383fcf56",
+          923479686
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/inventory-transfer/factors/weights-23.npy",
+      "size": 15501335664,
+      "sha256": "cf77c8ca709c81b175e0d49afa3e6bcd84a3722d3dac3f5e1dccfd64d5a44ed8",
+      "parts": [
+        [
+          "imagenet12-weights-23.npy.000",
+          1971322880,
+          "e8b3b58b609a46ceb3856639dd05e670226b1ba0f837ec4456119c7869b5f31c",
+          923376144
+        ],
+        [
+          "imagenet12-weights-23.npy.001",
+          1971322880,
+          "b8d5b2e40dccb2a99a05c46d23708393eff861ece4253527012fd342584282d3",
+          923380473
+        ],
+        [
+          "imagenet12-weights-23.npy.002",
+          1971322880,
+          "c2548a71f9fc2a989b0e123b03a27611bcd44f6fa8e6d755acf1abfaf835927d",
+          923386550
+        ],
+        [
+          "imagenet12-weights-23.npy.003",
+          1971322880,
+          "1da337e8e7984dfa5352ec2c3d64fdfc7aae44d3f369ce120967364bd2aa35df",
+          923394527
+        ],
+        [
+          "imagenet12-weights-23.npy.004",
+          1971322880,
+          "93ef0bf4fff9c11c3b661f441e5b09f7ff3f055fe7ba7937b0224e1b6ee9717a",
+          923399484
+        ],
+        [
+          "imagenet12-weights-23.npy.005",
+          1971322880,
+          "48fad41e14f55b942672db5f3e9d55d130453f4c1bee562346775ae3f4e954fd",
+          923404944
+        ],
+        [
+          "imagenet12-weights-23.npy.006",
+          1971322880,
+          "bca6fe204b78818aa80b805c8a9441608af3327ab03947414c8846dcec2349de",
+          923486817
+        ],
+        [
+          "imagenet12-weights-23.npy.007",
+          1702075504,
+          "a408d1abaf0929d15bba1da1c695f517821a8435c048bff1b4a6d5945c316285",
+          923492387
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/inventory-transfer/factors/weights-24.npy",
+      "size": 15500287072,
+      "sha256": "498a5a8cd65d314416edc9af5dd3f797e71f06c948ddadd7d41772cc51d8d67d",
+      "parts": [
+        [
+          "imagenet12-weights-24.npy.000",
+          1971322880,
+          "f0ef0acce1c6f364c0c48f2dd0426ab6c5a4fe8487da4d268bd9b1c40977005a",
+          923446404
+        ],
+        [
+          "imagenet12-weights-24.npy.001",
+          1971322880,
+          "0ac807c359af2ba516c1ee24d84073e8c66c0b3015ba2ba1a83a20b2d59a4d09",
+          923451374
+        ],
+        [
+          "imagenet12-weights-24.npy.002",
+          1971322880,
+          "df61870c2356a84d9b34ca483a4d9ae057c3b53b91ba3860cd43b53300daa11f",
+          923540151
+        ],
+        [
+          "imagenet12-weights-24.npy.003",
+          1971322880,
+          "a658496ef3162f15c35c9517ccd51582928f84136a3834233e12cc5847b9c8f9",
+          923552202
+        ],
+        [
+          "imagenet12-weights-24.npy.004",
+          1971322880,
+          "726390695bcca826fef195f3f3bd5d67754c969d211f2f5f4634d9581f5819d8",
+          923556875
+        ],
+        [
+          "imagenet12-weights-24.npy.005",
+          1971322880,
+          "09b2cfe1eaf52950009d64b2edbfd10ab3ed751664c1000cdd978ce4a507d356",
+          923567354
+        ],
+        [
+          "imagenet12-weights-24.npy.006",
+          1971322880,
+          "cc7ad149719a7da98c4ac29df5657795a374c65df491d1bf8b3796e1614912a2",
+          923571654
+        ],
+        [
+          "imagenet12-weights-24.npy.007",
+          1701026912,
+          "88591a851403d41791ba183be911adc32b35da8c5e77b460df6f5414551e1752",
+          923582910
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/inventory-transfer/factors/weights-25.npy",
+      "size": 15498189888,
+      "sha256": "08a65ba2839fb8c1954c845c5a77d39361b39cd3af5a61d3d3564e84ab1acaa7",
+      "parts": [
+        [
+          "imagenet12-weights-25.npy.000",
+          1971322880,
+          "8b79a710fb1b4ad03d6e5dbde98b2af5968123f3dda895530fad9660529703a9",
+          923434994
+        ],
+        [
+          "imagenet12-weights-25.npy.001",
+          1971322880,
+          "096e7a609af3e027606fc57c674ed4bf9dec1f695fbfb34f50a0b525ca83d9c2",
+          923440366
+        ],
+        [
+          "imagenet12-weights-25.npy.002",
+          1971322880,
+          "34620b8ffe645f30377c1bd3f2d7399902314b6a078206181d0d9b7733627478",
+          923444452
+        ],
+        [
+          "imagenet12-weights-25.npy.003",
+          1971322880,
+          "e0f32c17aea21f797ac1c478a6443dd850ec494de4a743494ea24f1b27368ba6",
+          923449737
+        ],
+        [
+          "imagenet12-weights-25.npy.004",
+          1971322880,
+          "aea78a5f98d444c1395a7f806f4a657984bb160afde8e34b162bd7fe10c8b1d0",
+          923460340
+        ],
+        [
+          "imagenet12-weights-25.npy.005",
+          1971322880,
+          "128d4cdbcaf6ed2761095f53cbf9091e336b8410d12b7c557cd05ca8d6d9ca81",
+          923465690
+        ],
+        [
+          "imagenet12-weights-25.npy.006",
+          1971322880,
+          "f6f5a6b3dc47ef5b29806857914d2f8e247d2d7be6d73b4f5ab97591ba721205",
+          923471428
+        ],
+        [
+          "imagenet12-weights-25.npy.007",
+          1698929728,
+          "ac8c5d57a737cc2559e804eda065bc41c92345e4484b371e1cbd8baee32abf8e",
+          923541069
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/inventory-transfer/factors/weights-26.npy",
+      "size": 15498714184,
+      "sha256": "150faf9fff4663c9387e35ebecaf6cfc01ed84c5f70a0ff66215c82bdd8599fb",
+      "parts": [
+        [
+          "imagenet12-weights-26.npy.000",
+          1971322880,
+          "c1d5cca35321f7ad8335f4fb090cfe6550eaa4dea66b8d9914b1f3adbf0436e2",
+          923428635
+        ],
+        [
+          "imagenet12-weights-26.npy.001",
+          1971322880,
+          "48f33f8b888ab06e5fe49b5d23dfb91dc4ce740278d38f43c5eebb26d44bc48e",
+          923434424
+        ],
+        [
+          "imagenet12-weights-26.npy.002",
+          1971322880,
+          "d7c6ff1daf9588a00c75a64a0fae90951a5e42ea3f31100eeed54ad059724f76",
+          923446775
+        ],
+        [
+          "imagenet12-weights-26.npy.003",
+          1971322880,
+          "6968218fc27a8fd24b9912f0b8d83a215913bbde6b1d98171eb6d196fffb732d",
+          923451475
+        ],
+        [
+          "imagenet12-weights-26.npy.004",
+          1971322880,
+          "7a234c81da489441148c027762d99c53f4c1c4629bb82bc6561a24b0f89e2918",
+          923456287
+        ],
+        [
+          "imagenet12-weights-26.npy.005",
+          1971322880,
+          "af339a391f1bba3decad34d426d6ce921fb86075b94103536d26e75205e7e60c",
+          923460966
+        ],
+        [
+          "imagenet12-weights-26.npy.006",
+          1971322880,
+          "67cb986076d99a08310b4738fe16791605317697623d9ab59aaeb90287009b8b",
+          923541122
+        ],
+        [
+          "imagenet12-weights-26.npy.007",
+          1699454024,
+          "144e95eb9f78b70ff26ce3f6d5926ac5c2c9793e31aed1f6efe5cfb2ebfc0a8a",
+          923604105
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/inventory-transfer/factors/weights-27.npy",
+      "size": 15496617000,
+      "sha256": "95e35eb72ac0829cc9a62df35e782e38cff0f5b9646bd68fd1c57c1046b489a7",
+      "parts": [
+        [
+          "imagenet12-weights-27.npy.000",
+          1971322880,
+          "0e7c39d35ba2cb5f1c765eeb46d1918d198ffd26ca7f5176b3e3ba77303f3924",
+          923396615
+        ],
+        [
+          "imagenet12-weights-27.npy.001",
+          1971322880,
+          "894abd8b6b8ad76ab3629dcdfb0bb27a249236030322845d45f1e1bf88bb1c68",
+          923402414
+        ],
+        [
+          "imagenet12-weights-27.npy.002",
+          1971322880,
+          "555f8d07ec0a99d407b63a827dcf1a5854248880e8e34fe302169ebec694364f",
+          923407082
+        ],
+        [
+          "imagenet12-weights-27.npy.003",
+          1971322880,
+          "5d7fab1236a169fbf3c953ebbcca9d58a5bce4334ab2c0c3c209dbdb9aa52fa0",
+          923467933
+        ],
+        [
+          "imagenet12-weights-27.npy.004",
+          1971322880,
+          "2b33b5d7853a4eaaec6590fa40e61ce2a390fcae69f5cd639d9e60280d32842a",
+          923479831
+        ],
+        [
+          "imagenet12-weights-27.npy.005",
+          1971322880,
+          "41a167583ec584d216bff43f8b39dbcdf02782b5e65265d31fcb9bd2d31a5f34",
+          923493268
+        ],
+        [
+          "imagenet12-weights-27.npy.006",
+          1971322880,
+          "452b1ce4c9788d87e7d0cf7b03844c7d35733634b5bc9f665481e0984c1bac95",
+          923498480
+        ],
+        [
+          "imagenet12-weights-27.npy.007",
+          1697356840,
+          "358d77c103c423a15ae6711c99b2caf15e58d93e994abf3cf360d2d4e9697af3",
+          923503755
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/inventory-transfer/factors/weights-28.npy",
+      "size": 15496092704,
+      "sha256": "da57476e9b97f8dec53035e5a03f5a5eaad6bdb104e4cbedee8949bbdbf54231",
+      "parts": [
+        [
+          "imagenet12-weights-28.npy.000",
+          1971322880,
+          "e5e6cc73751fa123043b1de66c2df43fbf66b03d0645e0c30ff9286558fcb225",
+          923330388
+        ],
+        [
+          "imagenet12-weights-28.npy.001",
+          1971322880,
+          "7b9bb9075f9db4a92d183ad839292a69aaddeeaf7b64a81e2b2487980304c4d3",
+          923335642
+        ],
+        [
+          "imagenet12-weights-28.npy.002",
+          1971322880,
+          "90ba1d8eebfe0404a5f2b470a08c1ddf96486d3899e51cb11c06b1f617f31b2f",
+          923346195
+        ],
+        [
+          "imagenet12-weights-28.npy.003",
+          1971322880,
+          "c1f801863f068edf64a80763b78239d339d8ddd42ca1d04d1a8a52e102e990fd",
+          923350796
+        ],
+        [
+          "imagenet12-weights-28.npy.004",
+          1971322880,
+          "06b423ff7a2aecf3e6d1063d845eced26bb9069f3d51b02a91965137ff88c3b2",
+          923363168
+        ],
+        [
+          "imagenet12-weights-28.npy.005",
+          1971322880,
+          "055a7bd9f865ca1cf71e34a0e93844c248b9c1d7d3a2024c0d5aff24de911680",
+          923368945
+        ],
+        [
+          "imagenet12-weights-28.npy.006",
+          1971322880,
+          "858ed6433c5e577bee7b9676031d108ec5e56461078b5b3ef68b1002c6d88db8",
+          923421101
+        ],
+        [
+          "imagenet12-weights-28.npy.007",
+          1696832544,
+          "156a9f6bcdf6ac3d8d64554e94acd5142bf28c598bcb3441555e22ca7b0dce97",
+          923426890
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/inventory-transfer/factors/weights-29.npy",
+      "size": 15494519816,
+      "sha256": "b5c9f74ae0d0c2ee0aeee44bebbd7640c9d85ca7f86890acc6fe6c3a5b55588b",
+      "parts": [
+        [
+          "imagenet12-weights-29.npy.000",
+          1971322880,
+          "7e2d5735a06a77726ff738682afeaf867f5ffcc72ffba5c858719bc9febfb1bb",
+          923330365
+        ],
+        [
+          "imagenet12-weights-29.npy.001",
+          1971322880,
+          "a2565af3c6e99c5b0aa8ba9f846f9de8008f50551f69ec681cdeea45ab02c4c0",
+          923336217
+        ],
+        [
+          "imagenet12-weights-29.npy.002",
+          1971322880,
+          "0e43850156399c56b2d4ca293cbec925a26fabff723b83240345aa212ef8461c",
+          923345949
+        ],
+        [
+          "imagenet12-weights-29.npy.003",
+          1971322880,
+          "cab97ee4073e2a21635b57d5fd2b329b8017b530ecc81810a4a970ab97eb74d9",
+          923350940
+        ],
+        [
+          "imagenet12-weights-29.npy.004",
+          1971322880,
+          "e56be56635ae11379fca3adb89db768783e1e4e37e2a1255a76d34a0c9807948",
+          923356828
+        ],
+        [
+          "imagenet12-weights-29.npy.005",
+          1971322880,
+          "4f8925711759e5d452957638f93e09d75fbef9676677f571ca6598d45491db44",
+          923362668
+        ],
+        [
+          "imagenet12-weights-29.npy.006",
+          1971322880,
+          "ab5d392d6c72e7193ed66b8843a3391da59e7fbf26253c3a09a9d32e0cba69b0",
+          923369124
+        ],
+        [
+          "imagenet12-weights-29.npy.007",
+          1695259656,
+          "47dd7edfd2403dcbf3cad6a1ae16c1a14ef814d51bc0fda722efe6f9c9359cb4",
+          923422559
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/inventory-transfer/factors/weights-30.npy",
+      "size": 15492422632,
+      "sha256": "952f9ca5da5abc12ad3e3d3d2c16d2d574b78760f8589caef8ac2c172d8e76fe",
+      "parts": [
+        [
+          "imagenet12-weights-30.npy.000",
+          1971322880,
+          "beeede0abfaf4c5fd35ba0e2f855644a2b3fe50c1d9d42e46646f294b99e1b5d",
+          923333636
+        ],
+        [
+          "imagenet12-weights-30.npy.001",
+          1971322880,
+          "b762664e8a974df0cfc9d138885ae72b75eabf0686b2b020c59f89148494da2e",
+          923344875
+        ],
+        [
+          "imagenet12-weights-30.npy.002",
+          1971322880,
+          "d1db5cfc7f2ae13c45f39f86f6a528aa5aeed3100f54e0a7b7c6c81abc074996",
+          923357771
+        ],
+        [
+          "imagenet12-weights-30.npy.003",
+          1971322880,
+          "c292aa2a17b2c049cbd871791349e3f463e5f8d194ab148b8a8e69d7e2724e39",
+          923363488
+        ],
+        [
+          "imagenet12-weights-30.npy.004",
+          1971322880,
+          "7579e7e87095d5ad2637b14df1d9565fd67622972c9e5825760deef959316b7f",
+          923369959
+        ],
+        [
+          "imagenet12-weights-30.npy.005",
+          1971322880,
+          "8c91a144631ad0e49aa3e58e0b643bfe357baa979e8c87eb631d5b911d6cfa0d",
+          923374522
+        ],
+        [
+          "imagenet12-weights-30.npy.006",
+          1971322880,
+          "c60ab8be78a497e9ab2144f70dfa71cc2d839fe1579d5f7d94e9d35c31198536",
+          923381504
+        ],
+        [
+          "imagenet12-weights-30.npy.007",
+          1693162472,
+          "0b28a265af20a87963e9d822679bf3f5c23f9605bb8ae2ecfd3aaa5071f5caae",
+          923388517
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/inventory-transfer/factors/weights-31.npy",
+      "size": 15494519816,
+      "sha256": "e79c4c7caf86e1f0672d0025db039b77484be32b9d0a4424d813bc2ec33bad4a",
+      "parts": [
+        [
+          "imagenet12-weights-31.npy.000",
+          1971322880,
+          "53a812722be6ecd34791ef889ddb7fec48c3819aa2aae6a805154820043aa01d",
+          923327065
+        ],
+        [
+          "imagenet12-weights-31.npy.001",
+          1971322880,
+          "42d10ce4a3757a81d2e815e2bd9a69a87725633f7f0a47cb803e1e46d5442515",
+          923331744
+        ],
+        [
+          "imagenet12-weights-31.npy.002",
+          1971322880,
+          "2f46628b98446f86054ccb70c118677df843ab09240924735373bcf05f9578bd",
+          923416102
+        ],
+        [
+          "imagenet12-weights-31.npy.003",
+          1971322880,
+          "5da09ba0d5aca1d7e277f68c5118d9be8785ec63a717f4706dec31e4dbe31737",
+          923489682
+        ],
+        [
+          "imagenet12-weights-31.npy.004",
+          1971322880,
+          "d14bfa8d7daf2f63c84bd6d224fb2d8de3fc4722f744e3f3e72b4cb8c5ec2165",
+          923554940
+        ],
+        [
+          "imagenet12-weights-31.npy.005",
+          1971322880,
+          "7b69fe22116c595289562ddc55e2f141fd976df6dad9c7fe0b1fbe91cac80a0b",
+          923559602
+        ],
+        [
+          "imagenet12-weights-31.npy.006",
+          1971322880,
+          "138203baff172a63e9409c98d7709824514fa66298cb51b8f387088d26b7b647",
+          923565870
+        ],
+        [
+          "imagenet12-weights-31.npy.007",
+          1695259656,
+          "bc43684527b942a142556ae5a3c5c1946e59902e9f0c12206b3713a6b27fd067",
+          923570452
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/inventory-transfer/factors/weights-32.npy",
+      "size": 15495044112,
+      "sha256": "604a9bd5d32d0a47687b9e76296a2164e79f00da318b70d66152b715780097cb",
+      "parts": [
+        [
+          "imagenet12-weights-32.npy.000",
+          1971322880,
+          "05a85105634a8bd3363778f73fdad2d1edacbb97c6c9370f7db0c948dafc5686",
+          923327089
+        ],
+        [
+          "imagenet12-weights-32.npy.001",
+          1971322880,
+          "39f5a40b87f3c1358d1077151a76b072aecffb540174f227458495b6cb8c981c",
+          923332148
+        ],
+        [
+          "imagenet12-weights-32.npy.002",
+          1971322880,
+          "f34ab70078ee82f95a04293bf6803ed3d53124876253aebd32564b4b9228b35b",
+          923392385
+        ],
+        [
+          "imagenet12-weights-32.npy.003",
+          1971322880,
+          "b3970f0503cce2c46ea2a562ff8bfd1842ca750e197c0b35cc076787f25fc06b",
+          923397664
+        ],
+        [
+          "imagenet12-weights-32.npy.004",
+          1971322880,
+          "c70e31fbc8498c49b3777a885d1b08a80a7d74f4b0f12d83ad4e111d7912d9cb",
+          923455177
+        ],
+        [
+          "imagenet12-weights-32.npy.005",
+          1971322880,
+          "23c8f0938dabc8c7857c71887e95e45f69064b13bbb8810bf9fecc4493a1bfa2",
+          923460253
+        ],
+        [
+          "imagenet12-weights-32.npy.006",
+          1971322880,
+          "dea6ff0dc2494a9717530398515a33a1122092e840b7c2abba817b3a83768c3c",
+          923465129
+        ],
+        [
+          "imagenet12-weights-32.npy.007",
+          1695783952,
+          "1d72f7e2414ae667b58a2b9771f53f9fac5058024d8710ea36c3c677b35d622d",
+          923470624
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/inventory-transfer/factors/weights-33.npy",
+      "size": 15497665592,
+      "sha256": "a840ecd8d60425cfac3ec457fa53d29e1bce643f816dcd992f0e4d3e5cba33d4",
+      "parts": [
+        [
+          "imagenet12-weights-33.npy.000",
+          1971322880,
+          "4d87c31b138372e58b0f3f2414feae511ed20246b8f0309f03b285366b5c7969",
+          923270865
+        ],
+        [
+          "imagenet12-weights-33.npy.001",
+          1971322880,
+          "75f14d50505b6b9f95be19fa6e4a8c3ddb229b1f01128fa2e079aa84791d1368",
+          923278524
+        ],
+        [
+          "imagenet12-weights-33.npy.002",
+          1971322880,
+          "651b617a1ac4ee9c543cb60c2bdeca2344b7f0396231d34f97e4e9be138bbf44",
+          923283321
+        ],
+        [
+          "imagenet12-weights-33.npy.003",
+          1971322880,
+          "e0951e97cff1adcacf6ee3f53f804860bff9863e75f028f1560c081869b05cbe",
+          923288546
+        ],
+        [
+          "imagenet12-weights-33.npy.004",
+          1971322880,
+          "09472d951bd9aa866c97f0cd183ba3625e1a55b655241d21e139bcda45027df9",
+          923299443
+        ],
+        [
+          "imagenet12-weights-33.npy.005",
+          1971322880,
+          "70cf7b627fbcbf2b3d2c6d1c03dc9a5153dd36c286144449df3e5e232af72c7c",
+          923304451
+        ],
+        [
+          "imagenet12-weights-33.npy.006",
+          1971322880,
+          "b24db2165c2a1f17bde6e70f5753d136cb02cf160ad491f92d89e1a04fdec81f",
+          923310857
+        ],
+        [
+          "imagenet12-weights-33.npy.007",
+          1698405432,
+          "445fec1e1bd6207037941b8ebb25479f3cb8c42ccacfb15aad8ffa6e934dba95",
+          923396601
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/inventory-transfer/factors/weights-34.npy",
+      "size": 15495568408,
+      "sha256": "00a2893bfdebae3f7392c0fdc6e0665ba4afb5b78fcf88bef355e0e92ed97c7e",
+      "parts": [
+        [
+          "imagenet12-weights-34.npy.000",
+          1971322880,
+          "97b56f170b5283e3a837cc8da64b13b1f0edd583bf5598cc04b262ce3a8699ba",
+          923267802
+        ],
+        [
+          "imagenet12-weights-34.npy.001",
+          1971322880,
+          "804d5d25acd5b7da683fa77161bd55686929257c29455acdf0f5b5be3ef7c35c",
+          923273909
+        ],
+        [
+          "imagenet12-weights-34.npy.002",
+          1971322880,
+          "ce86cb3c52dcdab39a336c4028a9082e74d088cb5dcba3cdbc4bc90cac9cd617",
+          923278325
+        ],
+        [
+          "imagenet12-weights-34.npy.003",
+          1971322880,
+          "dea3a82d74dd2dd055d8535d4c913e6544148ef6b8291f571e62f105e9f995da",
+          923283293
+        ],
+        [
+          "imagenet12-weights-34.npy.004",
+          1971322880,
+          "723bed8db025eebf8476106455e3619194aeb5bc4b1664395a83adf790afb92d",
+          923370619
+        ],
+        [
+          "imagenet12-weights-34.npy.005",
+          1971322880,
+          "be5d37aa78c757821a1e4534f2f90313c9326a747b35a1fb3fecc40e9a293709",
+          923375893
+        ],
+        [
+          "imagenet12-weights-34.npy.006",
+          1971322880,
+          "10f73369024b35abd4c1f5d44e819eab9e39dd0ac8cf0ab51425fd969300dec5",
+          923381993
+        ],
+        [
+          "imagenet12-weights-34.npy.007",
+          1696308248,
+          "22afcd2a844f991a3b059d421542d81b24b4dae1b8770135cd7100b4364724cb",
+          923387754
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/inventory-transfer/factors/weights-35.npy",
+      "size": 15495568408,
+      "sha256": "8638f290bf911325cb3c8eaa65badf93876889219ddb034502e4703139883392",
+      "parts": [
+        [
+          "imagenet12-weights-35.npy.000",
+          1971322880,
+          "a23c5d3edd7549dab0a7cecde9642e8f0d630fcc763676f1e08349c424992006",
+          923267890
+        ],
+        [
+          "imagenet12-weights-35.npy.001",
+          1971322880,
+          "47228faed583d3c12316a1e557e46b2495f38520be34c476ad0d3be259e31e02",
+          923273344
+        ],
+        [
+          "imagenet12-weights-35.npy.002",
+          1971322880,
+          "43d5ffa3f8a12c13aad7afcc1017a60f7492802f09fedabbe7bab6c10603bffb",
+          923279122
+        ],
+        [
+          "imagenet12-weights-35.npy.003",
+          1971322880,
+          "f68e47886729d9e9d6d29ce548257cc91de7baa973304b780b6d49b4a90a9ad2",
+          923343011
+        ],
+        [
+          "imagenet12-weights-35.npy.004",
+          1971322880,
+          "c0f1c31991cea998d35f2db24606d19cf9e47f741c05063130a59a3ddda0171a",
+          923349099
+        ],
+        [
+          "imagenet12-weights-35.npy.005",
+          1971322880,
+          "8b214048f56e8a87506e94ea68e6a99dd842a0d9f5df7d1bc1a4caa5357894fd",
+          923355711
+        ],
+        [
+          "imagenet12-weights-35.npy.006",
+          1971322880,
+          "addf521faa4a1c99f9467155181de325b5bec2e41bccf0da35b68b2f85a63a1d",
+          923361036
+        ],
+        [
+          "imagenet12-weights-35.npy.007",
+          1696308248,
+          "b6e301bbd2f6c1f5ab470542a7552c21eaba2e462bb8acededeed46ed206c3cc",
+          923366760
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/inventory-transfer/factors/weights-36.npy",
+      "size": 15496617000,
+      "sha256": "005ea0db1bcc47a050e0e3b23d2d0889643aac322378f044cb2ebf22eb596ab5",
+      "parts": [
+        [
+          "imagenet12-weights-36.npy.000",
+          1971322880,
+          "54788db7b233a1734a2b3db5b183e9a2930e8fb5b9f9552f25ff604b0a57f551",
+          923264679
+        ],
+        [
+          "imagenet12-weights-36.npy.001",
+          1971322880,
+          "1fa0d05a7a816d04c6a1250b7ec462de9881b6282c6c6db640f841c4cd4943e7",
+          923270357
+        ],
+        [
+          "imagenet12-weights-36.npy.002",
+          1971322880,
+          "5fc9d7f6928e3097e7fe072bddfd958e6394eed8e9486a082b28acfe92575074",
+          923347302
+        ],
+        [
+          "imagenet12-weights-36.npy.003",
+          1971322880,
+          "2af87a6b9cce7a4c433a9eddff24903a7f82049fc4da9da5da05a2293a14fe7f",
+          923353087
+        ],
+        [
+          "imagenet12-weights-36.npy.004",
+          1971322880,
+          "565bb207d8914b611add9c1809403f7869b30258ed4e7b06eec5df98f7a824c4",
+          923366168
+        ],
+        [
+          "imagenet12-weights-36.npy.005",
+          1971322880,
+          "0e7bbcc0b1bff3b8be9bc9b73f930b73be70d431a01af7a3057287c019fba977",
+          923373396
+        ],
+        [
+          "imagenet12-weights-36.npy.006",
+          1971322880,
+          "df6a229750f4be9fa9a364a515db74f4c1c21edca1796b655c059de879a31a4b",
+          923378744
+        ],
+        [
+          "imagenet12-weights-36.npy.007",
+          1697356840,
+          "595c4a32922223507b9223390c69fd9b285f3992fe06b454e83b485caccb02ec",
+          923385250
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/inventory-transfer/factors/weights-37.npy",
+      "size": 15497141296,
+      "sha256": "aaa93ff2bd8f89dc0bdef6c4f3f0e2727896130d29f1b919627a99087e0bfadb",
+      "parts": [
+        [
+          "imagenet12-weights-37.npy.000",
+          1971322880,
+          "02b787435427e7d8e55de78c1a0abdb54c383fba20097fabd6ca3b484787c2e7",
+          923264676
+        ],
+        [
+          "imagenet12-weights-37.npy.001",
+          1971322880,
+          "fd9429aba4ae12567ad9d1edf7a01cc800bd59b90fbf64b9a83779fcbb3e36d5",
+          923270252
+        ],
+        [
+          "imagenet12-weights-37.npy.002",
+          1971322880,
+          "34d94a1189b5e7892d5fd0b851d599e78a1aaca1c98115877390ac4d7c2cff8f",
+          923347306
+        ],
+        [
+          "imagenet12-weights-37.npy.003",
+          1971322880,
+          "63b5ec8b323ba065c4393978664a6977d0e110e1c0f3aa9c78485fb743e19f55",
+          923399335
+        ],
+        [
+          "imagenet12-weights-37.npy.004",
+          1971322880,
+          "6ceb0b424477223b62c9e291ac92fb763ba57752bac7d76048951e0aca95016b",
+          923404672
+        ],
+        [
+          "imagenet12-weights-37.npy.005",
+          1971322880,
+          "c6b35b21f31c76517765696730c345b45b844b5debda4cb6c6bf9f3937d2a6be",
+          923410617
+        ],
+        [
+          "imagenet12-weights-37.npy.006",
+          1971322880,
+          "2b0236912bde1eb91cfa5e6fd05ccac986822d994cca24079f7f02c7b477c60b",
+          923414949
+        ],
+        [
+          "imagenet12-weights-37.npy.007",
+          1697881136,
+          "24adc3d0b8a795fd513812952d8d51172407a3212f2490142e7d5723639950f6",
+          923420247
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/inventory-transfer/factors/weights-38.npy",
+      "size": 15497665592,
+      "sha256": "0e4efe0912cfa8a32ff824cfa3f5084cebf23cef172b3f140efcff25a9c25e1a",
+      "parts": [
+        [
+          "imagenet12-weights-38.npy.000",
+          1971322880,
+          "bab5f4f38e0860e7cf9ccb3228ae19ea97164c1abe6a5560d074317a15646925",
+          923261194
+        ],
+        [
+          "imagenet12-weights-38.npy.001",
+          1971322880,
+          "3aced4a2af52b361efdc5f2bcd67997c76cdcb29e197af22009ce2abc8ff8660",
+          923267297
+        ],
+        [
+          "imagenet12-weights-38.npy.002",
+          1971322880,
+          "8da016df6aad2b80c1d4fa8cdc652e3682e48932ca8aa00343a34665212219b0",
+          923272580
+        ],
+        [
+          "imagenet12-weights-38.npy.003",
+          1971322880,
+          "bb9f833af348896a45b9038e70daae3b666a3daa61d8b95fbec0e8b9dbcf526e",
+          923277824
+        ],
+        [
+          "imagenet12-weights-38.npy.004",
+          1971322880,
+          "3c5f60e889a59a667269e9a046e832a69919617df75571b6db29739c75c0cade",
+          923341536
+        ],
+        [
+          "imagenet12-weights-38.npy.005",
+          1971322880,
+          "abf829bfb8e1bdb1005b9a09f58d58398d81b1e81a9f2f141277e6cc51c3bc5f",
+          923394215
+        ],
+        [
+          "imagenet12-weights-38.npy.006",
+          1971322880,
+          "dd66d336e7a99dcfeefb2b67567385da501dea6a15a38a19f25ec4e4bfe25e88",
+          923398755
+        ],
+        [
+          "imagenet12-weights-38.npy.007",
+          1698405432,
+          "ac069790f81433ccfeba0db5033f71df7531031dc1888c553d045e8d142cdf61",
+          923405632
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/inventory-transfer/factors/weights-39.npy",
+      "size": 15498714184,
+      "sha256": "b0211e1b92434791947d3f43aa1f9603b63a645f74d1a33286483c8404c0a383",
+      "parts": [
+        [
+          "imagenet12-weights-39.npy.000",
+          1971322880,
+          "4c9cb4796cab6e2a8ce58c700edaee42ef3b05e18b3b1b5be9433e0824fa7223",
+          923324222
+        ],
+        [
+          "imagenet12-weights-39.npy.001",
+          1971322880,
+          "a0e640a350271144d085b221ea9d5f5db6ea1294cdc45e329a2205ca4e1b126f",
+          923328368
+        ],
+        [
+          "imagenet12-weights-39.npy.002",
+          1971322880,
+          "6b569d3c0201cead1575243b4191b003097fb379630846a2eda44658c5ac4d57",
+          923333203
+        ],
+        [
+          "imagenet12-weights-39.npy.003",
+          1971322880,
+          "0a9af99d8bfd17d4e9cf318335a347fc3041a3b91ccaa392a00d260406f816db",
+          923337894
+        ],
+        [
+          "imagenet12-weights-39.npy.004",
+          1971322880,
+          "9fb0ccac1f846b97e72fe25d758e7163995e7479c8e36af5b3753fcc1839dcbd",
+          923345242
+        ],
+        [
+          "imagenet12-weights-39.npy.005",
+          1971322880,
+          "5a0e3a4bab428e7648bdeba8dad74047531fbf4af19a28e86873946d3e19b0bc",
+          923357062
+        ],
+        [
+          "imagenet12-weights-39.npy.006",
+          1971322880,
+          "bcb14bdd9dfc0780653695b1a49071b57d2f9551b608f5fd3e720559a812dccf",
+          923369291
+        ],
+        [
+          "imagenet12-weights-39.npy.007",
+          1699454024,
+          "846e14e347e2d4883e4c1dc52845f72d0dd0c45121dece524b519929c644d6ff",
+          923373799
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/population-transfer/factors/weights-00.npy",
+      "size": 16777472128,
+      "sha256": "2df5fd4a5b3a006885431ac3d4c160baed07aec0ef46c968d0b806a4184adb92",
+      "parts": [
+        [
+          "imagenet12-weights-00.npy.000",
+          1971322880,
+          "ea0136e67f4ec321d0ebdaa0d6ed838d3fc691024873dda4fada5bdc07e7d549",
+          923204825
+        ],
+        [
+          "imagenet12-weights-00.npy.001",
+          1971322880,
+          "2cda8adb308ad411ea384c072eb9022062f6fbee6cb552a3896337fcbcbd01e1",
+          923210508
+        ],
+        [
+          "imagenet12-weights-00.npy.002",
+          1971322880,
+          "63865ed4a3fe6502c527c9a1d8e057b0500d3209d2ffa376fd02e8cd02b11145",
+          923214991
+        ],
+        [
+          "imagenet12-weights-00.npy.003",
+          1971322880,
+          "0ce89432ffc8a96453b07c9f38df257374840c4b7e9452b3fdf5bbcd04b91cda",
+          923220043
+        ],
+        [
+          "imagenet12-weights-00.npy.004",
+          1971322880,
+          "24b3a5a95c01c87e5e8660c196905ba793fa45a9436b894ba64a6cb8fd65422f",
+          923224934
+        ],
+        [
+          "imagenet12-weights-00.npy.005",
+          1971322880,
+          "a8694745ae1f0c54b44db5752e460e1f369ddd6f29111005831b043f817e8bbf",
+          923231485
+        ],
+        [
+          "imagenet12-weights-00.npy.006",
+          1971322880,
+          "106ff0f19c6348fae5953a62ea7befd82b213b2f81f35ec07f55e4b8b39ab875",
+          923236774
+        ],
+        [
+          "imagenet12-weights-00.npy.007",
+          1971322880,
+          "06091aa83be53069ca79a73ce37e025f9b41f4932647f552626c665a7324e077",
+          923302987
+        ],
+        [
+          "imagenet12-weights-00.npy.008",
+          1006889088,
+          "e62def9075d503cb1c5a9787e422bc020c03c50d2cf19e28e2cbe0f67f70ca8a",
+          923307940
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/population-transfer/factors/weights-01.npy",
+      "size": 16777472128,
+      "sha256": "1403019ea45435bb84a8c46d42268b2f47d1aed725e83dfff1f32ecc229d7ce1",
+      "parts": [
+        [
+          "imagenet12-weights-01.npy.000",
+          1971322880,
+          "ad2b42bb735ba752e5f49fa6e329d674af26424889c37f6e6c3685349694b851",
+          923204811
+        ],
+        [
+          "imagenet12-weights-01.npy.001",
+          1971322880,
+          "d569691837d6d88a6fdb69e6cfb5f50dba684910b8beffbedb347c9b0b4a1f79",
+          923211613
+        ],
+        [
+          "imagenet12-weights-01.npy.002",
+          1971322880,
+          "4f8ca1decf1163a95e293203a50c29be42e4b632aa0f8df76143e0c49b212939",
+          923270040
+        ],
+        [
+          "imagenet12-weights-01.npy.003",
+          1971322880,
+          "e69711c2454787844d67d83a7145db8a1c680c5347f9a14f7afc0a21ed842946",
+          923275075
+        ],
+        [
+          "imagenet12-weights-01.npy.004",
+          1971322880,
+          "9238a6add2b0f11065919ad3d6eddcb1e1a5f49b3bfbac8bf0c63538d162a34f",
+          923280638
+        ],
+        [
+          "imagenet12-weights-01.npy.005",
+          1971322880,
+          "bfcf5259a8f80ac3222d00a689aac7240742340707705afcf08a8a3b00919018",
+          923284860
+        ],
+        [
+          "imagenet12-weights-01.npy.006",
+          1971322880,
+          "4686d8fb50131a6e5aedc32e050749bfd8f935228e55a235f92d69fbf247c309",
+          923289836
+        ],
+        [
+          "imagenet12-weights-01.npy.007",
+          1971322880,
+          "3b9cab7c89da753f4ca969c215993ca41c58f005bdc0b1b88c7bcdd28915f74a",
+          923295071
+        ],
+        [
+          "imagenet12-weights-01.npy.008",
+          1006889088,
+          "7fd831ae5382bcdf06ea67cd21c6ec4a914b17bdb86bb5532dfe309de2046601",
+          923300096
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/population-transfer/factors/weights-02.npy",
+      "size": 16777472128,
+      "sha256": "2cd1e511faa57a6c87abb43a5c66cf918d1277734ed8b1e0c46bf0ecfda4f210",
+      "parts": [
+        [
+          "imagenet12-weights-02.npy.000",
+          1971322880,
+          "30e8bcfb3010c56853ee4fbcf3f90a1689e8609fc80cbe781f9b17b84ca1d850",
+          923204841
+        ],
+        [
+          "imagenet12-weights-02.npy.001",
+          1971322880,
+          "e9a9579b2d99b071ae70a6804f01701c1fa5ae9ad306fdece82529c87017a0aa",
+          923210606
+        ],
+        [
+          "imagenet12-weights-02.npy.002",
+          1971322880,
+          "062279c636db3a7635b1a3e1e18feef964013538dccb3c3e0bf84314f9a09cd5",
+          923215442
+        ],
+        [
+          "imagenet12-weights-02.npy.003",
+          1971322880,
+          "bd34beee3025da1a0a0c58ffd83b514cc606648afaa090e258fa8817f059d523",
+          923221228
+        ],
+        [
+          "imagenet12-weights-02.npy.004",
+          1971322880,
+          "1e671761b83ce2f4ee247ea927efb3c0f851d815a4196f0d96e185d3f2c631c7",
+          923232078
+        ],
+        [
+          "imagenet12-weights-02.npy.005",
+          1971322880,
+          "7aa2a73cb1e241c37839adfd32dc2dce78119ddb1b63cce17f86dbbab1e67218",
+          923238273
+        ],
+        [
+          "imagenet12-weights-02.npy.006",
+          1971322880,
+          "5481009c556e50b6dfdb02ef40f3a157ae8a6639109c9f3b4dc9631f97bdcf01",
+          923303923
+        ],
+        [
+          "imagenet12-weights-02.npy.007",
+          1971322880,
+          "94a5ac9f65ec256a61f99e85ef743c7ff40d775a598b323d82acc47511e6c499",
+          923308851
+        ],
+        [
+          "imagenet12-weights-02.npy.008",
+          1006889088,
+          "e889645e14b7039204f3dff0097580c20ed30f69a9d175f3578b2b5dbe505052",
+          923313787
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/population-transfer/factors/weights-03.npy",
+      "size": 16777472128,
+      "sha256": "f7901e135cae548bc1a6ba49323e3d3d2210c513f285d06526c9b76396945783",
+      "parts": [
+        [
+          "imagenet12-weights-03.npy.000",
+          1971322880,
+          "fa9ba813cdf5ec92c3b4a634b26f45f806a352bbe68ef0c74c1488f472edc0df",
+          923204815
+        ],
+        [
+          "imagenet12-weights-03.npy.001",
+          1971322880,
+          "15d5dc5fba01f0ae192b0ee4244fbc637368261460de2e71e1fd59d2de6880e6",
+          923210600
+        ],
+        [
+          "imagenet12-weights-03.npy.002",
+          1971322880,
+          "f52bc970eb89a522807becd1773764bf554d98ba240d40051b52008891166313",
+          923215770
+        ],
+        [
+          "imagenet12-weights-03.npy.003",
+          1971322880,
+          "9f400f759280156ca1267b7e40aadb0aa131107bcbd905bacef3984a10354c05",
+          923221029
+        ],
+        [
+          "imagenet12-weights-03.npy.004",
+          1971322880,
+          "6a86a32c740779f8ab9d212eb9169085bf075224635cadd6f87a1ea72f6fb3a2",
+          923282318
+        ],
+        [
+          "imagenet12-weights-03.npy.005",
+          1971322880,
+          "e711f762f3d8349ea357e4936c17673ed4d99483755d88393d47c8c019bed25f",
+          923287186
+        ],
+        [
+          "imagenet12-weights-03.npy.006",
+          1971322880,
+          "4028ea743522e79169ef8f55dbdf7350cde7678aa18f991b66f5e20cc3e00c97",
+          923295783
+        ],
+        [
+          "imagenet12-weights-03.npy.007",
+          1971322880,
+          "255f0cffe4109059d512d94d473ded224dac407d079201cdccd05142ff4d8a9a",
+          923301055
+        ],
+        [
+          "imagenet12-weights-03.npy.008",
+          1006889088,
+          "d8c3576ed58777db478c3b609d479441960d800718ac5755681f43051bed990b",
+          923424697
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/population-transfer/factors/weights-04.npy",
+      "size": 16777472128,
+      "sha256": "6ec231679b7bc60ff177c9d6cfb46f29cc6077af3d91dfa196c19a01410d4a29",
+      "parts": [
+        [
+          "imagenet12-weights-04.npy.000",
+          1971322880,
+          "9597a4701d531ab31fc5e99a5be603ce691b32170a5074107bab3fb07130517e",
+          923204824
+        ],
+        [
+          "imagenet12-weights-04.npy.001",
+          1971322880,
+          "b0cf5d05a95f0f9b962a2d63afe73bfd9a14f511a78690b9881c4ca33d8d6d0c",
+          923211596
+        ],
+        [
+          "imagenet12-weights-04.npy.002",
+          1971322880,
+          "7bc26c78c9844927b83f1151a7e1c98a34b94770a2864f28639c43f18edadeae",
+          923216545
+        ],
+        [
+          "imagenet12-weights-04.npy.003",
+          1971322880,
+          "83ce5e853b93bb18fb6cd59d746fa6b3e517dc7183bfcc8f820baa384ba59a1a",
+          923224063
+        ],
+        [
+          "imagenet12-weights-04.npy.004",
+          1971322880,
+          "bb7e15c4bfd692991849b46e27892c261b7542c52df0b51b6303880e58baed21",
+          923231575
+        ],
+        [
+          "imagenet12-weights-04.npy.005",
+          1971322880,
+          "3e342323b49df5cd8d2128525269a3349000f1a31e53ddcea8b587ea9ccbbdbe",
+          923236573
+        ],
+        [
+          "imagenet12-weights-04.npy.006",
+          1971322880,
+          "0e253a06ad51c806a651b5aef366c36bc2a27ca525fdc7eb19c1fff9f428060c",
+          923301845
+        ],
+        [
+          "imagenet12-weights-04.npy.007",
+          1971322880,
+          "67298b3069060e431b211911035279790728cdcec8276620c6ea87df2a13a1f0",
+          923307598
+        ],
+        [
+          "imagenet12-weights-04.npy.008",
+          1006889088,
+          "6f03f866c55d9119cf5183a641ab4035ba8d2b925c6a9dab1734ecfc4436efff",
+          923424246
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/population-transfer/factors/weights-05.npy",
+      "size": 16777472128,
+      "sha256": "a24cb00ed7717297095bad04045232775b41fc0dd7603269108954a2b1ebd6d9",
+      "parts": [
+        [
+          "imagenet12-weights-05.npy.000",
+          1971322880,
+          "fa4a71c6de8df7bcc68e8061f168bc0f804cdf931ac5e1b25d6b6cd718c0befc",
+          923204822
+        ],
+        [
+          "imagenet12-weights-05.npy.001",
+          1971322880,
+          "eef84ba8454a047d130c637b93ab93bb09086682ff3596131aa47afe38d9afdc",
+          923211725
+        ],
+        [
+          "imagenet12-weights-05.npy.002",
+          1971322880,
+          "b39869ed5aaf7dbcde28680b3fdac5944f2c8e2cee92a75be6e3940ab4da52d5",
+          923266206
+        ],
+        [
+          "imagenet12-weights-05.npy.003",
+          1971322880,
+          "5f948a7bb0217c83e722527130911e3ae0c28f7329288d27d44cf687be9f5229",
+          923271280
+        ],
+        [
+          "imagenet12-weights-05.npy.004",
+          1971322880,
+          "e53a2ed9ae46a669a7c9394f27f03f78c1720ccd5b986d2d3aa20285723a57e0",
+          923275857
+        ],
+        [
+          "imagenet12-weights-05.npy.005",
+          1971322880,
+          "8b08295f15da16f426a2f519af075d15ce5bde96a433a9767921403f795b9b63",
+          923280712
+        ],
+        [
+          "imagenet12-weights-05.npy.006",
+          1971322880,
+          "a8469ed31229b8dd7d8d44c05d3387f0dc456ac66e8cd4a4a07a16ddfd5668ab",
+          923284977
+        ],
+        [
+          "imagenet12-weights-05.npy.007",
+          1971322880,
+          "31d22d843e4bfa4994b2d4e6c7f375eb8bf429f4dfcdfadb2556d3f558a96821",
+          923290509
+        ],
+        [
+          "imagenet12-weights-05.npy.008",
+          1006889088,
+          "6b2d8f1afa8e1088b5e206d36c4d3eb2acc88164ce4b2c099866c403d2835205",
+          923296508
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/population-transfer/factors/weights-06.npy",
+      "size": 16777472128,
+      "sha256": "583c3fdc2d5c789913bd10f9bc4263ab230d89f626e5e1d9747b935447ae31be",
+      "parts": [
+        [
+          "imagenet12-weights-06.npy.000",
+          1971322880,
+          "4e36f26f01d4fe14a9fe6df791255f6a839f475ef96b16ab3513b498c2c06c13",
+          923204794
+        ],
+        [
+          "imagenet12-weights-06.npy.001",
+          1971322880,
+          "8ef37db2bdec51c06748c5d298e27e1cd11694c09bd24f37ea6cb21214fd39cc",
+          923213039
+        ],
+        [
+          "imagenet12-weights-06.npy.002",
+          1971322880,
+          "22f972d3b5dd158416bc367d7f2143a8d9aed5419f96a1ae2dc98c1c0ff7ac03",
+          923218262
+        ],
+        [
+          "imagenet12-weights-06.npy.003",
+          1971322880,
+          "a77ff3e793eb60d185c74b1a2a709abacdfe44ff7a306fdd9b4996a80c2b2b50",
+          923223536
+        ],
+        [
+          "imagenet12-weights-06.npy.004",
+          1971322880,
+          "434b191889b51c499309d5cb50853eae19cde68506586198f07a191d132545d2",
+          923228939
+        ],
+        [
+          "imagenet12-weights-06.npy.005",
+          1971322880,
+          "0b0c94ed2fd4f25c9153d1adc77d9a3b1fd931ae6d63a74cb426af92172a1f3f",
+          923234069
+        ],
+        [
+          "imagenet12-weights-06.npy.006",
+          1971322880,
+          "b5512f6662e1452a79ac50eaa29c5d4338024f077f1f8cc00401a9e17ac68b7a",
+          923298118
+        ],
+        [
+          "imagenet12-weights-06.npy.007",
+          1971322880,
+          "917d30ae44964a06bc933717139de9a9ee480b0a28c49fb463d9326379436457",
+          923303605
+        ],
+        [
+          "imagenet12-weights-06.npy.008",
+          1006889088,
+          "c0a84e7ebd0ec16b2c0abc67578f1c6e329e1c32f9fbec56aa4138743d9e34c4",
+          923308016
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/population-transfer/factors/weights-07.npy",
+      "size": 16777472128,
+      "sha256": "f4e61fef5b18524c5685ee8f8070b484226b3113b6934872112d388c26db089c",
+      "parts": [
+        [
+          "imagenet12-weights-07.npy.000",
+          1971322880,
+          "9208b9e0df1c0d38d1738d801ded68e03d53260bdb9d99b75ec5a981f086ac93",
+          923304103
+        ],
+        [
+          "imagenet12-weights-07.npy.001",
+          1971322880,
+          "c407ee91d5866a58a8e7266505fec25e092488030b38fcace1a453d7ea67df24",
+          923363022
+        ],
+        [
+          "imagenet12-weights-07.npy.002",
+          1971322880,
+          "55f443d5cebe8a41101100038edbb503a7102b12826df54c78696c3c6e265cb0",
+          923368911
+        ],
+        [
+          "imagenet12-weights-07.npy.003",
+          1971322880,
+          "96a6ae4d99027f49d1522e57b4c450f99b831ea03ed3434400e35d4ca4919bdf",
+          923424314
+        ],
+        [
+          "imagenet12-weights-07.npy.004",
+          1971322880,
+          "5d7f042f00fc0e011be1b9c4537a665f35acde6761aa3928ae1e5f23a664fff2",
+          923431032
+        ],
+        [
+          "imagenet12-weights-07.npy.005",
+          1971322880,
+          "5b732005e162d9404afee3e2711310b15055e65fd2ca33374bdbd0588bf41f45",
+          923437149
+        ],
+        [
+          "imagenet12-weights-07.npy.006",
+          1971322880,
+          "988cba9d4c7e0414273d13c9dac43c740b60c83de337b38a02ef31bfe4e371e5",
+          923515852
+        ],
+        [
+          "imagenet12-weights-07.npy.007",
+          1971322880,
+          "9c44996746962cd36462ffcdb8dd07c7203fb1eca6bcc2696bd63d2f92a8eb62",
+          923521214
+        ],
+        [
+          "imagenet12-weights-07.npy.008",
+          1006889088,
+          "ab0c4c1c91335481e5315ce7b227005903c760eeae8bd4f81c8cb2d6f1675925",
+          923525541
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/population-transfer/factors/weights-08.npy",
+      "size": 16777472128,
+      "sha256": "2f7260a20b7e432944e9ed35d092c79ca482b2c598b8c7f087560a3382595c80",
+      "parts": [
+        [
+          "imagenet12-weights-08.npy.000",
+          1971322880,
+          "1fb38f650ad179025e0e293e533389deb7f77fef105b810b24e9c2e5977acdf8",
+          923315245
+        ],
+        [
+          "imagenet12-weights-08.npy.001",
+          1971322880,
+          "e6c34e38b0f5832be94a1a326229084c4452c6b09796a2be4ade005838a4171a",
+          923320186
+        ],
+        [
+          "imagenet12-weights-08.npy.002",
+          1971322880,
+          "008843c69b8a5f25e86d7cb7c912105e71b9d1ad8f4d0f9c86b877f4f16ecfbf",
+          923424358
+        ],
+        [
+          "imagenet12-weights-08.npy.003",
+          1971322880,
+          "0fdc1b76f8a42b3056f529a88c374c40669f2f0438015494431ee92400c9fd1d",
+          923430610
+        ],
+        [
+          "imagenet12-weights-08.npy.004",
+          1971322880,
+          "5417b4d3bbcdce3fe587cc6dc95084fad6f803dbae72f86f2c5e855c0916b2f1",
+          923437649
+        ],
+        [
+          "imagenet12-weights-08.npy.005",
+          1971322880,
+          "b27e853dd16c09f978d600d8524abc6e0b2f3da99deb9d8833eb3f37cfef5723",
+          923442882
+        ],
+        [
+          "imagenet12-weights-08.npy.006",
+          1971322880,
+          "79ecf23df70160a801c8c2f775dffd9c6096c99a779aab644c9236ff1840fdaf",
+          923447560
+        ],
+        [
+          "imagenet12-weights-08.npy.007",
+          1971322880,
+          "b8d9cfaf88d169c418f547bab8191dbaf2cbdd148c3debe61fb591330dd17f95",
+          923453181
+        ],
+        [
+          "imagenet12-weights-08.npy.008",
+          1006889088,
+          "96c9fe3bf435e1d29d3a3714e258616d77a1decb82dab0290b2e44ee7da29936",
+          923458844
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/population-transfer/factors/weights-09.npy",
+      "size": 16777472128,
+      "sha256": "e58d714f279e1d9c9739d40487705abe770cfc54b51f5997e6f8f63116837681",
+      "parts": [
+        [
+          "imagenet12-weights-09.npy.000",
+          1971322880,
+          "757402db1367b208973505909efdd7b9b2da0e24ee18b35811996c5765780bfb",
+          923315419
+        ],
+        [
+          "imagenet12-weights-09.npy.001",
+          1971322880,
+          "e3de768f13ced6898c5bbcb4cb494d5a160097738a1c69fa43b311790f6377a1",
+          923320569
+        ],
+        [
+          "imagenet12-weights-09.npy.002",
+          1971322880,
+          "285dabdadb1bc4c5a15076ba572354dd894c387be8e5967c70e7da187c54a1bf",
+          923325143
+        ],
+        [
+          "imagenet12-weights-09.npy.003",
+          1971322880,
+          "5140772b69dc03f0297cb69e834e0c5b9e2a98ade3f0e416d371b6803b31e2c2",
+          923424379
+        ],
+        [
+          "imagenet12-weights-09.npy.004",
+          1971322880,
+          "535553950f9d34b9440a721f1b3d56453dbf8e39ba38ea9b49ff0bd99abfc35c",
+          923430902
+        ],
+        [
+          "imagenet12-weights-09.npy.005",
+          1971322880,
+          "712cffcf547533f8280f4fedc4590293630a659d9fe4a97bb750d8f3898baca8",
+          923438348
+        ],
+        [
+          "imagenet12-weights-09.npy.006",
+          1971322880,
+          "54636bfb34164000cb5fa7d7cbfe06b122f7f2e1b859e3752dc890df75a9a040",
+          923443338
+        ],
+        [
+          "imagenet12-weights-09.npy.007",
+          1971322880,
+          "c7b53085978cf7a7b4a8d650b0daf9417bc231c87186c49956922ceb1f119880",
+          923515505
+        ],
+        [
+          "imagenet12-weights-09.npy.008",
+          1006889088,
+          "dc0e20ced8a33987463c39d990f9a2d77b79bc3b66ad6f2ead5398271651e19e",
+          923520990
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/population-transfer/factors/weights-10.npy",
+      "size": 16777472128,
+      "sha256": "013a7987c0e1aa305f261c3adca25fb37973b87e2a036eedb92b39f3d05f85ad",
+      "parts": [
+        [
+          "imagenet12-weights-10.npy.000",
+          1971322880,
+          "bbcc8017ddceb51b17ef6af22372d9908432e3edc7edbfcda59e2be9ebef57e9",
+          923424372
+        ],
+        [
+          "imagenet12-weights-10.npy.001",
+          1971322880,
+          "e5070b28f7b4e17712405b1d47749d522d64a918b6c3b91bf4855e34abfdd5e0",
+          923431039
+        ],
+        [
+          "imagenet12-weights-10.npy.002",
+          1971322880,
+          "1208ffdae901e62d1c601c1d273971731824d5adec52cb1bf8a3b44838a44857",
+          923438083
+        ],
+        [
+          "imagenet12-weights-10.npy.003",
+          1971322880,
+          "4e3f41941bdab1d58d0b8e29a2661fd8e6d5cfb4f432acffe3f5597a1976a51b",
+          923443953
+        ],
+        [
+          "imagenet12-weights-10.npy.004",
+          1971322880,
+          "eb2d6bf10d4d0b7df8ec65f8c39535aff0022131fa8c7491b9f236cbc6f439ad",
+          923449269
+        ],
+        [
+          "imagenet12-weights-10.npy.005",
+          1971322880,
+          "6f23635a260970ec0de9bbbb55a1aafad9c389e7e6d273d5dd56757161af1b2c",
+          923453744
+        ],
+        [
+          "imagenet12-weights-10.npy.006",
+          1971322880,
+          "8b13ad0f5a1d2b52a15445e478b9ff51ab9c52755dbd22ebc25e65441a966b82",
+          923459192
+        ],
+        [
+          "imagenet12-weights-10.npy.007",
+          1971322880,
+          "16f87d0ee2b056a87e53195c57779e25738fd116d83191e4d7eebb8aa37dee32",
+          923544750
+        ],
+        [
+          "imagenet12-weights-10.npy.008",
+          1006889088,
+          "5b88a154ea47d17588f40a0a5f9442c47c996bb8d2cad6165f696315038452d2",
+          923550397
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/population-transfer/factors/weights-11.npy",
+      "size": 16777472128,
+      "sha256": "1b84c427b07472be54d7fd53ad0b5daef1cfe55b6d6cf3b52cf1f4387229916d",
+      "parts": [
+        [
+          "imagenet12-weights-11.npy.000",
+          1971322880,
+          "d970cfbcf196266d08d7430d783cc1965a7d366e1c41a97fa736308a524f5dc6",
+          923345013
+        ],
+        [
+          "imagenet12-weights-11.npy.001",
+          1971322880,
+          "ba5f75f290cb713379ef9c99240dc939398bfe5a548d761f6cbc271a80c59b85",
+          923350535
+        ],
+        [
+          "imagenet12-weights-11.npy.002",
+          1971322880,
+          "90977b5a754fc48a6a56531e3bcb5cc6eb4359290761ca8fc96fe809594cf8e6",
+          923355710
+        ],
+        [
+          "imagenet12-weights-11.npy.003",
+          1971322880,
+          "5994a2b0f487f8f2e922ff700202eeeb5018aba5603e349da50857e13510b1ca",
+          923360863
+        ],
+        [
+          "imagenet12-weights-11.npy.004",
+          1971322880,
+          "c34540650af917489bb1d511ab552406d958ecab2f23e4b2f95c93ed7a982fd8",
+          923368552
+        ],
+        [
+          "imagenet12-weights-11.npy.005",
+          1971322880,
+          "ea9be92d7f0c3784b7bd0bf52382ce9f79cc7c1d67ed63f5ff61a194fc32fad0",
+          923424380
+        ],
+        [
+          "imagenet12-weights-11.npy.006",
+          1971322880,
+          "56fe6aac283d46d51bdc9f939eec9a6e5a909528a752473b56970a4401353a44",
+          923431027
+        ],
+        [
+          "imagenet12-weights-11.npy.007",
+          1971322880,
+          "744fabca44c6d72aafb723e5c00a6744ed35dacb93253000fb812b749020cd7d",
+          923437250
+        ],
+        [
+          "imagenet12-weights-11.npy.008",
+          1006889088,
+          "c8987b375245c3b6f2d0e9c8f988fdb5f3c173cac89405b37ff17c156aa4c190",
+          923444986
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/population-transfer/factors/weights-12.npy",
+      "size": 16777472128,
+      "sha256": "5de8474f293c1103a85698a6e77f04c13109b7f8a1e6820fee5cc07e760380a3",
+      "parts": [
+        [
+          "imagenet12-weights-12.npy.000",
+          1971322880,
+          "a4bc3232654b11ef1ab44123e1740509394b5d69a2f5f1dce739b75ae2b2b7fe",
+          923426893
+        ],
+        [
+          "imagenet12-weights-12.npy.001",
+          1971322880,
+          "b743b074f767090f90420135cf1b25a40137db2c0c3174cb6db66b346102d772",
+          923433766
+        ],
+        [
+          "imagenet12-weights-12.npy.002",
+          1971322880,
+          "445c7d6d0d315ade0c57aaa614b86a355c2838608652c6efb1917f4a3fd68d39",
+          923445847
+        ],
+        [
+          "imagenet12-weights-12.npy.003",
+          1971322880,
+          "2212e52b81786f26fe4f9546b6eaf90eb9b4bb122d5aceba7ae9639558eb4aa6",
+          923450535
+        ],
+        [
+          "imagenet12-weights-12.npy.004",
+          1971322880,
+          "b931c1c5e85048057af50813c1dffbf5361ded63f27ce52f2d6150c35a1433b1",
+          923455242
+        ],
+        [
+          "imagenet12-weights-12.npy.005",
+          1971322880,
+          "7299db5ebd87a6e6a6513850171dda13de6c5186036355b5b26dee2d2a7003a5",
+          923459844
+        ],
+        [
+          "imagenet12-weights-12.npy.006",
+          1971322880,
+          "80d7efebf5684cef35371699e623b0262336c8302c06804f8cd6fe8efd50c732",
+          923464316
+        ],
+        [
+          "imagenet12-weights-12.npy.007",
+          1971322880,
+          "a757f7e7c3b062093533a31659822a2397f05ffbe00ec986c551b3824ac4fe30",
+          923471334
+        ],
+        [
+          "imagenet12-weights-12.npy.008",
+          1006889088,
+          "5fdd27cc45737c1bf76d32f42c6ea4500764fc868a3835496d3a85d804a39e25",
+          923477140
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/population-transfer/factors/weights-13.npy",
+      "size": 16777472128,
+      "sha256": "5553fd0f866b837568059f564c285111c4a7faf351228f931caf5dd02c4e662c",
+      "parts": [
+        [
+          "imagenet12-weights-13.npy.000",
+          1971322880,
+          "98ae291dab3ab584a8cb9b06afad2519df1f16081de5820dd090963e162e4b8a",
+          923431581
+        ],
+        [
+          "imagenet12-weights-13.npy.001",
+          1971322880,
+          "b4a2f09e08895fd7ee0dbf77a7be62dac208d76681e330ed197c8e0a4b5d4b8e",
+          923438202
+        ],
+        [
+          "imagenet12-weights-13.npy.002",
+          1971322880,
+          "56b7f12f00a3504067c6645dcccb3d6f3cf309aa68fb013863c9e6aa3c597ec2",
+          923443387
+        ],
+        [
+          "imagenet12-weights-13.npy.003",
+          1971322880,
+          "7a5d0ffb8262120b892e456d74cd81686f1569781acd86d0cfeec8246d3e77d8",
+          923448189
+        ],
+        [
+          "imagenet12-weights-13.npy.004",
+          1971322880,
+          "049853afe78d059299e84c7679b22c34042948c6d867489e6fdcfaa0e36b4397",
+          923453141
+        ],
+        [
+          "imagenet12-weights-13.npy.005",
+          1971322880,
+          "07a242f30b8a1ac6e0322752955d49efb7f9ba73f1e3d10722c9aa58ab34e94f",
+          923458081
+        ],
+        [
+          "imagenet12-weights-13.npy.006",
+          1971322880,
+          "779bd276fd625f2c616b930a347b1fc791a6b2eb5fc59ca1e6b35d3b2345813c",
+          923462822
+        ],
+        [
+          "imagenet12-weights-13.npy.007",
+          1971322880,
+          "117abc148a9cfaece67a5157aaafec0b22ad00f59e5fc8e251c49b29f5dd66c4",
+          923475306
+        ],
+        [
+          "imagenet12-weights-13.npy.008",
+          1006889088,
+          "fc859b5b10a1af9eec6aa4549f987b6ca617032d6ea9869e579ec172175ee585",
+          923481507
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/population-transfer/factors/weights-14.npy",
+      "size": 16777472128,
+      "sha256": "0651b86449404aee8f0d415b35e2928b05cb2b9e9aaa3893c3eb8e075c81cceb",
+      "parts": [
+        [
+          "imagenet12-weights-14.npy.000",
+          1971322880,
+          "fe15e5927dadb9605f42616ec35eab033da5a4bc7f7656045230edcc0236f558",
+          923435883
+        ],
+        [
+          "imagenet12-weights-14.npy.001",
+          1971322880,
+          "df4f9f9fa7174cffb05092c42ed0d809ed0119aab6176ea2648cd931035104cd",
+          923440728
+        ],
+        [
+          "imagenet12-weights-14.npy.002",
+          1971322880,
+          "b04504ca7316dadc00b1e7817c6d35d8f0c20741ad491a7a94829c7c19bb0191",
+          923445403
+        ],
+        [
+          "imagenet12-weights-14.npy.003",
+          1971322880,
+          "93ee3e84684d3f5dae95c1998f2565fa0f681073731ee243e2f79ec6f7b78711",
+          923451149
+        ],
+        [
+          "imagenet12-weights-14.npy.004",
+          1971322880,
+          "b4bb0fb7a41b91b42d599d8faa71c2cf3330c6ae1309cd17c8a643806724ce23",
+          923456140
+        ],
+        [
+          "imagenet12-weights-14.npy.005",
+          1971322880,
+          "a6b3211b717a6df5f09e55206d85d989a8ad68fe5bb0c4d5a3cafb31827c4ef6",
+          923460968
+        ],
+        [
+          "imagenet12-weights-14.npy.006",
+          1971322880,
+          "c83eb64d54068443ac29d4010ef4e2cef41ff46832aba5453eb0630dc52457c6",
+          923469209
+        ],
+        [
+          "imagenet12-weights-14.npy.007",
+          1971322880,
+          "a9bf97a3c4398c32fe56f6d593f0e1bf0df733fdaca57cf52bb2658c12bb0479",
+          923482024
+        ],
+        [
+          "imagenet12-weights-14.npy.008",
+          1006889088,
+          "0258bc5a889a14d3668b52de928c5b4abae13e558e68d68f5130338e3d739256",
+          923493749
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/population-transfer/factors/weights-15.npy",
+      "size": 16777472128,
+      "sha256": "4e5c5b84d9e16c271d774c09abac9ed24efb58af50b7b61df66da193511d18b2",
+      "parts": [
+        [
+          "imagenet12-weights-15.npy.000",
+          1971322880,
+          "1cbfe3d2cd2e0c1d05707af5edc358f487355e5a1706a09c802e1d50b72e47bd",
+          923451020
+        ],
+        [
+          "imagenet12-weights-15.npy.001",
+          1971322880,
+          "4753bcab23341f08d7043137113f01d9d01d9ce4fec36035cd6730e8956aee02",
+          923456098
+        ],
+        [
+          "imagenet12-weights-15.npy.002",
+          1971322880,
+          "dd57ab366376c1994529dc88155ec2faf27047c9423d4a25acabb897c33e2804",
+          923466268
+        ],
+        [
+          "imagenet12-weights-15.npy.003",
+          1971322880,
+          "6b6a9f334ff155385ed5a7fd65e50bf3991471add8c63b9bd8d3a4864d50e8f9",
+          923471039
+        ],
+        [
+          "imagenet12-weights-15.npy.004",
+          1971322880,
+          "7ef1fad73fb0c97c387fb921ed65bee5c51a9236c5ae06eb08c1addbd098f65c",
+          923476400
+        ],
+        [
+          "imagenet12-weights-15.npy.005",
+          1971322880,
+          "88fcb9a3e32b337646eb2520d14af3b121363544ba25b655915ed8fad3c6b993",
+          923481624
+        ],
+        [
+          "imagenet12-weights-15.npy.006",
+          1971322880,
+          "ad374739d5ceac3fee7a7dd157f1e7372b884463d4313b2137b965652ce71017",
+          923487507
+        ],
+        [
+          "imagenet12-weights-15.npy.007",
+          1971322880,
+          "542586e972441861c5aa5e59253f020e7b5bdb4d118f9edabd5f45ce82587801",
+          923492626
+        ],
+        [
+          "imagenet12-weights-15.npy.008",
+          1006889088,
+          "f17a2b88f90ceb17aba233dcd5fd2668542433073a6ce239f909a4216741c7a0",
+          923498301
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/population-transfer/factors/weights-16.npy",
+      "size": 16777472128,
+      "sha256": "3d8d7c5d83232c4959bde3c1519c2155677ea7df3acf494ea20ce8322f864a6f",
+      "parts": [
+        [
+          "imagenet12-weights-16.npy.000",
+          1971322880,
+          "2c4d5ce49140853d7b3ca6341d6255b3914be6083ab9b605146724c98226b702",
+          923464940
+        ],
+        [
+          "imagenet12-weights-16.npy.001",
+          1971322880,
+          "bb7cebd64cb9974ea7db421db9cba767738a365365898f00ad3ac8f35d715979",
+          923470286
+        ],
+        [
+          "imagenet12-weights-16.npy.002",
+          1971322880,
+          "1bcbfd39b35ea91c316211c22cd4ef3360acc23ec5028f0f3f4cd8628ad93029",
+          923475901
+        ],
+        [
+          "imagenet12-weights-16.npy.003",
+          1971322880,
+          "e1d6159f16e1223eef4b5deada6cf6bb1651d8c235f88806d08f13427f45545f",
+          923481424
+        ],
+        [
+          "imagenet12-weights-16.npy.004",
+          1971322880,
+          "98eb7f5a2f34eed7df074945d62c536692d0e1f383e4847e2b877b8167dbe7df",
+          923487250
+        ],
+        [
+          "imagenet12-weights-16.npy.005",
+          1971322880,
+          "b3a233ab1bc95874dea7bf9b5de6d196813e63c846c3667e03265bc5ae904d63",
+          923493620
+        ],
+        [
+          "imagenet12-weights-16.npy.006",
+          1971322880,
+          "faf2933970e9a642d8adf870d2c0e8b02b11887fdae7f3d1bf9b10cd41095e8c",
+          923499017
+        ],
+        [
+          "imagenet12-weights-16.npy.007",
+          1971322880,
+          "80fe205fd88409fbe2f602e2a648ae755ad34dbd8c4c4315ba53e6521e463b9c",
+          923504964
+        ],
+        [
+          "imagenet12-weights-16.npy.008",
+          1006889088,
+          "6ba12a162030bcb23c98c1b4db099bfbc64a5fa8474368ee27efea7f2cbd1feb",
+          923520601
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/population-transfer/factors/weights-17.npy",
+      "size": 16777472128,
+      "sha256": "0cd55088d5a8edede76f1c84878495c44a7dfb2b4a0f0cc74c94eb3d7b4b099a",
+      "parts": [
+        [
+          "imagenet12-weights-17.npy.000",
+          1971322880,
+          "5034b1b2e5019ff6226b466c9c41a0a22e88520afb241fc17459a7e9febd956f",
+          923484141
+        ],
+        [
+          "imagenet12-weights-17.npy.001",
+          1971322880,
+          "775a5543856df3990494a010975381c242810045ba0cb48da4c02f6bea19ca96",
+          923489923
+        ],
+        [
+          "imagenet12-weights-17.npy.002",
+          1971322880,
+          "f5ad1af0371b8e43f80f06cfd77bf9e3b1e35c674e659838fc8ae52b87fbb44e",
+          923495430
+        ],
+        [
+          "imagenet12-weights-17.npy.003",
+          1971322880,
+          "b962c727bd0660f8c1ead82a366af547537d41a24b19ff218ac26d19a9eb3044",
+          923500597
+        ],
+        [
+          "imagenet12-weights-17.npy.004",
+          1971322880,
+          "cfe0c42e8fb0a2604d6d036f1fa17759a4068cd1f2e56a7c37576aa8b59e94f2",
+          923506413
+        ],
+        [
+          "imagenet12-weights-17.npy.005",
+          1971322880,
+          "7e49cf770883a7bbf8330d4d46cd9682d34d4befe2a3e72b02b4eeed02050c0f",
+          923512131
+        ],
+        [
+          "imagenet12-weights-17.npy.006",
+          1971322880,
+          "7d96f49f71895d7b0b8bc9c9785a5952c0ce8ccceae6a8413d13d38abbc5c2cb",
+          923606164
+        ],
+        [
+          "imagenet12-weights-17.npy.007",
+          1971322880,
+          "2ad0241a1f983130138ad352e061be3d87c7acfd2a7c06c44abd666eb300e745",
+          923610851
+        ],
+        [
+          "imagenet12-weights-17.npy.008",
+          1006889088,
+          "b1ee77ed2dc9575f75dbf825c2ac2d245b5b7026239f58af5249eac12fc6ab8e",
+          923665933
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/population-transfer/factors/weights-18.npy",
+      "size": 16777472128,
+      "sha256": "7db55d60e8648c42f57c0d3664b6c5a0e3827ce3773ba6f7f76019ed10bc96d0",
+      "parts": [
+        [
+          "imagenet12-weights-18.npy.000",
+          1971322880,
+          "21eba9ea8e496f0f140bf4a95c718e80f34bcf7f9d7afaa77542021a1cf9f996",
+          923499738
+        ],
+        [
+          "imagenet12-weights-18.npy.001",
+          1971322880,
+          "1111364c0b44e966efff291c3da00f0c067bef7c4edadb5cda320498fc96a4ea",
+          923505450
+        ],
+        [
+          "imagenet12-weights-18.npy.002",
+          1971322880,
+          "b10cc55c538526a68b10d2796a015f504abe434aedfde34429e9e9744a4e2203",
+          923511080
+        ],
+        [
+          "imagenet12-weights-18.npy.003",
+          1971322880,
+          "7b43dcd8d60ab5f392d06dfd74ca0ef48eeb3f7c89bb814452f80f974504e303",
+          923516526
+        ],
+        [
+          "imagenet12-weights-18.npy.004",
+          1971322880,
+          "30cef4e5e91bc2f9cca19b7c4180bd1755518ef922b6b63d4975d74e74a8fb2e",
+          923522305
+        ],
+        [
+          "imagenet12-weights-18.npy.005",
+          1971322880,
+          "eb349aee5524fc45976c20f1175e4a8b9885002fb17207cd4d66bdafc18ac22e",
+          923528774
+        ],
+        [
+          "imagenet12-weights-18.npy.006",
+          1971322880,
+          "1f052f4fc0446592bd7005675cff2cfba63a7666224cf60fb8c845b21adb18f7",
+          923534292
+        ],
+        [
+          "imagenet12-weights-18.npy.007",
+          1971322880,
+          "0211caab5f2bfbf4897c2fc4a5a9864ab4086084728bc8b6f9acc13ae62d91c0",
+          923539528
+        ],
+        [
+          "imagenet12-weights-18.npy.008",
+          1006889088,
+          "070947161fbe9fa0203dd97e34346a1e8961fed133b64aeee35ac2ae098bc863",
+          923544582
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/population-transfer/factors/weights-19.npy",
+      "size": 16777472128,
+      "sha256": "81e0b560a69ad73c469d31bf2ef371796a955c9ffb871b59cfa8f08205f6aea5",
+      "parts": [
+        [
+          "imagenet12-weights-19.npy.000",
+          1971322880,
+          "331dbb32eca6ed5bfae9e067198794f8f8b4c4b7f3589abc1af6b80e3d7897b9",
+          923488499
+        ],
+        [
+          "imagenet12-weights-19.npy.001",
+          1971322880,
+          "3b0bcfd2eb251b600456bc0f07258ea9f4619b4eb8c8ef41d2640928f22f5692",
+          923500096
+        ],
+        [
+          "imagenet12-weights-19.npy.002",
+          1971322880,
+          "69c44f655cfc63e3c8cc31dc168f189e5a2f75fdb7352d9ae297a377305bf362",
+          923506407
+        ],
+        [
+          "imagenet12-weights-19.npy.003",
+          1971322880,
+          "6b19957ef2852925d24d09aa15a5c20c2a12e8f370d24d07de4cdba686a31fd1",
+          923512571
+        ],
+        [
+          "imagenet12-weights-19.npy.004",
+          1971322880,
+          "c8d871f4527cfb1a00adb9384c056de26c5240d732a96047fbdeb106531526d4",
+          923519659
+        ],
+        [
+          "imagenet12-weights-19.npy.005",
+          1971322880,
+          "d01562c1b3ec398d70e7ccdbf1af15e37da37c7cdaf52e4a71bcd20034381b57",
+          923529724
+        ],
+        [
+          "imagenet12-weights-19.npy.006",
+          1971322880,
+          "878223203a09182cba009a06dc330e960c3ac36e385fa39d1373525247d0d0a9",
+          923536969
+        ],
+        [
+          "imagenet12-weights-19.npy.007",
+          1971322880,
+          "fbe0b0eefdd2eb1ae817a5c275e95efb1a66d3f66d83ea09a330bca5ab458134",
+          923543619
+        ],
+        [
+          "imagenet12-weights-19.npy.008",
+          1006889088,
+          "78f3c26b6a4c94f5b1ea28735311c7254c5b6d36ed986f1ceb6c2bc7f566fc6f",
+          923555030
+        ]
+      ]
+    },
+    {
+      "path": "results/classical-studies/prototype-fusion/directions.npz",
+      "size": 6826118490,
+      "sha256": "6e3f19c092274aae0b0bf195164c147f814170d5a106fcbc6aa837546e0f68ed",
+      "parts": [
+        [
+          "imagenet12-directions.000",
+          1971322880,
+          "637ed3a47994eba184db213005d09499c0f7d6501aef19d2820e40dd639dc0aa",
+          923233167
+        ],
+        [
+          "imagenet12-directions.001",
+          1971322880,
+          "0cbcbe7c01b7f8f7a2e35273d27c5277079e05c98d01c9f2b959d2ec57cc1711",
+          923238320
+        ],
+        [
+          "imagenet12-directions.002",
+          1971322880,
+          "6ce6c812f419ca04443e49de88f48ff1f81c4a789549f73b1c367137481128de",
+          923302176
+        ],
+        [
+          "imagenet12-directions.003",
+          912149850,
+          "f55dfa55ec59a40075e2d48f83097b06f26a24a2cd9226f87eb2b9c8b572e9b1",
+          923306823
+        ]
+      ]
+    }
+  ]
+}

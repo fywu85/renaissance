@@ -2,8 +2,22 @@
 
 This directory contains a CPU phrase-based translator and the **Cautious** decision rule for selecting German phrase replacements. It uses word alignment, a phrase table, lexicalized reordering, a 5-gram language model, boosted decision trees and a length-constrained search. Neither training nor translation needs a neural model.
 
+* **Replay 24.3702 or refit the five selectors.** [Checkpoint instructions](CHECKPOINT.md) use the original trained trees, ranked translations, drafts and feature arrays from the separate download. The monitored-test command requires `--final-eval`.
+* **Regenerate the expanded draft and incumbent.** [Train the ten earlier models](CHECKPOINT.md#regenerate-the-draft-and-incumbent) on the supplied numerical examples or apply their released weights.
+* **Build or load the five original searches.** [DECODERS.md](DECODERS.md) covers the trained tables, CPU toolchains, separate data requirements, alignment, estimation, MIRA, MERT and native hypothesis generation.
+* **Recompute the selector measurements.** [Rebuild from rankings](CHECKPOINT.md#rebuild-from-rankings) trains both ensemble branches, recovers the draft and incumbent, recomputes all 307 feature columns and fits the selector.
 * **Train from public text.** The compact recipe below builds a Moses system and learns when to edit its consensus outputs. [five.sh](five.sh) also runs the full feature pipeline on five searches from this model. Both examples can be built without any historical model files.
-* **Reconstruct the expanded system from supplied translations.** [UPSTREAM.md](UPSTREAM.md) gives exact commands to rebuild evidence tables, ranking inputs, proposals, language scores, training labels and predictions. It identifies the original search outputs, drafts, incumbents and additional German resources required for the recorded result. [FORMAT.md](FORMAT.md) covers the array interface.
+* **Inspect the feature pipeline.** [UPSTREAM.md](UPSTREAM.md) gives exact commands to rebuild evidence tables, ranking inputs, proposals, language scores, training labels and predictions. It identifies the original search outputs, drafts, incumbents and additional German resources required for the recorded result. [FORMAT.md](FORMAT.md) covers the array interface.
+
+Download only the bundles needed for your starting point. [CHECKPOINT.md](CHECKPOINT.md) gives the download and verification commands. Sizes use decimal GB.
+
+| Bundle | Files | Size | What it adds |
+| --- | ---: | ---: | --- |
+| `wmt14en2de` | 17 | 1.20 GB | Reproduce both scores or refit the selector. Includes all five ranked lists |
+| `wmt14en2de-ensemble` | 26 | 4.40 GB | Refit ten upstream models and generate the drafts and incumbents for the two evaluation splits |
+| `wmt14en2de-decoders` | 66 | 91.35 GB | Load native search models and recover the evidence models used to measure new proposals |
+
+Only the first bundle is needed to check the reported BLEU. Exact replay uses archived intermediate measurements. Regenerating the original expanded **searches** requires additional licensed resources, including the Reuters archive. A complete run from raw public text alone has no verified 24.3702 result. See the [reproduction limits](DECODERS.md#reproduction-limits) before planning a full rebuild.
 
 ## Verified results
 
@@ -14,7 +28,7 @@ This directory contains a CPU phrase-based translator and the **Cautious** decis
 | Expanded, newstest2013 validation | 3,000 | 21.7962 | 21.4416 | 21.7934 | 50.5136 |
 | Expanded, newstest2014 full monitored test | 3,003 | **24.3702** | 22.8022 | 23.5329 | 53.4266 |
 
-**24.3702 requires the original expanded inputs.** The five trained search systems and their intermediate translations are unavailable in this distribution. With the original search outputs and language resources, we regenerated every proposal and measurement and refit the five regressors on 4,851 earlier news pairs with 1,825,354 proposals at 372,922 printable sites. The new implementation matched every eligibility decision, every edit choice and both output files byte for byte. The largest absolute discrepancy between corresponding model predictions was below 5 × 10⁻¹³.
+**24.3702 is the expanded Cautious checkpoint.** The checkpoint includes the five original systems’ candidate translations. With the original search outputs and language resources, we regenerated every proposal and measurement and refit the five regressors on 4,851 earlier news pairs with 1,825,354 proposals at 372,922 printable sites. The new implementation matched every eligibility decision, every edit choice and both output files byte for byte. The largest absolute discrepancy between corresponding model predictions was below 5 × 10⁻¹³.
 
 The incoming translations already scored 21.7925 and 24.3645. The final decision changed 17 validation sentences and seven test sentences. The test difference was +0.0057 BLEU. The original analysis resampled articles in pairs 2,000 times and estimated a 95% interval of [−0.0008, +0.0152]. This historical interval excludes model selection. The original paired samples and resampling code are outside this release. There is no clear evidence that the small difference generalizes.
 
@@ -27,7 +41,7 @@ For both public examples the decoder sees 89,349 sampled pairs before tokenized 
 The commands use Bash and assume this directory as the working directory. Use a fresh `work/` and a path without spaces. Python 3.10, GCC 11, Boost 1.74, Perl and Linux x86-64 were used for verification. For Ubuntu 22.04, install the following system packages or use equivalent local libraries.
 
 ```bash
-sudo apt-get install build-essential cmake git python3-venv perl libboost-all-dev \
+sudo apt-get install build-essential cmake git curl python3-venv perl libboost-all-dev \
     libcmph-dev libbz2-dev liblzma-dev zlib1g-dev
 python3 -m venv .venv
 source .venv/bin/activate
@@ -137,7 +151,7 @@ Each model fits the fraction of physically available credit with Poisson regress
 
 ## Data and software terms
 
-The repository contains original code and no corpus, downloaded scoring scripts, trained weights or translations. Users obtain the data directly from the providers and should check the applicable terms. The build retains the upstream licenses in the downloaded trees, including [fast_align's Apache 2.0 license](https://github.com/clab/fast_align/blob/cab1e9aac8d3bb02ff5ae58218d8d225a039fa11/LICENSE.txt) and [Moses's COPYING file](https://github.com/moses-smt/mosesdecoder/blob/08e782040189e0abb3b43a4ec9245e6179e39eca/COPYING). The scoring scripts are downloaded unchanged and verified by digest. Both public examples use only the public bitext for training. The expanded reconstruction can build a seed-controlled copy of [eflomal](https://github.com/robertostling/eflomal/tree/1fe2a43e3667fb2461736ddb48783ab0cf98a171) in the working directory. Its source and license remain in that checkout. The optional SRILM route requires a separately obtained installation.
+The code distribution excludes corpora and downloaded scoring scripts. Trained weights, machine translations and derived features are available in the separate checkpoint. Users obtain the data directly from the providers and should check the applicable terms. The build retains the upstream licenses in the downloaded trees, including [fast_align's Apache 2.0 license](https://github.com/clab/fast_align/blob/cab1e9aac8d3bb02ff5ae58218d8d225a039fa11/LICENSE.txt) and [Moses's COPYING file](https://github.com/moses-smt/mosesdecoder/blob/08e782040189e0abb3b43a4ec9245e6179e39eca/COPYING). The scoring scripts are downloaded unchanged and verified by digest. Both public examples use only the public bitext for training. The expanded reconstruction can build a seed-controlled copy of [eflomal](https://github.com/robertostling/eflomal/tree/1fe2a43e3667fb2461736ddb48783ab0cf98a171) in the working directory. Its source and license remain in that checkout. The optional SRILM route requires a separately obtained installation.
 
 ## Candidate history
 

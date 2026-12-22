@@ -1,6 +1,5 @@
 """Class votes, affine reconstruction and reciprocal local matching from training photos."""
 
-import gzip
 from io import BytesIO
 from itertools import combinations
 
@@ -9,6 +8,7 @@ import torch
 from PIL import Image
 
 from features import encode, unit_rows
+from population import class_ids, reference_rows
 from sift import CFG, dsift
 
 VOTE = "artifacts/classical-studies/official-direct-photo-vote/"
@@ -149,20 +149,22 @@ class Photos:
         raw = cp.arrays(VOTE + "gallery.npz")
         self.s, self.n = (unit(raw[k]) for k in ("s", "n"))
         self.bank = tuple(l2(torch.as_tensor(raw[k], dtype=torch.double)) for k in ("s", "n"))
-        with gzip.open(cp.file(AFFINE + "gallery-filenames.txt.gz"), "rt") as f:
-            self.names = f.read().splitlines()
-        labels = raw["labels"].astype(np.int64)
-        self.groups = np.split(np.argsort(labels, kind="stable"), np.bincount(labels).cumsum()[:-1])
+        if hasattr(cp, "reference_indices"):
+            self.rows = cp.reference_indices
+            labels = class_ids(db.rows, self.rows)
+        else:
+            self.rows, labels = reference_rows(db.rows)
+        if "labels" in raw and not np.array_equal(labels, raw["labels"]):
+            raise ValueError("Gallery row order differs from training order")
+        self.groups = np.split(
+            np.argsort(labels, kind="stable"), np.bincount(labels).cumsum()[:-1]
+        )
         self.labels = torch.from_numpy(labels)
         self.weight = torch.from_numpy(cp.arrays(AFFINE + "heads.npz")["prefix"])
         if (
             len(self.groups) != 1000
             or self.s.shape != self.n.shape
-            or self.s.shape != (1069167, 128)
-            or any(
-                not p.startswith("train/" + db.words[j] + "/") or ".." in p
-                for p, j in zip(self.names, labels, strict=True)
-            )
+            or self.s.shape != (len(self.rows), 128)
         ):
             raise ValueError("Inconsistent photo gallery")
 
@@ -172,25 +174,28 @@ class Photos:
 
     def verify(self, blob, projection, shortlist):
         ids = reference_indices(projection, shortlist[:12], self.s, self.n, self.groups)
-        views = np.stack([pixels(self.db.train(self.names[j])) for j in ids.flat])
+        views = np.stack([pixels(self.db.training_row(self.rows[j])) for j in ids.flat])
         return summarize(links(pixels(blob), views.reshape(12, K, SITES, D)))
 
     def scores(self, projection):
-        x, y = l2(torch.from_numpy(projection.reshape(2, -1)).double())
-        s, n = self.bank
-        cs, cn = (x[None] @ s.T)[0], (y[None] @ n.T)[0]
-        eligible = cs.masked_fill((cs >= 0.98) | (cn >= 0.98), -torch.inf)
-        # Stable gallery order breaks all ties, including the last retained score.
-        order = np.argsort(-eligible.numpy(), kind="stable")
-        ids = torch.from_numpy(order[:64])
-        vote = cs.new_zeros(1000).scatter_add_(
-            0, self.labels[ids], torch.softmax(cs[ids] / 0.05, dim=0)
-        )
-        labels = self.labels.numpy()[order]
-        within = np.argsort(labels, kind="stable")
-        positions = np.bincount(labels).cumsum() - np.bincount(labels)
-        ids = torch.from_numpy(order[within[positions[:, None] + np.arange(16)]])
-        if not eligible[ids].isfinite().all():
-            raise ValueError("Too few distinct references")
-        scaled = affine(s[ids], n[ids], cs[ids], cn[ids])
-        return vote.numpy()[None], (scaled @ self.weight).numpy()[None]
+        vote, terms = responses(projection, self.bank, self.labels)
+        return vote, (terms @ self.weight).numpy()[None]
+
+
+def responses(projection, bank, labels):
+    x, y = l2(torch.from_numpy(projection.reshape(2, -1)).double())
+    s, n = bank
+    cs, cn = (x[None] @ s.T)[0], (y[None] @ n.T)[0]
+    eligible = cs.masked_fill((cs >= 0.98) | (cn >= 0.98), -torch.inf)
+    # Stable gallery order breaks all ties, including the last retained score.
+    order = np.argsort(-eligible.numpy(), kind="stable")
+    ids = torch.from_numpy(order[:64])
+    vote = cs.new_zeros(1000).scatter_add_(0, labels[ids], torch.softmax(cs[ids] / 0.05, dim=0))
+    labels = labels.numpy()[order]
+    within = np.argsort(labels, kind="stable")
+    positions = np.bincount(labels).cumsum() - np.bincount(labels)
+    ids = torch.from_numpy(order[within[positions[:, None] + np.arange(16)]])
+    if not eligible[ids].isfinite().all():
+        raise ValueError("Too few distinct references")
+    scaled = affine(s[ids], n[ids], cs[ids], cn[ids])
+    return vote.numpy()[None], scaled

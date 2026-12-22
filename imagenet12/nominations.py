@@ -10,14 +10,14 @@ TRANSFER = ASSETS + "conditional-full-score-margin-transfer/"
 WIDTH = 60
 
 
-def profile(order):
+def profile(order, classes=1000):
     n, e, w = order.shape
     indices = torch.as_tensor(order.astype(np.int64, copy=False))
-    rank = torch.full((n, e, 1000), 500, dtype=torch.int16)
+    rank = torch.full((n, e, classes), 500, dtype=torch.int16)
     rank.scatter_(2, indices, torch.arange(1, w + 1, dtype=torch.int16).expand(n, e, w))
     value = torch.arange(1, w + 1, dtype=torch.float32).rsqrt()
     value = value / torch.linalg.vector_norm(value)
-    x = torch.zeros(n, e, 1000)
+    x = torch.zeros(n, e, classes)
     x.scatter_(2, indices, value.expand(n, e, w))
     return rank.float(), x
 
@@ -34,6 +34,25 @@ def correction(x, weights):
     return x[:, :, pos].double() @ torch.as_tensor(weights[pos], device=x.device)
 
 
+def reference_profiles(order, labels, classes=1000):
+    counts = np.bincount(labels, minlength=classes)
+    if len(counts) != classes or counts.min() != counts.max():
+        raise ValueError("Unbalanced training profiles")
+    index = np.argsort(labels, kind="stable")
+    profiles = profile(order, classes)[1][index].reshape(classes, -1, 15, classes).mean(1)
+    return profiles.permute(1, 0, 2).contiguous()
+
+
+def template_terms(order, reference):
+    rank, x = profile(order, reference.shape[1])
+    w = order.shape[2] + 1
+    strength = torch.clamp(torch.log(w / rank) / np.log(w), min=0)
+    agreement = torch.bmm(x.transpose(0, 1), reference.transpose(1, 2)).transpose(0, 1)
+    off = standardize(agreement - x * torch.diagonal(reference, dim1=1, dim2=2)[None])
+    terms = torch.cat((strength, (rank == 1).float(), (rank <= 5).float(), off), 1)
+    return -torch.log(rank[:, 0]), terms.transpose(1, 2).contiguous()
+
+
 class Template:
     """Match a query to each class mean of the per-specialist decision profiles."""
 
@@ -41,24 +60,11 @@ class Template:
         support = cp.arrays(folder + "reference-profiles.npz")
         self.weights = cp.arrays(folder + name + ".npz")["templates"][:60]
         order, labels = support["order"], support["labels"]
-        counts = np.bincount(labels, minlength=1000)
-        if len(counts) != 1000 or counts.min() != counts.max():
-            raise ValueError("Unbalanced training profiles")
-        index = np.argsort(labels, kind="stable")
-        profiles = profile(order)[1][index].reshape(1000, -1, 15, 1000).mean(1)
-        self.ref = profiles.permute(1, 0, 2).contiguous()
+        self.ref = reference_profiles(order, labels)
 
     def scores(self, order):
-        rank, x = profile(order)
-        w = order.shape[2] + 1
-        strength = torch.clamp(torch.log(w / rank) / np.log(w), min=0)
-        agreement = torch.bmm(x.transpose(0, 1), self.ref.transpose(1, 2)).transpose(0, 1)
-        off = standardize(agreement - x * torch.diagonal(self.ref, dim1=1, dim2=2)[None])
-        terms = torch.cat((strength, (rank == 1).float(), (rank <= 5).float(), off), 1)
-        values = -torch.log(rank[:, 0]) + correction(
-            terms.transpose(1, 2).contiguous(), self.weights
-        )
-        return values.numpy()
+        offset, terms = template_terms(order, self.ref)
+        return (offset + correction(terms, self.weights)).numpy()
 
 
 def describe(scores, panel_scores):
@@ -91,7 +97,7 @@ def describe(scores, panel_scores):
     return ids, ranks, offset, shapes, panel
 
 
-def rescore(ranks, offset, shapes, width, coef):
+def margin_terms(ranks, offset, shapes, width):
     """The gap between first and second, and distances to the fifth score in each field."""
     values = np.take_along_axis(shapes, ranks.transpose(0, 2, 1), axis=2).transpose(0, 2, 1)
     first = shapes[:, None, :, 0]
@@ -111,7 +117,11 @@ def rescore(ranks, offset, shapes, width, coef):
         ),
         axis=2,
     )
-    return x @ coef + offset
+    return x
+
+
+def rescore(ranks, offset, shapes, width, coef):
+    return margin_terms(ranks, offset, shapes, width) @ coef + offset
 
 
 class Nominations:

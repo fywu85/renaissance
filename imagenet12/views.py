@@ -179,6 +179,7 @@ class Views:
     def __init__(self, cp, dictionary):
         self.dictionary = dictionary
         small = cp.arrays(GLOBAL + "small.npz")
+        self.prior = small.get("prior", (1.4235300913898374, -0.6167313561537402))
         self.heads = []
         for family, key in (("normalized_global", "gradient"), ("full_covariance", "cov")):
             w = cp.array(GLOBAL + family + ".npy")
@@ -235,7 +236,7 @@ class Views:
         with Image.open(BytesIO(blob)) as source:
             rgb = source.convert("RGB")
         fields = [scaled_view(rgb, box) for box in boxes(rgb.size)]
-        z = log_prior((1.4235300913898374, -0.6167313561537402), margin, front)
+        z = log_prior(self.prior, margin, front)
         vectors = np.stack(
             [[self.vectors(b, cfg) for b in (blob, fields[0])] for cfg in self.settings]
         )

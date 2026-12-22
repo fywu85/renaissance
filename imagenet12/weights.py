@@ -1,4 +1,4 @@
-"""Read only signed-off data files from the frozen CPU model. No pickles or model code."""
+"""Read a pinned numerical model or an explicitly identified local training result. No pickles or model code."""
 
 import hashlib
 import json
@@ -8,22 +8,28 @@ import numpy as np
 
 MANIFEST_SHA256 = "ae99a77e2848b6b45c20c7d6704f79bdab3468680fc0e6d847c4e51b11fb98e8"
 
-EXPORT_SHA256 = "2c83a8606ec5f554b9fc9a4d81b3a7be22ccc3180f54d918eaab6fe7723f9ca6"
+EARLIER_SHA256 = "2c83a8606ec5f554b9fc9a4d81b3a7be22ccc3180f54d918eaab6fe7723f9ca6"
+EXPORT_SHA256 = "5680c068ee448f748ee56a6945ba8005ca6f0e0315091632bede51a9444c4023"
 
 
 class Weights:
-    def __init__(self, folder):
+    def __init__(self, folder, expected=None):
         self.path = Path(folder).resolve()
         manifest = (self.path / "MANIFEST.json").read_bytes()
         checksum = hashlib.sha256(manifest).hexdigest()
-        self.portable = checksum == EXPORT_SHA256
-        if not self.portable and checksum != MANIFEST_SHA256:
+        self.checksum = checksum
+        if expected is not None and checksum != expected:
+            raise ValueError("Local manifest SHA-256 mismatch")
+        self.portable = checksum != MANIFEST_SHA256
+        if self.portable and checksum not in (EXPORT_SHA256, EARLIER_SHA256, expected):
             raise ValueError("Expected the frozen ImageNet model manifest")
         self.files = json.loads(manifest)["files"]
         self.checked = {}
 
     def source(self, key):
         """Validate the path and size. Hard links share verification with their destination."""
+        if Path(key).is_absolute() or ".." in Path(key).parts:
+            raise ValueError("Unexpected parameter path")
         path = self.path / key
         record = self.files[key]
         st = path.stat()

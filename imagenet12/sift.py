@@ -26,6 +26,9 @@ def library():
     if lib.vl_get_version_string() != b"0.9.21":
         raise RuntimeError("Expected VLFeat 0.9.21")
     lib.keypoint_sift.argtypes = [f32, n, n, n, f32, f32]
+    i32 = np.ctypeslib.ndpointer(dtype=np.int32, flags=flags)
+    lib.dual_block.argtypes = [f32, f32, i32, f32, f32, n, n, ct.c_float]
+    lib.dual_block.restype = None
     lib.dense.argtypes = [f32, n, n, n, f32, n]
     lib.streamed_fisher.argtypes = [f32, f32, size, size, f32, f32, f32, size, size]
     lib.normalize_fisher_pairs.argtypes = [
