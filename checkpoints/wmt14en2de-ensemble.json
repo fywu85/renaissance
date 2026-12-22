@@ -1,0 +1,139 @@
+{
+  "tag": "checkpoints-v1",
+  "entries": [
+    {
+      "tar": [
+        "wmt14en2de-ensemble-pack-00.tar",
+        1971261440,
+        "88122e7be7b0cbafa97d3b177720b34f57932b521d6036fd8c72e54ce16418c3",
+        923245201
+      ],
+      "files": {
+        "ensemble/fit/exchanges.npz": [
+          415591584,
+          "33cc10157617269c09f5e6f48e8cd760124c25b19ad75bc1093bf40b0a2332f7"
+        ],
+        "ensemble/fit/paths.npz": [
+          1118123590,
+          "ae5d0b17f9e62e1d831051505d1b0b4a9badff0990ec272c7666c61c1c9964b6"
+        ],
+        "ensemble/fit/sizes.npy": [
+          38936,
+          "6228ea742fd1cdb8dcb47ece638cc8139cf968dec787fd64dd35c010822362f0"
+        ],
+        "ensemble/fit/survival.npz": [
+          114926701,
+          "144ad49fd3b8870a584c4fff5ac7a642fc33a7a8519cee13a0e03904f272ad2b"
+        ],
+        "ensemble/test/exchanges.gz": [
+          5894192,
+          "d25066e94bc699fdbc0b2ae9db806023effd4b77cef4bef985490cf68bc0d8a0"
+        ],
+        "ensemble/test/exchanges.npz": [
+          258649121,
+          "ba61a22940fe520ae24052f643647ea15a0679f7c3301e2cc6be0ad1b8c1a26b"
+        ],
+        "ensemble/test/restoration.npz": [
+          56113717,
+          "bc4a4c90bc2b3fab478eaf9bc6faeb32daa2435c4b854897e03221949e4d9bcc"
+        ],
+        "ensemble/test/survival.gz": [
+          1909668,
+          "1f9f769ffc000a87d6046615dcd0e8ad76f7fa0d2d4b64d5334eb6bc146138f0"
+        ]
+      }
+    },
+    {
+      "tar": [
+        "wmt14en2de-ensemble-pack-01.tar",
+        1971210240,
+        "5a7031c57d474b9a74ccdb18c64e25036acadef7dd76bfd1f17c7f372d7f5f7b",
+        923245403
+      ],
+      "files": {
+        "ensemble/fit/restoration.npz": [
+          94306971,
+          "472a632930897f27367bf108f04b5fb080253ec6c71fa0c892e930dc2d61355b"
+        ],
+        "ensemble/placement.json": [
+          234218,
+          "1881f1522ccee8a00b55beb5a594c9b8109d3b8fac5e194f200fbaecb76fbc97"
+        ],
+        "ensemble/test/paths.gz": [
+          26619030,
+          "d394030508f29239e7e9dd405240cb7c0f9f876bd43ed744def6e5f7ccd282e2"
+        ],
+        "ensemble/test/paths.npz": [
+          939041690,
+          "8e79fe76713ae39831d935b25f74ab09b5accfa271e187d1a6cb6ebd8ae40f20"
+        ],
+        "ensemble/validation/paths.gz": [
+          24308187,
+          "0ca8dd855f54a422e0b4131de0f03e6d817840da493baf6ba5b5fe821071f11d"
+        ],
+        "ensemble/validation/paths.npz": [
+          884791893,
+          "44b169e58b8ae66093d629ea230a086e5f630608fa0ef13ce3ff9f0e50cf22b2"
+        ],
+        "ensemble/validation/survival.gz": [
+          1900518,
+          "bb168049a6cf7a8476658e9201987348cb1a3676ce37a232ed6f40ce2cb92f3c"
+        ]
+      }
+    },
+    {
+      "tar": [
+        "wmt14en2de-ensemble-pack-02.tar",
+        457779200,
+        "f63bfb10eaf07e593fef647a00b3fddb77aa1cc5279d1ed6c2b5902356c22a35",
+        923252497
+      ],
+      "files": {
+        "ensemble/exchanges.json": [
+          477216,
+          "ad92ae4a456e31a5a90cad52445b6f11d5ef689dbaad1756bfb559d2ecca78ca"
+        ],
+        "ensemble/paths.json": [
+          703756,
+          "944808d0cd4821e804cffe3060f5877d61dccb52a9b097400c9f492a762e15d8"
+        ],
+        "ensemble/restoration.json": [
+          222158,
+          "78178c0e41f30bcd8489b9a1fed5427ebabf6d1dcd8242e0c944dfbffaefcb12"
+        ],
+        "ensemble/survival.json": [
+          679838,
+          "89998fd5f97afae3990c790d6042f75e56e576531e154142966ecb1abb6a767d"
+        ],
+        "ensemble/test/restoration.gz": [
+          1781747,
+          "6a4d94ecbc2457628335ead7528476d3f221c18948415b832b8d1cfb7de8ad4b"
+        ],
+        "ensemble/test/survival.npz": [
+          68813546,
+          "f85a63741f0dfcdb234c76626bcb8f669ffa28640383ee057b655c2ee85c4f73"
+        ],
+        "ensemble/validation/exchanges.gz": [
+          5664393,
+          "15a038f751f1ebf2ad7e7cf5f5bb06e8a9c867674cba240ed97654e3fbeea86b"
+        ],
+        "ensemble/validation/exchanges.npz": [
+          252556389,
+          "4233f8bef491cffd109c96c65484794093b875ee6d368ef239a107e73ff4c163"
+        ],
+        "ensemble/validation/restoration.gz": [
+          1738815,
+          "696b896146ec1ef4a2a011d131b25b229f8bbe57d46144cf8072f5e9a5352e56"
+        ],
+        "ensemble/validation/restoration.npz": [
+          54414974,
+          "75be72cab313be628dd076fde28b49afdb2d57cba154ec5a97073ae7a6e767cf"
+        ],
+        "ensemble/validation/survival.npz": [
+          70712357,
+          "4ea9303e4808d61269fbb48bbf39f97dc9285c69f5150240bb8df1fdf617802e"
+        ]
+      }
+    }
+  ]
+}

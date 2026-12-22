@@ -13,6 +13,7 @@ library for public downloads.
 | `imagenet12-rankings` | 3.95 MB | Recount 50,000 original validation predictions against the official ImageNet devkit. |
 | `imagenet12-refit` | 184 MB | Fit the 29 final coefficients from training measurements, using the frozen class kernel. |
 | `wmt14en2de` | 1.20 GB | Recompute the German outputs with the fitted edit selector or fit its five regressors again. Includes machine translations and numerical examples. |
+| `wmt14en2de-ensemble` | 4.40 GB | Recompute the two earlier translation branches or refit all ten upstream decision models. Install alongside `wmt14en2de`. |
 
 ## Smallest checks
 
@@ -65,7 +66,14 @@ python checkpoints.py wmt14en2de wmt14en2de/work/checkpoint --gh
 (cd wmt14en2de && python release.py work/checkpoint validation --check-only --verify-search)
 ```
 
-For actual translation, scoring and retraining see the
+To regenerate the earlier decisions too, add the ensemble in the same folder.
+
+```bash
+python checkpoints.py wmt14en2de-ensemble wmt14en2de/work/checkpoint --gh
+```
+
+Both bundles use recorded search results and numerical features.
+For translation, scoring and retraining see the
 [expanded WMT14 instructions](../wmt14en2de/CHECKPOINT.md).
 
 ## Integrity and restarts
