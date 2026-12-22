@@ -153,10 +153,20 @@ upstream revision and Apache 2.0 license. The cube uses a 19 mm chamfered
 [mesh](shadow/assets/cubelet.obj), 0.12 mm clearance and 68.5 g total mass.
 The articulated layout follows [mujoco_cube](https://github.com/kevinzakka/mujoco_cube).
 
-## Development usage
+## Codex usage during development
 
-The main cube thread and a parallel Shadow Hand thread recorded **14,283,603,629
-tokens** across 94,065 distinct Codex responses from November 22, 2026 to the
-[shared cutoff](../USAGE.md). This includes work on both hands, unsuccessful
-experiments and rendering. We counted the migrated main thread once and excluded
-separate terminal recovery sessions. Reproducing the solve uses no model API.
+The main cube thread and a parallel Shadow Hand thread recorded 14,283,603,629
+tokens across 94,065 responses. That work includes both hands, unsuccessful
+experiments and rendering. The workspace total below also includes 123 responses
+for terminal recovery (7,838,579 tokens). We counted the migrated main thread once.
+Reproducing the solve uses no model API.
+
+| Model | Responses | Input | Cache reads | Cache writes | Output | Reasoning | Total tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `gpt-6.2-astra` | 51,563 | 7,923,413,489 | 7,848,581,094 | 9,500,111 | 30,614,901 | 11,036,418 | 7,954,028,390 |
+| `gpt-6.3-astra` | 42,625 | 6,324,974,827 | 6,278,550,036 | 160,615 | 12,438,991 | 2,929,209 | 6,337,413,818 |
+| Total | 94,188 | 14,248,388,316 | 14,127,131,130 | 9,660,726 | 43,053,892 | 13,965,627 | 14,291,442,208 |
+
+Input includes cache reads and writes. Output includes reasoning.
+See [development costs](../USAGE.md) for the shared cutoff, counting method
+and API-equivalent prices.

@@ -156,14 +156,17 @@ The headline 24.3702 is the highest test BLEU among all 12,978 monitored pairs. 
 
 `active_hours` counts wall-clock hours from the first project work session, excluding breaks and counting concurrent work once. Times use the first recorded score commit, the later commit for pairs, or the logged screen time. Batches share a timestamp. Blanks mark unavailable or inapplicable values. For 155 pairs no timing evidence was available. The last timed entry is at 297.40949 hours.
 
-## Codex token usage
+## Codex usage during development
 
-These counts cover the English–German project's Codex work before 2026-12-20 06:56:21 UTC, including unsuccessful experiments and context compaction. See [API-equivalent cost and pricing assumptions](../USAGE.md).
+One translation thread recorded usage, including unsuccessful experiments
+and 728 context compactions. Eight linked automatic reviews recorded no usage.
 
-| Model | Responses | Input | Cached input | Output | Reasoning output | Total |
-|---|---:|---:|---:|---:|---:|---:|
-| `gpt-6.2-astra` | 38,408 | 5,911,834,554 | 5,830,906,144 | 28,143,486 | 8,496,281 | 5,939,978,040 |
-| `gpt-6.3-astra` | 96,649 | 13,900,505,106 | 13,805,243,587 | 32,364,305 | 7,308,021 | 13,932,869,411 |
-| Total | 135,057 | 19,812,339,660 | 19,636,149,731 | 60,507,791 | 15,804,302 | 19,872,847,451 |
+| Model | Responses | Input | Cache reads | Cache writes | Output | Reasoning | Total tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `gpt-6.2-astra` | 38,408 | 5,911,834,554 | 5,830,906,144 | 64,261,999 | 28,143,486 | 8,496,281 | 5,939,978,040 |
+| `gpt-6.3-astra` | 96,649 | 13,900,505,106 | 13,805,243,587 | 92,353,691 | 32,364,305 | 7,308,021 | 13,932,869,411 |
+| Total | 135,057 | 19,812,339,660 | 19,636,149,731 | 156,615,690 | 60,507,791 | 15,804,302 | 19,872,847,451 |
 
-Input includes cached tokens. Output includes reasoning tokens. We summed `token_usage_record.payload.usage` once per response ID and verified every increment against the thread total. For 627 responses without a model field, we used the enclosing turn's model. One project thread recorded usage. Eight linked automatic reviews reported no token counts. Unlogged calls and work outside Codex are excluded.
+Input includes cache reads and writes. Output includes reasoning.
+See [development costs](../USAGE.md) for the shared cutoff, counting method
+and API-equivalent prices.
