@@ -12,8 +12,10 @@ library for public downloads.
 | `rubikcube` | 213 kB | Replay 10,770 recorded commands on a fresh simulation and render the full solve. The solver can also generate these commands from scratch. |
 | `imagenet12-rankings` | 3.95 MB | Recount 50,000 original validation predictions against the official ImageNet devkit. |
 | `imagenet12-refit` | 184 MB | Fit the 29 final coefficients from training measurements, using the frozen class kernel. |
+| `imagenet12` | 664.92 GB | Run the trained classifier on raw images with the original ImageNet training gallery. Supply the licensed archives separately. |
 | `wmt14en2de` | 1.20 GB | Recompute the German outputs with the fitted edit selector or fit its five regressors again. Includes machine translations and numerical examples. |
 | `wmt14en2de-ensemble` | 4.40 GB | Recompute the two earlier translation branches or refit all ten upstream decision models. Install alongside `wmt14en2de`. |
+| `wmt14en2de-decoders` | 91.35 GB | Load 66 trained decoder and evidence files. See the [search instructions](../wmt14en2de/DECODERS.md) for required language models and tools. |
 
 ## Smallest checks
 
@@ -75,6 +77,29 @@ python checkpoints.py wmt14en2de-ensemble wmt14en2de/work/checkpoint --gh
 Both bundles use recorded search results and numerical features.
 For translation, scoring and retraining see the
 [expanded WMT14 instructions](../wmt14en2de/CHECKPOINT.md).
+
+## Large model downloads
+
+For classification from raw images, first check the
+[ImageNet archive and storage requirements](../imagenet12/README.md).
+Download into an empty directory and keep the original file layout.
+
+```bash
+python checkpoints.py imagenet12 imagenet12/work/checkpoint --gh
+```
+
+For the optional WMT14 search and evidence models, install all three
+WMT14 bundles together. Verified files will be reused.
+
+```bash
+python checkpoints.py wmt14en2de wmt14en2de/work/checkpoint --gh
+python checkpoints.py wmt14en2de-ensemble wmt14en2de/work/checkpoint --gh
+python checkpoints.py wmt14en2de-decoders wmt14en2de/work/checkpoint --gh
+```
+
+The original searches also use separately obtained language data and
+external toolchains. The [decoder guide](../wmt14en2de/DECODERS.md)
+lists those inputs and explains how to retrain the searches.
 
 ## Integrity and restarts
 

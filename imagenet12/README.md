@@ -30,11 +30,10 @@ competition test result. This system includes methods developed after 2012.
 | Original devkit and an ordered validation TSV | Recount top 1 and top 5 without any model |
 | Original archives, devkit and the included sampling schedule | Rebuild all model components, generate training measurements and evaluate the resulting fit |
 | A matching fitted checkpoint and original ImageNet archives | Classify individual JPEGs or the validation split |
-| Checkpoint and four extra training-measurement files | Refit and verify all 29 final coefficients |
+| [Compact training measurements](#refit-the-final-classifier) and the frozen class kernel, both in the 184 MB download | Refit and verify all 29 final coefficients |
 
-The [download instructions](#download-model-parameters-or-just-the-rankings)
-cover two independent release assets. The original ImageNet archives must
-be obtained separately under their access terms.
+There are three independent downloads. Obtain the original ImageNet
+archives separately under their access terms.
 
 ## Install and test
 
@@ -266,8 +265,27 @@ fewer passes. Other queries never contribute evidence for the current query.
 
 ## Refit the final classifier
 
-This **optional** stage needs the class kernel, gallery calibration and four
-training-only NPZs from the corresponding fit. The original
+### With the compact checkpoint
+
+To refit all 29 slopes from the original numerical training examples, run
+
+```bash
+python ../checkpoints.py imagenet12-refit work/held --gh
+python refit.py work/held --output work/refit.npz
+```
+
+This download includes the fixed class kernel and anonymous responses for
+3,607 held-out training photographs. It requires neither the image archives
+nor the full weights. [The data description](../checkpoints/README.md#refit-the-imagenet-classification-head)
+explains the export. Fitting starts at zero and checks the frozen coefficients
+only after training. We measured a maximum absolute slope difference of
+`6.43e-13`. Use `--refit work/refit.npz` with `predict.py` to evaluate this
+head with the full model.
+
+### From separate measurement files
+
+To reconstruct the numerical examples themselves, use a model with its
+matching gallery calibration and the four files below. The original
 fit used 3,607 queries from the ILSVRC2012 training set. Several upstream
 measurements came from temporary fits excluding those photographs.
 Rescoring training images with the final deployed weights would leak labels.
