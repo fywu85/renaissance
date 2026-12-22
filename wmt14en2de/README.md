@@ -158,15 +158,23 @@ The headline 24.3702 is the highest test BLEU among all 12,978 monitored pairs. 
 
 ## Codex usage during development
 
+We counted project responses from the start of development through
+**2026-12-17 02:26:27.228 UTC**, inclusive. This is the earliest recorded
+check showing that the scorer had finished computing both Cautious scores
+(`dual-regret-expanded-cautious`, 21.7962 validation and 24.3702 monitored
+test BLEU). The scorer had reached paired comparisons. This gives an
+upper bound on when the scores were available.
+
 One translation thread recorded usage, including unsuccessful experiments
-and 728 context compactions. Eight linked automatic reviews recorded no usage.
+and 511 context compactions. Eight linked automatic reviews recorded no usage.
+Later research and work on this release are excluded.
 
 | Model | Responses | Input | Cache reads | Cache writes | Output | Reasoning | Total tokens |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `gpt-6.2-astra` | 38,408 | 5,911,834,554 | 5,830,906,144 | 64,261,999 | 28,143,486 | 8,496,281 | 5,939,978,040 |
-| `gpt-6.3-astra` | 96,649 | 13,900,505,106 | 13,805,243,587 | 92,353,691 | 32,364,305 | 7,308,021 | 13,932,869,411 |
-| Total | 135,057 | 19,812,339,660 | 19,636,149,731 | 156,615,690 | 60,507,791 | 15,804,302 | 19,872,847,451 |
+| `gpt-6.3-astra` | 39,726 | 5,740,119,776 | 5,698,139,744 | 40,749,275 | 14,097,571 | 2,988,260 | 5,754,217,347 |
+| Total | 78,134 | 11,651,954,330 | 11,529,045,888 | 105,011,274 | 42,241,057 | 11,484,541 | 11,694,195,387 |
 
 Input includes cache reads and writes. Output includes reasoning.
-See [development costs](../USAGE.md) for the shared cutoff, counting method
-and API-equivalent prices.
+See [development costs](../USAGE.md) for the counting method and
+API-equivalent prices.
