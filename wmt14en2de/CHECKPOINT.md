@@ -6,10 +6,16 @@ From the repository root, download into a single directory. The first command ge
 
 ```bash
 python checkpoints.py wmt14en2de wmt14en2de/work/checkpoint --gh
-python checkpoints.py wmt14en2de-ensemble wmt14en2de/work/checkpoint --gh
-# Optional for native decoding or regenerating measurements, 91,354,908,808 bytes
-python checkpoints.py wmt14en2de-decoders wmt14en2de/work/checkpoint --gh
 cd wmt14en2de
+```
+
+For the optional sections, run the corresponding download from the **repository root** before returning to `wmt14en2de`.
+
+```bash
+# Ensemble, 4,400,215,205 bytes
+python checkpoints.py wmt14en2de-ensemble wmt14en2de/work/checkpoint --gh
+# Decoders and evidence models, 91,354,908,808 bytes
+python checkpoints.py wmt14en2de-decoders wmt14en2de/work/checkpoint --gh
 ```
 
 ## Recompute the selected translations

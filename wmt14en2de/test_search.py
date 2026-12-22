@@ -8,6 +8,7 @@ import unittest
 
 import numpy as np
 
+from bundles import PARTS
 from compare_search import compare
 from decoder.classes import category, class_ids
 from decoder.factored import coordinates, ordered, pool
@@ -101,6 +102,9 @@ class NativeSearch(unittest.TestCase):
             for mode in ("production", "fit"):
                 self.assertEqual(coordinates(weights[step][mode], weights["transfer"])[1].shape, (70, 2))
         names = json.loads((r / "decoders.json").read_bytes())
+        all_parts = [part for components in PARTS.values() for part in components]
+        self.assertEqual(len(all_parts), len(set(all_parts)))
+        self.assertEqual(set(all_parts), {k.split("/")[1] for k in names})
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
             base = work / "decoders"

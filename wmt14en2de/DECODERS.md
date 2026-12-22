@@ -99,11 +99,12 @@ Place the first three archives from [the archive table](UPSTREAM.md#1-bilingual-
 ```bash
 python corpus.py work/archives work/full --full --jobs "$JOBS"
 python align.py work/full
+python verify.py full work/full
 python train_search.py work/full "$new" --jobs "$JOBS" --memory 3G
 python fit_mert.py "$new" work/mert --threads "$JOBS"
 ```
 
-[train_search.py](train_search.py) accepts `--stage forward`, `reverse`, `pieces`, `chart`, `operations` or `classes`. Run in that order. The word systems use seeded eflomal links. Reverse training mirrors both word streams and alignment positions. The piece system learns 32,000 joint merges and runs fast_align in both directions for five iterations. The phrase systems use spans up to five words. The hierarchical grammar permits two holes and spans up to ten words. The surface and operation models use five-grams. [classes.py](decoder/classes.py) builds German class six-grams, emissions and mappings for bilingual class operations.
+[train_search.py](train_search.py) accepts `--stage forward`, `reverse`, `pieces`, `chart`, `operations` or `classes`. Run in that order. Check a group independently with `python bundles.py "$new" decoders --part classes` or select another group listed by `--help`. The word systems use seeded eflomal links. Reverse training mirrors both word streams and alignment positions. The piece system learns 32,000 joint merges and runs fast_align in both directions for five iterations. The phrase systems use spans up to five words. The hierarchical grammar permits two holes and spans up to ten words. The surface and operation models use five-grams. [classes.py](decoder/classes.py) builds German class six-grams, emissions and mappings for bilingual class operations.
 
 [fit_mert.py](fit_mert.py) reruns native MERT on all 3,000 newstest2013 pairs, starting with the [recorded initial coefficients](decoder/initial.json). These include warm starts from earlier systems. It transforms only the translation field of each 100-best entry into historical scoring tokens, then selects the pass with highest first-choice corpus BLEU. The original selections were passes **1, 6, 2 and 6** for forward, reverse, chart and pieces. Omit `--threads` to use the original 32, 18, 20 and 16 threads. Use `--family NAME` to tune a single search. Add `--check-weights` to require equality with the published coefficients. Supply `--mert work/mert` to `search.py` for new fits.
 
@@ -123,6 +124,7 @@ Under the providers' terms, save the following additional inputs in `work/archiv
 ```bash
 python earlier.py work/archives/dev.tgz work/earlier
 python domain_text.py work/archives work/domains --bilingual
+python verify.py period work/domains
 python exclusions.py work/reserved --exclude-overlap
 python domain_extra.py work/archives work/domains work/earlier/tune.de \
     work/archives/dev16.tgz work/reserved
@@ -140,6 +142,7 @@ bash domains.sh pack work/mixtures work/probing
 python train_factored.py work/domains work/probing/news.klm work/estimates "$new" \
     --jobs "$JOBS" --memory 2G
 python fit_mira.py "$new" work/earlier work/mira --workers 1
+python verify.py mira work/mira
 ```
 
 [train_factored.py](train_factored.py) runs eight stages. For incremental execution specify one `--stage` per invocation, in order.
@@ -205,5 +208,6 @@ python compare_search.py "$r" test work/ranked-test --final-eval
 
 * **Score verification.** The two smaller downloads include the training matrices, the five search outputs, four upstream sets of measured alternatives per split, and the model parameters for ten ensemble and five selector fits. Both the exported and refitted models reproduced the recorded 21.7962 validation and 24.3702 monitored-test translations. [CHECKPOINT.md](CHECKPOINT.md) gives the checks.
 * **Intermediate inputs.** The historical menus contain earlier machine translations and precomputed alternatives. The training drafts, interning anchors and initial menu measurements remain checkpoint inputs. This package does not recreate every earlier decision used to construct them for arbitrary sources. It can refit the models on those measurements, generate the inference drafts and incumbents, and recompute the selector features from them and the rankings.
-* **Native checks.** All six later training stages ran on 6,000 aligned pairs. All eight factored stages ran on 2,560 pairs with small language-model inputs. All five fitted searches decoded new sentences. We exercised MERT and both MIRA variants on small samples. We also reproduced all four selected MERT weight sets from the original validation pass files and the six donor sets and 70 transferred coefficients from the two original MIRA runs. Pooling those original tuning lists reproduced 361,456 factored entries across all 4,851 earlier-news cases.
+* **Full-scale data checks.** Both 4,458,470-line historical training streams, both truecasers and the three German subcorpora matched the original digests. Retraining all ten word-class resources on the 4,500,966-pair preparation reproduced 2,024,696,900 bytes exactly, including the class operation model.
+* **Native checks.** All six later training stages ran on 6,000 aligned pairs. All eight factored stages ran on 2,560 pairs with small language-model inputs. All five fitted searches decoded new sentences. We exercised MERT and both MIRA variants on small samples. The full set of 13,071 prepared tuning pairs matched the original tagged and tokenized inputs. We also reproduced all four selected MERT weight sets from the original validation pass files and the six donor sets and 70 transferred coefficients from the two original MIRA runs. Pooling those original tuning lists reproduced 361,456 factored entries across all 4,851 earlier-news cases.
 * **Remaining dependencies.** Full-size decoder estimation, all 17 years of raw story filtering and the complete large SRILM mixture fit were not rerun together for this release. The native configurations retain learned starting weights and mixture coefficients. Native tie order, GIZA training, library versions and corpus revisions can change outputs. Use the archived ranks and stage checks for the recorded results.
