@@ -13,8 +13,9 @@ Our planner, controller and motion library reproduce the trajectory behind
 our comparison video, including the original assisted cube’s sinusoidal
 detents. The package includes neither the video nor OpenAI policy weights.
 
-**Only the exact reference trajectory has succeeded.** The controller
-receives exact facelets and angles and estimates translation from the hand.
+**Only the exact reference trajectory has succeeded.** The grasp and transfer
+rules were calibrated on this one opening. The controller receives exact
+facelets and angles and estimates translation from the hand.
 It measures between motions, forecasts the next motion and can stop if
 the checks fail. It issues queued commands between measurements. We have
 no evidence of successful recovery from a perturbed opening, generalization
