@@ -11,7 +11,7 @@ from rankings import opponent
 from sift import normalize_components
 from training.dictionaries import jobs
 from training.global_heads import covariance, fold, group, signed, ungroup
-from training.sampling import pair_visitors
+from training.sampling import color_order, pair_visitors
 from training.solvers import multiclass, platt, svm
 from training.store import by_class, slices
 
@@ -331,18 +331,20 @@ def calibrate_pairs(run, order):
 
 def color_and_pairs(run, order, held):
     dictionary = run.cp.arrays(GLOBAL + "opponent-dictionary.npz")
-    cache = run.features(run.split + "/opponent", run.rows, lambda b: opponent(b, dictionary))
+    ids = color_order(run)
+    y = run.labels[ids]
+    cache = run.features(run.split + "/opponent", ids, lambda b: opponent(b, dictionary))
     if not run.cp.exists(COLOR + "bias.npy"):
-        transform = covariance(cache, run.y, len(run.words), layout=LAYOUT)
+        transform = covariance(
+            cache, y, len(run.words), layout=LAYOUT, seed=22420117, pool=np.arange(90000)
+        )
 
         def apply(x):
             z = group(normalize_components(x, *LAYOUT), *LAYOUT)
             return ungroup(z @ transform, *LAYOUT)
 
         restart = run.work.path / run.split / "svm-color.npz"
-        w, b = svm(
-            cache, run.y, len(run.words), apply, device=run.device, state=restart, seed=730637
-        )
+        w, b = svm(cache, y, len(run.words), apply, device=run.device, state=restart, seed=730637)
         run.cp.save(COLOR + "weights.npy", fold(w, transform, LAYOUT))
         run.cp.save(COLOR + "bias.npy", b)
         restart.unlink()
@@ -361,13 +363,13 @@ def color_and_pairs(run, order, held):
         )
     run.cp.save(COLOR + "field-calibration.npz", run.work.arrays("color-calibration.npz"))
     inverse = np.full_like(run.labels, -1)
-    inverse[run.rows] = np.arange(len(run.rows))
+    inverse[ids] = np.arange(len(ids))
     fit = inverse[order[:90].ravel()]
     covariance_rows = inverse[order[90:300].ravel()]
-    basis = color_basis(opponent_rows(cache, fit, run.y, save_mean=True))
+    basis = color_basis(opponent_rows(cache, fit, y, save_mean=True))
     run.cp.save(PAIR + "opponent-basis.npz", basis)
-    color = opponent_rows(cache, covariance_rows, run.y, basis=basis)
-    pair_model(run.cp, "opponent", color, run.y[covariance_rows], run.device)
+    color = opponent_rows(cache, covariance_rows, y, basis=basis)
+    pair_model(run.cp, "opponent", color, y[covariance_rows], run.device)
     data = run.cp.arrays(VOTE + "gallery.npz")
     x = gallery_input(np.column_stack((data["s"], data["n"])))
     pair_model(run.cp, "fisher", x, run.y[run.roles["gallery"]], run.device)

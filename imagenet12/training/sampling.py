@@ -6,7 +6,7 @@ import numpy as np
 
 from training.store import by_class, sha
 
-SCHEDULE = "f0cc34b62b38f98993e4775fe2d1f292578183903bf8eb0a3d8db3d488eae240"
+SCHEDULE = "4438369e7e10de74fb213c4c62f72632e1efa7c3f51d40108519d34cea9f3af8"
 
 
 def training_roles(parts, labels):
@@ -86,6 +86,22 @@ def opponent_sample(parts):
         raise ValueError("Changed training schedule")
     with np.load(path) as f:
         return parts["dev"][f["opponent"]]
+
+
+def color_order(run):
+    """The opponent-channel training order starts with several balanced samples."""
+    path = Path(__file__).with_suffix(".npz")
+    if sha(path) != SCHEDULE:
+        raise ValueError("Changed training schedule")
+    with np.load(path, allow_pickle=False) as f:
+        dev = run.parts["dev"]
+        first = f["color_prefix"]
+        rows = np.concatenate((dev[first], np.delete(dev, first)))
+        if run.split == "full":
+            rows = np.concatenate((rows, run.parts["holdout"][f["color_tail"]]))
+    if not np.array_equal(np.sort(rows), np.sort(run.rows)):
+        raise ValueError("Different colour population")
+    return rows
 
 
 def specialist_key(run, i):

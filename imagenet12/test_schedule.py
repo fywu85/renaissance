@@ -20,9 +20,13 @@ class TestSchedule(TestCase):
         path = Path(sampling.__file__).with_suffix(".npz")
         self.assertEqual(sha(path), sampling.SCHEDULE)
         with np.load(path, allow_pickle=False) as f:
-            self.assertEqual(set(f), {"prefix", "opponent", "exclude", "transfer"})
+            self.assertEqual(
+                set(f), {"prefix", "opponent", "exclude", "transfer", "color_prefix", "color_tail"}
+            )
             for k, n, limit in (
                 ("prefix", 180000, 1231167),
+                ("color_prefix", 360000, 1231167),
+                ("color_tail", 50000, 50000),
                 ("opponent", 3000, 1231167),
                 ("exclude", 443, 50000),
                 ("transfer", 3607, 50000),

@@ -7,6 +7,7 @@ from features import encode, unit_rows
 from photos import GLOBAL, VOTE
 from rankings import opponent
 from sift import CFG, normalize_components
+from training.sampling import color_order
 from training.solvers import svm
 from training.store import slices
 
@@ -35,11 +36,13 @@ def whiten(second, within):
     return w * np.sqrt(np.trace(second) / np.sum(second * (w @ w.T)))
 
 
-def covariance(data, y, c, per_class=60, shards=1500, layout=(2, 1024, 66)):
-    seed = 22418437
-    rng = np.random.default_rng([seed, 1])
-    chosen = np.sort(rng.choice(len(y) // data.step, shards, replace=False))
-    pool = (chosen[:, None] * data.step + np.arange(data.step)).ravel()
+def covariance(
+    data, y, c, per_class=60, shards=1500, layout=(2, 1024, 66), seed=22418437, pool=None
+):
+    if pool is None:
+        rng = np.random.default_rng([seed, 1])
+        chosen = np.sort(rng.choice(len(y) // data.step, shards, replace=False))
+        pool = (chosen[:, None] * data.step + np.arange(data.step)).ravel()
     rows = np.concatenate(
         [
             np.random.default_rng([seed, 2, k]).choice(
@@ -147,9 +150,16 @@ def train(run):
             f"{run.split}/{name}-bias.npy"
         )
 
-    def solve(data, name, **kwargs):
+    def solve(data, name, labels=None, **kwargs):
         restart = run.work.path / run.split / ("svm-" + name + ".npz")
-        w, b = svm(data, run.y, len(run.words), device=run.device, state=restart, **kwargs)
+        w, b = svm(
+            data,
+            run.y if labels is None else labels,
+            len(run.words),
+            device=run.device,
+            state=restart,
+            **kwargs,
+        )
         return w, b, restart
 
     def snapshot(epoch, w, b):
@@ -185,8 +195,9 @@ def train(run):
 
     if not done("opponent"):
         enc = cp.arrays(GLOBAL + "opponent-dictionary.npz")
-        color = run.features(run.split + "/opponent", run.rows, lambda b: opponent(b, enc))
-        w, b, restart = solve(color, "opponent", seed=730637)
+        ids = color_order(run)
+        color = run.features(run.split + "/opponent", ids, lambda b: opponent(b, enc))
+        w, b, restart = solve(color, "opponent", labels=run.labels[ids], seed=730637)
         persist("opponent", w, b)
         restart.unlink()
         del w

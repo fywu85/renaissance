@@ -132,6 +132,8 @@ def populations(run):
     orders = {}
     for split in ("dev", "full"):
         run.phase(split)
+        color = sampling.color_order(run)
+        np.testing.assert_array_equal(np.bincount(run.labels[color[:90000]]), np.full(1000, 90))
         orders[split] = sampling.specialists(run)
         np.testing.assert_array_equal(
             run.labels[orders[split]], np.tile(np.arange(1000), (300, 1))
