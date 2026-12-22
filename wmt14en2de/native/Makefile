@@ -5,7 +5,9 @@ OUT ?= work/native
 MOSES ?= work/tools/moses
 MOSES_LIB ?= $(firstword $(wildcard $(MOSES)/moses/bin/*/release/link-static/threading-multi/libmoses.a))
 COMMON = -O3 -ffp-contract=off -fopenmp
-BOOST_FLAGS = $(if $(BOOST_ROOT),-I$(BOOST_ROOT)/include -L$(BOOST_ROOT)/lib)
+BOOST_LIB_DIRS = $(if $(BOOST_ROOT),$(wildcard $(BOOST_ROOT)/lib $(BOOST_ROOT)/lib64))
+BOOST_FLAGS = $(if $(BOOST_ROOT),-I$(BOOST_ROOT)/include) \
+    $(foreach dir,$(BOOST_LIB_DIRS),-L$(dir) -Wl,-rpath,$(abspath $(dir)))
 LIBS = -pthread -lz -lbz2 -llzma
 FITS = index catalog continuations extract dictionary table orientation examples estimate priors
 SCORES = compose local likelihood matching window news ballots.so risk.so

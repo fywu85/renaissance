@@ -1,12 +1,27 @@
+import json
+from pathlib import Path
 import unittest
 
 import numpy as np
 
-from ensemble import efficient, fit_target
+from ensemble import STAGES, efficient, fit_target
+from verify import verify
 from paired import derivatives, sums
 
 
 class Exchanges(unittest.TestCase):
+    def test_historical_decisions(self):
+        ref = json.loads(Path(__file__).with_name("reference.json").read_bytes())
+        for split in ("validation", "test"):
+            files = ref["decisions"][split]
+            self.assertEqual(set(files), {stage + ".de" for stage in STAGES})
+            self.assertEqual(files["paths.de"], ref["inputs"][split]["draft.de"])
+            self.assertEqual(files["restoration.de"], ref["inputs"][split]["prior.de"])
+        with self.assertRaisesRegex(ValueError, "--final-eval"):
+            verify("decisions", None, "test")
+        with self.assertRaisesRegex(ValueError, "No recorded decisions"):
+            verify("decisions", None, "fit")
+
     def test_frontier(self):
         # A better score on another sentence or another width is irrelevant.
         keep = efficient(

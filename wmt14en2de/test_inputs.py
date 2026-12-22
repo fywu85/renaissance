@@ -1,7 +1,9 @@
 """Small offline checks on the expanded file formats."""
 
 import gzip
+import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -59,6 +61,20 @@ class InputsTest(unittest.TestCase):
         self.assertEqual(earlier.records(data), {("D1", 4): ("en", "A & B")})
         with self.assertRaises(ValueError):
             earlier.records(data + data)
+
+    def test_native_dependencies(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            with self.assertRaisesRegex(FileNotFoundError, "native/Makefile"):
+                measure.check_native(folder)
+            for program in ("window", "news", "matching", "likelihood", "local"):
+                (folder / program).symlink_to(sys.executable)
+            with patch("measure.shutil.which", return_value="ldd"), patch("measure.subprocess.run") as run:
+                run.return_value.stdout = "libboost_thread.so => not found\n"
+                with self.assertRaisesRegex(RuntimeError, "LD_LIBRARY_PATH.*libboost_thread"):
+                    measure.check_native(folder)
+                run.return_value.stdout = "libboost_thread.so => /lib/libboost_thread.so\n"
+                measure.check_native(folder)
 
     def test_measurement_layout(self):
         columns = measure.columns()

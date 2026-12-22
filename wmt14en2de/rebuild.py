@@ -8,6 +8,7 @@ import sys
 
 from compare_search import compare
 from evaluate import evaluate, guard, raw, SPLITS
+from measure import check_native
 from release import EXPECTED, check_data, checksum, verify as verify_files
 from verify import verify
 
@@ -135,6 +136,8 @@ def main():
         p.error("The fit split always trains new weights")
     if a.stage == "ensemble" and a.split != "fit":
         p.error("The ensemble training stage is only for fit")
+    if a.stage in (None, "measure"):
+        check_native(a.native)
     a.work.mkdir(parents=True, exist_ok=True)
     a.weights = a.root if a.published else a.work / "trained"
     a.inputs = a.work / "inputs" / a.split

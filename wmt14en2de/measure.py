@@ -2,6 +2,8 @@
 
 import argparse
 import json
+import os
+import shutil
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
@@ -115,6 +117,21 @@ def describe(folder, models, coords, temp):
         raise ValueError("Wrong number of proposals")
 
 
+def check_native(native):
+    """Detect missing executables and shared libraries before rescoring a whole corpus."""
+    programs = [native / name for name in ("window", "news", "matching", "likelihood", "local")]
+    for path in programs:
+        if not path.is_file() or not os.access(path, os.X_OK):
+            raise FileNotFoundError(f"Missing executable {path}. Build with make -f native/Makefile")
+    if shutil.which("ldd"):
+        result = subprocess.run(["ldd", *programs], env={**os.environ, "LC_ALL": "C"},
+                                text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        missing = sorted({row.strip() for row in result.stdout.splitlines() if "not found" in row})
+        if missing:
+            raise RuntimeError("Missing native dependencies. Install the matching libraries or "
+                               "set LD_LIBRARY_PATH to their directory. " + ", ".join(missing))
+
+
 def measure(args):
     guard(args.split, args.final_eval)
     dest, models = args.folder, args.models
@@ -126,6 +143,7 @@ def measure(args):
         np.save(dest / "measurements.npy", np.empty((0, len(columns())), "f"))
         (dest / "columns.json").write_text(json.dumps(columns()) + "\n")
         return pack(dest, args.split, args.final_eval)
+    check_native(args.native)
     with TemporaryDirectory(dir=dest) as tempdir:
         temp = Path(tempdir)
         describe(dest, models, scores[:, [1, 3, 4]], temp)

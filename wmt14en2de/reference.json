@@ -46,6 +46,22 @@
     "clean.de": "88845dff7ba7832035a10176f3428aef4d14122a00560af50c3a308a071b7486",
     "clean.en": "aa51a19404d54cf3107ce98b42859d8ee6a4e58b1d5d1afe90bb720a83764f40"
   },
+  "decisions": {
+    "test": {
+      "exchanges.de": "f9a62076a8e6c93679e755f9a9b5f1cb5443910bda9ae4eb482c5437473b5a94",
+      "paths.de": "cd326b4fe5896ee58c95e3f09154926325dd32438073b4abd44ce453ca9db0e0",
+      "placement.de": "43720b889e4d82b53b5a8e2c70d50643735e5c98635e668b1e7864453c168531",
+      "restoration.de": "5dc75e87a9b01bbba210cd625ed5747381b4d3f464dacbdbe11eaa6f5debb10a",
+      "survival.de": "517a91d22737262f27741677046cfcbab4e45887d37e319131ffc880c8faecd8"
+    },
+    "validation": {
+      "exchanges.de": "57fdfab45b75891e1f5b23b5bfa4581e93547b4fbf0d27126d814621b3ffd00c",
+      "paths.de": "57fdfab45b75891e1f5b23b5bfa4581e93547b4fbf0d27126d814621b3ffd00c",
+      "placement.de": "309db00e09444aa8ce74649cfa2fd911eb6558394318fb592a058850be034227",
+      "restoration.de": "f1546869ab3795525f661bab9727c8b78b811cbaaf6fc5dc74ba9a592ae7ebd2",
+      "survival.de": "2a97ba8edb0ce14253cc02693f58a960053b0e1e84f64fff32f4b5fc990f08ae"
+    }
+  },
   "domains": {
     "commoncrawl.de": "4dead18de368b840197fc5bfb5c757ff44b16c038cd8e72bb91e5f258591fa91",
     "europarl-extra.de": "58d3bf92dac57140cc458816a567a2ffc87307be4e23874d5884c8a973ccb2dd",
