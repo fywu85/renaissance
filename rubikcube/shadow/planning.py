@@ -3,7 +3,7 @@
 import logging
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
-from itertools import groupby
+from itertools import groupby, pairwise
 from os import cpu_count
 from threading import Lock
 
@@ -173,7 +173,7 @@ def _short_pinky_solution(board):
     for depth in range(6):
         matches = [head + finishes[state] for state, head in layer.items() if state in finishes]
         if matches:
-            path = min(matches, key=lambda p: (len(p), sum(a != b for a, b in zip(p, p[1:])), p))
+            path = min(matches, key=lambda p: (len(p), sum(a != b for a, b in pairwise(p)), p))
             # A shortest directed path has at most three consecutive turns of one face.
             suffix = ("'", "2", "")
             return tuple(FACES[face] + suffix[sum(1 for _ in run) - 1] for face, run in groupby(path))
@@ -202,9 +202,9 @@ def pinky_two_phase_plan(board):
 
     def workload(moves):
         strokes = pinky_quarters(moves)
-        changes = sum(a != b for a, b in zip(strokes, strokes[1:]))
+        changes = sum(a != b for a, b in pairwise(strokes))
         quarters = sum(1 + token.endswith("2") for token in moves)
-        opposite = sum(_OPPOSITE[a[0]] == b[0] for a, b in zip(strokes, strokes[1:]))
+        opposite = sum(_OPPOSITE[a[0]] == b[0] for a, b in pairwise(strokes))
         return len(strokes), changes, quarters, opposite
 
     limit = workload(chosen)
@@ -244,3 +244,30 @@ def pinky_two_phase_plan(board):
     if apply_logical_moves(board, chosen) != SOLVED_STR:
         raise RuntimeError("the two-phase route failed material facelet replay")
     return chosen
+
+
+def prefer_forward_pivots(moves):
+    """Order commuting opposite layers for the wider forward wrist sweep.
+
+    After rolling from one working face to the next, the previous top
+    identifies which edge points away from the wrist. Its opposite is
+    already facing the wrist. For three mutually perpendicular faces, the
+    handedness of the normals determines the direction of the next pivot.
+    """
+    route = list(moves)
+
+    def normal(i):
+        return NORMALS[FACES.index(route[i][0])]
+
+    for i in range(2, len(route) - 1):
+        # Exchange only an isolated pair. Never split a run of one layer.
+        if normal(i) @ normal(i + 1) != -1 or normal(i - 1) @ normal(i):
+            continue
+        if i + 2 < len(route) and normal(i + 2) @ normal(i):
+            continue
+        # Revisiting the previous top would require about half a revolution.
+        # Take its opposite first and keep the same two-roll transfer.
+        previous, top, candidate = normal(i - 2), normal(i - 1), normal(i)
+        if previous @ candidate == 1 or np.cross(previous, top) @ candidate > 0:
+            route[i], route[i + 1] = route[i + 1], route[i]
+    return tuple(route)

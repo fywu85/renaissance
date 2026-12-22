@@ -1,6 +1,7 @@
 """Fit translation in private simulations using hand and angle measurements."""
 
 from dataclasses import dataclass
+from functools import cached_property
 
 import mujoco
 import mujoco.rollout
@@ -8,6 +9,7 @@ import numpy as np
 
 from .scene import CUBE_MASS, NOMINAL_RELEASE
 from .sensors import HandContacts, articulation_addresses
+from .support import MAX_OTHER_ANGLE
 
 
 @dataclass(frozen=True)
@@ -58,30 +60,7 @@ class RestingContactFit:
         self.close()
 
     def _surface_height(self, position):
-        """Place the cubelet hulls on the upper surface of the hand at this lateral position."""
-        model, data = self.model.m, self.workspace
-        scene, q = self.model.scene, self.model.scene.free_qpos
-        point = position.copy()
-        point[2] -= 0.005
-        for _ in range(8):
-            data.qpos[q : q + 3] = point
-            mujoco.mj_kinematics(model, data)
-            mujoco.mj_collision(model, data)
-            a, b = data.contact.geom.T
-            hand = scene._cube_support_pairs[a, b] == 1
-            delta = 0.006
-            if hand.any():
-                cube_second = model.body_rootid[model.geom_bodyid[b[hand]]] == scene.core
-                vertical = data.contact.frame[hand, 2] * np.where(cube_second, 1.0, -1.0)
-                top = vertical > 0.18
-                delta = 0.003
-                if top.any():
-                    delta = np.min(data.contact.dist[hand][top] / vertical[top])
-            delta += 0.0001
-            point[2] -= np.clip(delta, -0.008, 0.006)
-            if abs(delta) < 0.000016:
-                break
-        return point
+        return surface_position(self.model.scene, self.model.m, self.workspace, position)
 
     def _residual(self, sample, template, control, velocity, prior, prior_weight=0.8):
         model, scene = self.model.m, self.model.scene
@@ -309,3 +288,133 @@ class ShadowRegistration(RestingContactFit):
         )
         mujoco.mj_forward(model, trial)
         return trial
+
+
+def surface_position(scene, model, data, position):
+    """Fit the cubelet hulls to the hand at a fixed horizontal position in a scratch workspace."""
+    q = scene.free_qpos
+    point = position.copy()
+    point[2] -= 0.005
+    for _ in range(8):
+        data.qpos[q : q + 3] = point
+        mujoco.mj_kinematics(model, data)
+        mujoco.mj_collision(model, data)
+        a, b = data.contact.geom.T
+        hand = scene._cube_support_pairs[a, b] == 1
+        delta = 0.006
+        if hand.any():
+            cube_second = model.body_rootid[model.geom_bodyid[b[hand]]] == scene.core
+            vertical = data.contact.frame[hand, 2] * np.where(cube_second, 1.0, -1.0)
+            top = vertical > 0.18
+            delta = 0.003
+            if top.any():
+                delta = np.min(data.contact.dist[hand][top] / vertical[top])
+        delta += 0.0001
+        point[2] -= np.clip(delta, -0.008, 0.006)
+        if abs(delta) < 0.000016:
+            break
+    return point
+
+
+SLOW_WRIST_RAD_S = 0.003
+
+
+class PalmRegistration(ShadowRegistration):
+    """Resolve a resting surface over the curved finger links."""
+
+    @cached_property
+    def _surface_workspace(self):
+        model = self.model.m
+        return model, mujoco.MjData(model)
+
+    def wrist_prior(self, obs, prior=NOMINAL_RELEASE):
+        """Remove the residual wrist acceleration from a slow, supported return."""
+        position = super().wrist_prior(obs, prior)
+        model, data = self.model.m, self.workspace
+        wrist = model.joint("rh_WRJ1").id
+        dof = model.jnt_dofadr[wrist]
+        velocity = data.qvel[dof]
+        # The slow decay approximation is local to the final open dwell.
+        # Leave larger transients to the normal contact fit and reweigh guard.
+        if abs(velocity) >= SLOW_WRIST_RAD_S or velocity == 0.0:
+            return position
+
+        # Differentiate inverse dynamics on the same empty hand. This
+        # includes low-speed friction as well as the nominal viscous loss.
+        torque = data.qfrc_inverse[dof]
+
+        def derivative(values, index):
+            step = 1.0e-7
+            original = values[index]
+            values[index] = original + step
+            mujoco.mj_inverse(model, data)
+            values[index] = original
+            return (data.qfrc_inverse[dof] - torque) / step
+
+        stiffness = derivative(data.qpos, model.jnt_qposadr[wrist])
+        damping = derivative(data.qvel, dof)
+        inertia = derivative(data.qacc, dof)
+        mujoco.mj_inverse(model, data)
+        if damping <= 0.0:
+            return position
+        # At a fixed target the slow mode follows b * v + k * x = 0.
+        # Its acceleration is -k * v / b. Subtract the inertial torque
+        # before attributing the rest of the load to the puzzle.
+        stiffness += model.actuator("rh_A_WRJ1").gainprm[0]
+        acceleration = -stiffness / damping * velocity
+        moment = np.cross(-CUBE_MASS * model.opt.gravity, data.xaxis[wrist])
+        return position - inertia * acceleration * moment / (moment @ moment)
+
+    def _surface_height(self, position):
+        # Extrapolating from one penetration normal can skip over a shallow
+        # contact patch when a cubelet bridges two fingers. Bracket the first
+        # supporting contact to within 11 micrometres before refining depth.
+        model, data = self._surface_workspace
+        data.qpos[:] = self.workspace.qpos
+        scene = self.model.scene
+        point = position.copy()
+        low, high = point[2] - 0.021, point[2] + 0.021
+        for _ in range(12):
+            point[2] = 0.5 * (high + low)
+            data.qpos[scene.free_qpos : scene.free_qpos + 3] = point
+            mujoco.mj_kinematics(model, data)
+            mujoco.mj_collision(model, data)
+            if not data.ncon:
+                high = point[2]
+                continue
+            a, b = data.contact.geom.T
+            hand = scene._cube_support_pairs[a, b] == 1
+            first = model.body_rootid[model.geom_bodyid[a[hand]]] == scene.core
+            vertical = data.contact.frame[hand, 2] * np.where(first, -1.0, 1.0)
+            if np.any(vertical > 0.18):
+                low = point[2]
+            else:
+                high = point[2]
+        point[2] = low - 0.0001
+        return point
+
+
+class ReleaseRegistration(ShadowRegistration):
+    """Weigh a stable initial release before fully seating the puzzle.
+
+    The common release sampler checks that no turn is underway. A slightly
+    twisted layer can still rest against the palm outside the turn-ready
+    tolerance. Keep the actual angular readings in the predicted geometry.
+    """
+
+    def _articulated_state(self, observed, packet, targets):
+        """Build a rollout template retaining every measured cubelet angle."""
+        data = self.world(observed, packet, targets, NOMINAL_RELEASE)
+        self.workspace = data
+        template = np.empty(mujoco.mj_stateSize(self.model.m, self.state))
+        mujoco.mj_getState(self.model.m, data, template, self.state)
+        control = np.r_[data.ctrl, data.qfrc_applied][None, None, :]
+        return template, control, data.qvel.copy()
+
+    def _measured_state(self, observed, packet, targets):
+        if packet.aligned:
+            return super()._measured_state(observed, packet, targets)
+        error = packet.max_layer_misalignment_rad
+        if error is None or not 0.0 <= error < MAX_OTHER_ANGLE:
+            raise ValueError("release exceeds the supported transfer tolerance")
+        return self._articulated_state(observed, packet, targets)

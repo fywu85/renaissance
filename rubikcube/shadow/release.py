@@ -1,72 +1,84 @@
-"""Seeded TNoodle challenge and drop onto the palm."""
+"""Reconstruct the hand and puzzle at the start of the uncut 2019 demonstration."""
 
 import mujoco
 import numpy as np
-from scipy.spatial.transform import Rotation
 
-from .cube import SOLVED_STR, apply_moves, extract_cube_state, inverse_moves
-from .physics import ForwardModel, restore, snapshot
-from .planning import apply_logical_moves, solve_facelets
-from .scene import OPEN_TARGET, PITCH, SIDE
+from .cube import apply_moves, extract_cube_state, inverse_moves
+from .physics import ForwardModel
+from .planning import solve_facelets
+from .sensors import SEATED_ANGLE
 
-SEED = 20261122
-SCRAMBLE = "F L' F' D2 B' D L F' D2 B2 R F2 U2 R U2 R U2 R2 F'"
-BOARD = "UBRRUDDDDBLBRRRFUURRLFFFBFDULRDDFDLFFBBULDFBLULLUBBRUL"
+BOARD = "RFUDULRLFDUFRRULDDBBLRFDBRFRBUBDLUFLDBDULFBUURDFRBFBLL"
+
+# Estimated from the clip. Radians in the MJCF's hand joint order, then
+# metres and a scalar-first quaternion in the simulator's world frame.
+HAND = (
+    -0.220727122,
+    -0.203663531,
+    -0.294631172,
+    0.675190082,
+    1.45243104,
+    0.056362927,
+    -0.04817536,
+    0.698519335,
+    1.390321394,
+    0.0,
+    -0.113802697,
+    0.646108179,
+    1.140199057,
+    0.215007764,
+    0.0,
+    -0.349066,
+    1.051703057,
+    0.83592831,
+    0.517028011,
+    -0.754790656,
+    0.788533294,
+    -0.023334245,
+    -0.174539224,
+    1.034783691,
+)
+POSE = (
+    -0.018671328264,
+    0.112442371325,
+    0.138723008588,
+    -0.042993385670700573,
+    0.6897071629744466,
+    0.1861533028873844,
+    0.6984286262421009,
+)
 
 
-def _stable(model, data):
-    """Check a further 240 ms on a copy without changing the release."""
-    trial = restore(model, snapshot(model, data))
-    s = model.scene
-    center = trial.xpos[s.core].copy()
-    quaternion = trial.xquat[s.core].copy()
-    v = model.m.jnt_dofadr[model.m.joint("cube_free").id]
-    for step in range(13):
-        if step:
-            model.integrate(trial)
-        if (
-            not s.supports_cube(trial)
-            or trial.xpos[s.core, 2] < 0.055
-            or np.linalg.norm(trial.qvel[v : v + 3]) > 0.01
-            or np.linalg.norm(trial.qvel[v + 3 : v + 6]) > 0.25
-            or np.linalg.norm(trial.xpos[s.core] - center) > 0.0015
-            or abs(trial.xquat[s.core] @ quaternion) < np.cos(np.deg2rad(1.0))
-        ):
-            return False
-    return True
-
-
-def release(model: ForwardModel, board=BOARD, seed=SEED):
-    """Use the first supported release. Only this initializer writes evaluation poses."""
-    if apply_logical_moves(SOLVED_STR, SCRAMBLE.split()) != BOARD:
-        raise ValueError("TNoodle scramble and starting facelets disagree")
-    solution = solve_facelets(board)
+def release(model: ForwardModel):
+    """Set the initial pose once and let the hand settle freely for two seconds."""
+    scene, m = model.scene, model.m
+    data = mujoco.MjData(m)
+    # Invert the primary solution to set the stickers and hidden center hinge
+    # angles. The pinky planner can subsequently choose a different route.
+    solution = solve_facelets(BOARD)
     if solution is None:
         raise ValueError("invalid starting board")
-    rng = np.random.default_rng(np.random.SeedSequence([seed, 613]))
-    q = model.scene.free_qpos
-    for attempt in range(1, 33):
-        data = mujoco.MjData(model.m)
-        data.ctrl[model.scene.actuators] = OPEN_TARGET
-        pose = data.qpos[q : q + 7]
-        angle = rng.uniform(-np.pi, np.pi)
-        pose[:2] += 0.015 * np.sqrt(rng.random()) * np.array([np.cos(angle), np.sin(angle)])
-        rotation = Rotation.random(random_state=rng)
-        pose[3:] = np.roll(rotation.as_quat(), 1)
-        pose[2] += (PITCH + SIDE / 2) * (np.abs(rotation.as_matrix()[2]).sum() - 1)
-        # The same facelets can have different center hinge angles. Initialize
-        # by inverting the primary two-phase solution for reproducible hinges.
-        apply_moves(model.scene, data, inverse_moves(solution))
-        while data.ncon:
-            external = np.isin(data.contact.geom, model.scene.geoms).sum(axis=1) == 1
-            depths = data.contact.dist[external]
-            if not depths.size or depths.min() >= 0:
-                break
-            pose[2] += max(0.001, -depths.min() + 0.0001)
-            mujoco.mj_forward(model.m, data)
-        for _ in range(100):
-            model.integrate(data)
-        data.time = 0.0
-        if extract_cube_state(model.scene, data).confirms(board) and _stable(model, data):
-            return data, attempt
-    raise RuntimeError("no stable release in 32 attempts")
+    apply_moves(scene, data, inverse_moves(solution))
+    data.qpos[scene.hand_qpos] = HAND
+    data.qpos[scene.free_qpos : scene.free_qpos + 7] = POSE
+    data.qacc_warmstart.fill(0)
+    mujoco.mj_forward(m, data)
+
+    # Balance gravity through all 20 actuators, including the four tendons.
+    jac = np.zeros((m.nu, m.nv))
+    mujoco.mju_sparse2dense(
+        jac, data.actuator_moment, data.moment_rownnz, data.moment_rowadr, data.moment_colind
+    )
+    effort = np.linalg.lstsq(jac.T, data.qfrc_bias, rcond=None)[0]
+    rest = data.actuator_length + effort / m.actuator_gainprm[:, 0]
+    rest[m.actuator("rh_A_WRJ1").id] += 0.007  # wrist flexion under the cube's weight
+    data.ctrl[:] = np.clip(rest, *m.actuator_ctrlrange.T)
+    data.qacc_warmstart.fill(0)
+    for _ in range(100):
+        model.integrate(data)
+    mujoco.mj_forward(m, data)
+    if not scene.supports_cube(data) or not extract_cube_state(
+        scene, data, BOARD, SEATED_ANGLE
+    ).confirms(BOARD):
+        raise RuntimeError("opening did not settle with the reconstructed board supported")
+    return data

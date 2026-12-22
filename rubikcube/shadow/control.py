@@ -53,6 +53,7 @@ class ShadowPolicy:
         self.completed = 0
         self.stroke = None
         self.commands = deque([self.targets] * 10)
+        self.last_fit = None
 
     @property
     def done(self):
@@ -70,6 +71,7 @@ class ShadowPolicy:
                     alternate = registration.on_palm(obs, angles, self.targets, position_prior=prior)
                     if alternate.residual < estimate.residual:
                         estimate = alternate
+            self.last_fit = estimate
             return registration.world(obs, angles, self.targets, estimate.position)
 
     def _grip_path(self, name):
@@ -85,10 +87,31 @@ class ShadowPolicy:
             sweep[:, :16] = self.pinch_command[:16]
         return sweep
 
+    @property
+    def _roll_target(self):
+        """The working face for the next whole-cube rotation."""
+        return self.requests[self.completed]
+
     def _face_up(self, world):
         rotation = world.xmat[self.forward.scene.core].reshape(3, 3)
-        requested = NORMALS[FACES.index(self.requests[self.completed][0])]
+        requested = NORMALS[FACES.index(self._roll_target[0])]
         return rotation[2] @ requested >= 0.95
+
+    def _stalled_pivot(self, world, error):
+        """Stop if the last palm pivot failed to improve the measured bearing."""
+        self.failure = "the palm pivot did not advance the requested face"
+
+    def _pivot(self, error, position):
+        """Choose a supported pivot for the measured bearing and estimated center."""
+        return palm_pivot(error, position)
+
+    def _landing(self, position, rotation):
+        """Choose a pull from the current estimate in hand coordinates."""
+        return return_motion(position, rotation)
+
+    def _grasp(self, position, rotation):
+        """Choose a calibrated pinch from the reweighed puzzle pose."""
+        return nearest_region(GRASPS, position, rotation)
 
     def _preview(self, trial, targets, phase):
         """Check every native step on the estimated placement before issuing a path."""
@@ -119,11 +142,14 @@ class ShadowPolicy:
                 targets = self.motions[name]
                 trial = restore(self.forward, initial)
             issue = self._preview(trial, targets, phase)
-            if issue is None and alternatives and phase == "guide_to_palm":
-                # A barely moving catch can leave the same edge caught
-                # between two fingers. Try a different curl before committing.
-                if start_y - trial.xpos[self.forward.scene.core, 1] < 0.4 * PITCH:
-                    issue = "forecast did not draw the cube far enough onto the fingers"
+            # A small pull can leave the same edge caught between two fingers.
+            if (
+                issue is None
+                and alternatives
+                and phase == "guide_to_palm"
+                and start_y - trial.xpos[self.forward.scene.core, 1] < 0.4 * PITCH
+            ):
+                issue = "forecast did not draw the cube far enough onto the fingers"
             if issue is None:
                 self.forecast = trial
                 if phase == "recover_pinch":
@@ -191,7 +217,7 @@ class ShadowPolicy:
             if not self._ready_to_pivot(world):
                 return
             rotation = world.xmat[self.forward.scene.core].reshape(3, 3)
-            error = wrist_error(rotation, move)
+            error = wrist_error(rotation, self._roll_target)
             if error is None:
                 self.failure = "the requested face is outside the wrist roll approach"
                 return
@@ -203,11 +229,11 @@ class ShadowPolicy:
                 motion = np.vstack((self.motions["pivot_close"], np.tile(OPEN_TARGET, (18, 1))))
                 self._transfer(world, motion, "reorient_cube")
                 return
-            pivot = palm_pivot(error, center)
+            pivot = self._pivot(error, center)
             if pivot is not None:
                 remaining = pivot.remaining(error)
                 if self.last_pivot_error is not None and remaining >= self.last_pivot_error - 2.0:
-                    self.failure = "the palm pivot did not advance the requested face"
+                    self._stalled_pivot(world, error)
                     return
                 self.last_pivot_error = remaining
                 self.clockwise = pivot.clockwise
@@ -237,7 +263,7 @@ class ShadowPolicy:
                 return
             # Reweigh the load between pulls. A small error at release can
             # otherwise shift the catch to a neighboring finger.
-            landing = return_motion(world.xpos[self.forward.scene.core], rotation)
+            landing = self._landing(world.xpos[self.forward.scene.core], rotation)
             if landing.motion == self.previous_pull:
                 self.failure = "the return did not advance the puzzle toward the palm"
                 return
@@ -249,7 +275,7 @@ class ShadowPolicy:
             world = self._register(obs, angles)
             if self.after_roll:
                 core = self.forward.scene.core
-                self.grip = nearest_region(GRASPS, world.xpos[core], world.xmat[core].reshape(3, 3))
+                self.grip = self._grasp(world.xpos[core], world.xmat[core].reshape(3, 3))
             self._transfer(world, self._grip_path("brace"), "repinch_after_rotation")
         elif self.phase == "repinch_after_rotation":
             if self.grip and self.grip.refit and obs["tactile_in_contact"][[0, 3]].all():
@@ -258,6 +284,7 @@ class ShadowPolicy:
                 with ShadowRegistration(self.forward, self.workers) as registration:
                     prior = self.forecast.xpos[self.forward.scene.core]
                     estimate = registration.in_grip(obs, angles, self.targets, prior)
+                    self.last_fit = estimate
                     self.forecast = registration.world(obs, angles, self.targets, estimate.position)
             pair = measured_support(self.hand, obs, self.forecast, move)
             if pair is None:
