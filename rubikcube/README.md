@@ -11,7 +11,8 @@ cube to the opening frames. The stored coordinates specify the simulation
 precisely. The video cannot establish the physical pose to that precision.
 Our planner, controller and motion library reproduce the trajectory behind
 our comparison video, including the original assisted cube’s sinusoidal
-detents. The package includes neither the video nor OpenAI policy weights.
+detents. The [standalone renderer](#render-the-full-solve) uses the simulated poses.
+No OpenAI footage or policy weights are bundled.
 
 **Only the exact reference trajectory has succeeded.** The grasp and transfer
 rules were calibrated on this one opening. The controller receives exact
@@ -64,6 +65,52 @@ second rebuilds the hand and puzzle, replays the commands without constructing
 the controller, and checks each recorded integration state by digest. After
 validating the stroke count, it removes any previous `verify.json` and writes
 a new one only after all checks pass. The replay never loads recorded poses.
+
+## Render the full solve
+
+The optional film renderer makes a **standalone** H.264 MP4 from the
+commands in `out/opening/motors.npz`. It needs a C++17 compiler with
+OpenMP, for example g++ on Linux. The Python dependencies supply Embree 3
+and FFmpeg. A display, GPU, external assets and the 2019 footage are all
+optional.
+
+In the environment used for the solve, run
+
+```bash
+uv pip install -r shadow/film/requirements.txt
+python -m shadow.film out/opening --threads 16
+```
+
+The command repeats the physical audit and checks the exact demo digest
+before rendering. It samples the freshly simulated body frames at 25 fps.
+The first frame shows the settled opening. The last shows the end of the
+one-second solved hold at 215.40 s. The encoder writes 5,386 frames at
+1920 × 1080 with chapters for all 24 strokes and checks the decoded
+frame count before saving `out/opening/solve.mp4`. Use a new directory
+or move the MP4 before rendering again.
+
+Full-resolution ray tracing can take hours. Add `--width 640 --samples 2`
+for a faster video of the entire solve. The default is 16 lens samples
+per pixel. Both settings show the same trajectory at the same speed.
+
+For optional NVIDIA acceleration on Linux x86-64 with CUDA 12, we tested
+the [Warp CUDA 12 wheel](https://github.com/NVIDIA/warp/releases/tag/v1.19.0).
+
+```bash
+uv pip install 'https://github.com/NVIDIA/warp/releases/download/v1.19.0/warp_lang-1.19.0%2Bcu12-py3-none-manylinux_2_28_x86_64.whl'
+python -m shadow.film out/opening --device cuda:0
+```
+
+The camera, moving cable harnesses, fingertips, motor enclosure and lab
+fixtures are visual reconstructions. They never enter the simulation.
+The default draws them with procedural materials. The original film also
+used measured surface colours. To reproduce that treatment, pass
+`--textures /path/to/uncut.mp4 --samples 24` with your own copy of the
+1920 × 1080 uncut source. The program checks the clip digest before
+sampling colours on the hand and fixed housing. It never inserts source
+frames into the output. The cube geometry and colours always come from
+the simulation. Rendering hardware, sampling and video codecs can affect
+pixel values. The exact digest checks apply to the physics.
 
 ## Reference result
 
